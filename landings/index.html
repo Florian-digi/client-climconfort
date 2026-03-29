@@ -254,8 +254,12 @@
       .acc-footer .btn { width: 100% !important; justify-content: center !important; }
 
       /* Showcase */
-      .showcase-card { height: auto; padding: 40px 24px; gap: 40px; }
-      .showcase__title { font-size: 2.2rem; }
+      .showcase-card { height: auto !important; min-height: 800px; padding: 48px 20px !important; display: flex; flex-direction: column; justify-content: flex-start; gap: 40px !important; }
+      .showcase__header { flex-direction: column !important; align-items: flex-start !important; gap: 24px !important; width: 100% !important; }
+      .showcase__title { font-size: 1.85rem !important; margin: 0 !important; max-width: 100% !important; }
+      .showcase__grid { grid-template-columns: 1fr !important; gap: 16px !important; width: 100% !important; }
+      .glass-row-card { padding: 16px !important; width: 100% !important; }
+      .showcase-card .btn-outline { width: 100% !important; justify-content: center !important; }
       
       /* Testimonials */
       .testimonial-card { grid-template-columns: 1fr !important; padding: 40px 24px; gap: 60px; }
