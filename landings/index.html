@@ -218,6 +218,16 @@
       
       .hide-mobile { display: none !important; }
 
+      /* Floating Call Button (Mobile Only) */
+      .fab-call { 
+         display: flex !important; position: fixed; bottom: 32px; left: 24px; 
+         width: 64px; height: 64px; border-radius: 50%; background: #fe8b41; color: #fff; 
+         align-items: center; justify-content: center; z-index: 10000; 
+         box-shadow: 0 12px 32px rgba(254,139,65,0.4); border: 2.5px solid #fff;
+         animation: fab-bounce 2s infinite;
+      }
+      @keyframes fab-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
       /* Mission & Services Cards */
       .mission-card, .services-card, .future-card { grid-template-columns: 1fr !important; padding: 32px 20px !important; gap: 40px; }
       .mission__img, .services__img, .future__media { min-height: 280px; height: 320px; order: -1; }
@@ -1691,6 +1701,11 @@
     </div>
   </footer>
 </main>
+
+<!-- Floating Call Button (Mobile) -->
+<a href="tel:0437480336" class="fab-call" style="display: none;">
+   <i data-lucide="phone" width="28" fill="currentColor"></i>
+</a>
 
 <script>
   // Lucide Icons
