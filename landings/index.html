@@ -263,11 +263,24 @@
       
       /* Testimonials */
       .testimonial-card { grid-template-columns: 1fr !important; padding: 40px 24px; gap: 60px; }
+      .testimonial__content { padding: 0 !important; }
+      .btn-row-testimonial { flex-direction: column !important; gap: 12px !important; width: 100% !important; }
+      .btn-row-testimonial .btn { width: 100% !important; justify-content: center !important; }
       .review-scroll-wrap { height: 450px; padding: 0; }
       
       /* Lead Center */
       .lead-center-container { padding: 40px 24px; border-radius: 32px; }
-      .form__grid { grid-template-columns: 1fr !important; }
+      .form-card { padding: 40px 20px !important; }
+      .form-grid { grid-template-columns: 1fr !important; }
+      .purpose-tabs { display: none !important; }
+      .purpose-select-wrap { display: block !important; margin: 0 0 32px 0 !important; }
+      .purpose-select { 
+         width: 100%; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(0,0,0,0.08); 
+         background: #fcfaf6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23fe8b41' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 20px center;
+         font-family: var(--font-body); font-size: 1rem; color: #0c0d12; appearance: none; cursor: pointer;
+         transition: var(--t-med);
+      }
+      .purpose-select:focus { border-color: #fe8b41; outline: none; box-shadow: 0 0 0 4px rgba(254,139,65,0.05); }
       .tabs-nav { flex-wrap: wrap; gap: 12px; }
       .tab-btn { flex: 1 1 140px; font-size: 0.8rem; }
       
@@ -1380,7 +1393,7 @@
                  <div style="font-weight: 700; font-size: 1.125rem;">4.9 <span style="font-weight: 500; opacity: 0.5;">(120+ Reviews)</span></div>
               </div>
 
-              <div style="display: flex; gap: 16px;">
+              <div class="btn-row-testimonial" style="display: flex; gap: 16px;">
                  <a href="#" class="btn btn-outline" style="padding: 16px 32px; font-size: 0.875rem;">View All Reviews</a>
                  <a href="#" class="btn btn-primary" style="padding: 16px 32px; font-size: 0.875rem;">Write a Review</a>
               </div>
@@ -1491,11 +1504,21 @@
           <p>Obtenez une étude personnalisée pour votre projet énergétique.</p>
        </div>
 
-       <!-- Purpose Selector Tabs -->
+       <!-- Purpose Selector Tabs (Desktop) -->
        <div class="purpose-tabs">
           <div class="purpose-tab active" onclick="this.parentElement.querySelectorAll('.purpose-tab').forEach(t=>t.classList.remove('active')); this.classList.add('active');">Estimation Devis</div>
           <div class="purpose-tab" onclick="this.parentElement.querySelectorAll('.purpose-tab').forEach(t=>t.classList.remove('active')); this.classList.add('active');">Éligibilité Aides</div>
           <div class="purpose-tab" onclick="this.parentElement.querySelectorAll('.purpose-tab').forEach(t=>t.classList.remove('active')); this.classList.add('active');">Question Services</div>
+       </div>
+
+       <!-- Purpose Selector Dropdown (Mobile) -->
+       <div class="purpose-select-wrap" style="display: none;">
+          <label class="form-label">J'aimerais...</label>
+          <select class="purpose-select">
+             <option value="estimation">Obtenir une Estimation Devis</option>
+             <option value="eligibilite">Vérifier mon Éligibilité aux Aides</option>
+             <option value="question">Poser une Question sur les Services</option>
+          </select>
        </div>
 
        <form onsubmit="event.preventDefault(); alert('Demande envoyée !');">
@@ -1726,12 +1749,15 @@
         const reviewCenter = rect.top + rect.height / 2;
         const offset = reviewCenter - wrapCenter;
         
-        // Circular motion (Arc)
-        const angle = offset / radius;
-        const x = Math.cos(angle) * radius - radius + centerX;
-        const rotate = (offset / radius) * 20; // Subtle tilt
-        
-        review.style.transform = `translateX(${x}px) rotateY(${rotate}deg) translateZ(0)`;
+        // Circular motion (Arc) - DISABLED ON MOBILE
+        if (isMobile) {
+          review.style.transform = `translateX(0) rotateY(0) translateZ(0)`;
+        } else {
+          const angle = offset / radius;
+          const x = Math.cos(angle) * radius - radius + centerX;
+          const rotate = (offset / radius) * 20; // Subtle tilt
+          review.style.transform = `translateX(${x}px) rotateY(${rotate}deg) translateZ(0)`;
+        }
         
         // Opacity fade based on distance from center
         const distance = Math.abs(offset);
