@@ -172,8 +172,43 @@
       white-space: nowrap;
     }
 
+    /* BURGER MENU & MOBILE OVERLAY */
+    .nav__burger { 
+      display: none; width: 44px; height: 44px; align-items: center; justify-content: center; 
+      cursor: pointer; color: #fff; background: rgba(255,255,255,0.1); border-radius: 50%;
+    }
+    .mobile-overlay {
+      position: fixed; inset: 0; background: rgba(12, 13, 18, 0.95); z-index: 2000;
+      backdrop-filter: blur(20px); display: none; flex-direction: column; align-items: center; justify-content: center;
+      padding: 40px; text-align: center;
+    }
+    .mobile-overlay.active { display: flex; }
+    .mobile-overlay .nav__links { display: flex; flex-direction: column; gap: 32px; margin-bottom: 48px; }
+    .mobile-overlay .nav__links a { font-size: 1.5rem; opacity: 1; }
+    .mobile-close { position: absolute; top: 40px; right: 40px; color: #fff; cursor: pointer; }
 
-    @media (min-width: 900px) { .nav__links { display: flex; } }
+    @media (max-width: 900px) { 
+      .nav__links, .nav__phone, .nav__cta { display: none; }
+      .nav__burger { display: flex; }
+      .nav { padding: 8px 8px 8px 24px; width: calc(100% - 32px); max-width: none; }
+    }
+
+    /* HERO RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero { padding-top: 140px; }
+      .hero__inner { text-align: center; }
+      .hero__title { font-size: 2.8rem; line-height: 1.1; margin-bottom: 24px; }
+      .hero__sub { font-size: 1rem; margin-bottom: 40px; padding: 0 20px; }
+      .hero__actions { flex-direction: column; gap: 16px; padding: 0 40px; }
+      .hero__actions .btn { width: 100%; justify-content: center; }
+      
+      .hero__grid { grid-template-columns: 1fr; padding: 0 20px; gap: 20px; }
+      .glass-card { min-height: auto; padding: 32px; gap: 20px; }
+      .glass-card__content p { max-width: none; }
+      .glass-card--middle { flex-direction: column; }
+      .glass-card--middle .card-video { width: 100%; height: 200px; border-radius: 36px 36px 0 0; }
+      .glass-card--middle .card-stats { width: 100%; padding: 32px; }
+    }
 
     /* ============================================================
        HERO — The VOOL Replication (Full Atmosphere)
@@ -778,9 +813,28 @@
         Get Started
         <i data-lucide="arrow-up-right" width="16"></i>
       </a>
+      <div class="nav__burger" id="burgerToggle">
+        <i data-lucide="menu" width="24"></i>
+      </div>
     </div>
   </div>
 </nav>
+
+<!-- Mobile Menu Overlay -->
+<div class="mobile-overlay" id="mobileMenu">
+  <div class="mobile-close" id="mobileClose"><i data-lucide="x" width="32"></i></div>
+  <ul class="nav__links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#contact">Contact Us</a></li>
+  </ul>
+  <a href="tel:0437480336" class="nav__phone" style="display: flex; margin-right: 0; margin-bottom: 24px;">
+    <i data-lucide="phone" width="20"></i>
+    04 37 48 03 36
+  </a>
+  <a href="#devis" class="btn btn-primary" style="width: 240px;">Get Started</a>
+</div>
 
 <main>
 
@@ -1613,6 +1667,18 @@
       requestAnimationFrame(updateArc);
     }
     
+    // Mobile Menu Toggle
+    const burgerToggle = document.getElementById('burgerToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileClose = document.getElementById('mobileClose');
+    const mobileLinks = mobileMenu.querySelectorAll('a');
+
+    const toggleMenu = () => mobileMenu.classList.toggle('active');
+
+    burgerToggle.onclick = toggleMenu;
+    mobileClose.onclick = toggleMenu;
+    mobileLinks.forEach(link => link.onclick = toggleMenu);
+
     updateArc();
   });
 </script>
