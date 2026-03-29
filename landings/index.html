@@ -199,13 +199,6 @@
 
     /* COMPREHENSIVE RESPONSIVE OVERRIDES */
     @media (max-width: 768px) {
-      /* Hero */
-      .hero { padding-top: 140px; padding-bottom: 60px; }
-      .hero__inner { text-align: center; }
-      .hero__title { font-size: 2.8rem; line-height: 1.1; margin-bottom: 24px; }
-      .hero__sub { font-size: 1rem; margin-bottom: 40px; padding: 0 20px; }
-      .hero__actions { flex-direction: column; gap: 16px; padding: 0 40px; align-items: center; }
-      .hero__actions .btn { width: 100%; max-width: 320px; justify-content: center; }
       
       .hero__grid { grid-template-columns: 1fr; padding: 0 20px; gap: 20px; }
       .glass-card { min-height: auto; padding: 32px; gap: 20px; }
@@ -926,7 +919,7 @@
       <div class="container">
         <div class="hero__content reveal">
           <h1 class="t-display hero__title">
-            Save More <em>Every Month</em><br>With ClimConfort
+            Save More <em>Every Month</em><br class="hide-mobile">With ClimConfort
           </h1>
           <p class="t-body-xl hero__sub">
             Affordable, sustainable, and smart HVAC solutions for your all homes &amp; businesses in Lyon.
