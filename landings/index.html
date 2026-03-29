@@ -215,9 +215,16 @@
       .glass-card--middle .card-stats { width: 100%; padding: 32px; }
 
       /* Mission & Services Cards */
-      .mission-card, .services-card, .future-card { grid-template-columns: 1fr !important; padding: 40px 24px; gap: 40px; }
-      .mission__img, .services__img, .future__media { min-height: 320px; height: 320px; order: -1; }
-      .mission-info-grid { grid-template-columns: 1fr; }
+      .mission-card, .services-card, .future-card { grid-template-columns: 1fr !important; padding: 32px 20px !important; gap: 40px; }
+      .mission__img, .services__img, .future__media { min-height: 280px; height: 320px; order: -1; }
+      
+      .mission-card { text-align: center; }
+      .mission__content { text-align: center; width: 100%; box-sizing: border-box; }
+      .badge-capsule { margin-inline: auto; margin-bottom: 24px; }
+      .t-mission-title { font-size: 1.85rem !important; line-height: 1.15; margin-bottom: 32px; word-wrap: break-word; overflow-wrap: break-word; }
+      .btn-text-bar { justify-content: center; padding: 20px 0; font-size: 1.1rem; }
+      .mission-info-grid { grid-template-columns: 1fr !important; gap: 20px; width: 100%; }
+      .info-card { align-items: center; text-align: center; padding: 32px 20px; min-width: 0; }
       
       /* Ticker */
       .ticker { font-size: 1.75rem; }
