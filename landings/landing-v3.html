@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClimConfort Lyon — V3 | Expert CVC Certifié RGE</title>
+  <meta name="description" content="Expert CVC certifié RGE à Lyon. Installation climatisation, pompes à chaleur, chaudières. Devis gratuit 48h. ☎ 04 37 48 03 36" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+
+  <style>
+    /* ============================================================
+       TOKENS
+       ============================================================ */
+    :root {
+      --blue:        #1657c0;
+      --blue-bright: #3b71db;
+      --teal:        #11a1ac;
+      --navy:        #08090d;
+      --navy-2:      #0f1320;
+      --surface:     #f6fafe;
+      --surface-low: #eef3f9;
+      --white:       #ffffff;
+      --on-dark:     rgba(255,255,255,0.6);
+      --on-surface:  #141820;
+      --on-variant:  #4a5068;
+
+      --grad-cta:    linear-gradient(135deg,#3b71db,#1657c0);
+      --grad-teal:   linear-gradient(135deg,#11a1ac,#0d7d87);
+      --font-d: 'Syne', system-ui, sans-serif;
+      --font-b: 'Manrope', system-ui, sans-serif;
+
+      --r-sm:  10px;
+      --r-md:  16px;
+      --r-lg:  24px;
+      --r-pill:9999px;
+      --shadow-blue: 0 8px 40px rgba(22,87,192,0.28);
+      --shadow-card: 0 4px 24px rgba(20,24,32,0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-b);
+      background: var(--surface);
+      color: var(--on-surface);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    .sr-only { position: absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    .container { width:100%; max-width:1200px; margin:0 auto; padding:0 24px; }
+
+    /* ============================================================
+       BUTTONS
+       ============================================================ */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 32px; min-height: 52px;
+      border-radius: var(--r-pill);
+      font-family: var(--font-b); font-weight: 700; font-size: 1rem;
+      cursor: pointer; border: none;
+      transition: opacity 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--grad-cta); color: #fff; box-shadow: var(--shadow-blue); }
+    .btn-primary:hover { box-shadow: 0 12px 48px rgba(22,87,192,0.38); }
+    .btn-outline-white {
+      background: transparent; color: #fff;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      backdrop-filter: blur(8px);
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.65); }
+    .btn-white { background: #fff; color: var(--blue); box-shadow: 0 4px 20px rgba(0,0,0,0.12); }
+    .btn-white:hover { background: var(--surface); }
+
+    /* ============================================================
+       NAV
+       ============================================================ */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(22,87,192,0.05);
+    }
+    .nav__inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 16px 24px; max-width: 1200px; margin: 0 auto;
+    }
+    .nav__logo {
+      font-family: var(--font-d); font-weight: 800; font-size: 1.25rem;
+      color: var(--on-surface); letter-spacing: -0.02em;
+    }
+    .nav__logo span { color: var(--blue); }
+    .nav__links { display: none; gap: 32px; list-style: none; }
+    .nav__links a { font-size: 0.9rem; font-weight: 500; color: var(--on-variant); transition: color 180ms; }
+    .nav__links a:hover { color: var(--blue); }
+    .nav__actions { display: flex; align-items: center; gap: 16px; }
+    .nav__tel { display: none; align-items: center; gap: 6px; font-weight: 700; font-size: 0.875rem; color: var(--blue); }
+    @media (min-width: 768px) { .nav__links { display: flex; } .nav__tel { display: flex; } }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .hero {
+      min-height: 100svh;
+      position: relative; overflow: hidden;
+      display: flex; align-items: center;
+      padding-top: 72px;
+      background: var(--navy);
+    }
+    .hero__bg-img {
+      position: absolute; inset: 0; z-index: 0;
+    }
+    .hero__bg-img img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center 30%;
+      opacity: 0.22;
+    }
+    .hero__bg-img::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(8,9,13,0.96) 0%,
+        rgba(15,19,32,0.85) 45%,
+        rgba(8,9,13,0.4) 100%
+      );
+    }
+    /* Teal accent orb */
+    .hero__orb {
+      position: absolute; z-index: 0;
+      top: -80px; right: -60px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(17,161,172,0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero__inner {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1fr;
+      gap: 48px; align-items: center;
+      padding: 80px 24px;
+      max-width: 1200px; margin: 0 auto; width: 100%;
+    }
+    @media (min-width: 1024px) {
+      .hero__inner { grid-template-columns: 1fr 1fr; padding: 96px 24px; }
+    }
+
+    .hero__tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(17,161,172,0.15);
+      border: 1px solid rgba(17,161,172,0.3);
+      border-radius: var(--r-pill);
+      padding: 6px 16px;
+      font-size: 0.75rem; font-weight: 700;
+      color: #11a1ac; letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero__tag-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #11a1ac;
+      box-shadow: 0 0 8px rgba(17,161,172,0.8);
+    }
+
+    .hero__title {
+      font-family: var(--font-d);
+      font-size: clamp(3rem, 6vw, 6rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: #fff;
+      margin-bottom: 24px;
+    }
+    .hero__title .accent { color: #3b71db; }
+    .hero__title .accent-teal {
+      color: #11a1ac;
+      -webkit-text-stroke: 0px;
+    }
+    /* Outline text effet éditorial sur un mot */
+    .hero__title .stroke {
+      -webkit-text-stroke: 2px rgba(255,255,255,0.5);
+      color: transparent;
+    }
+
+    .hero__sub {
+      font-size: 1.0625rem; line-height: 1.7;
+      color: var(--on-dark);
+      max-width: 480px; margin-bottom: 36px;
+    }
+    .hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+
+    .hero__trust {
+      display: flex; flex-wrap: wrap; gap: 20px;
+    }
+    .hero__trust-item {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.8125rem; font-weight: 600;
+      color: rgba(255,255,255,0.45);
+    }
+    .hero__trust-item i { color: rgba(255,255,255,0.7); }
+
+    /* Right col — photo card */
+    .hero__visual {
+      position: relative;
+      display: none;
+    }
+    @media (min-width: 1024px) { .hero__visual { display: block; } }
+
+    .hero__visual-frame {
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+    }
+    .hero__visual-frame img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+
+    /* Floating stat card */
+    .hero__stat-card {
+      position: absolute;
+      bottom: -20px; left: -28px;
+      background: rgba(255,255,255,0.97);
+      border-radius: var(--r-md);
+      padding: 18px 22px;
+      display: flex; align-items: center; gap: 16px;
+      box-shadow: 0 16px 48px rgba(0,0,0,0.25);
+      min-width: 200px;
+      animation: floatUp 1s cubic-bezier(0.16,1,0.3,1) 0.3s both;
+    }
+    @keyframes floatUp {
+      from { opacity:0; transform:translateY(20px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .hero__stat-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: rgba(22,87,192,0.08);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--blue); flex-shrink: 0;
+    }
+    .hero__stat-val { font-family: var(--font-d); font-size: 1.5rem; font-weight: 800; color: var(--on-surface); line-height: 1; }
+    .hero__stat-lbl { font-size: 0.75rem; color: var(--on-variant); margin-top: 2px; }
+
+    /* Stars floating top right */
+    .hero__stars-badge {
+      position: absolute;
+      top: -16px; right: -16px;
+      background: var(--navy-2);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--r-pill);
+      padding: 8px 16px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .hero__stars-row { display: flex; gap: 2px; color: #f7be19; }
+    .hero__stars-badge span { font-size: 0.75rem; font-weight: 700; color: rgba(255,255,255,0.65); }
+
+    /* ============================================================
+       LABEL BAR
+       ============================================================ */
+    .label-bar {
+      background: var(--grad-cta);
+      padding: 18px 24px;
+      overflow: hidden;
+    }
+    .label-bar__inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: center; gap: 32px;
+    }
+    .label-bar__item {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-d);
+      font-size: 0.875rem; font-weight: 700;
+      color: rgba(255,255,255,0.85);
+      letter-spacing: 0.04em; text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .label-bar__item i { color: rgba(255,255,255,0.6); }
+    .label-bar__sep { color: rgba(255,255,255,0.25); font-size: 1.2rem; }
+
+    /* ============================================================
+       SERVICES GRID
+       ============================================================ */
+    .services {
+      padding: 96px 24px;
+      background: var(--white);
+    }
+    .section-label {
+      display: inline-block;
+      font-size: 0.6875rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-d);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 800; line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--on-surface);
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1.0625rem; line-height: 1.7;
+      color: var(--on-variant);
+      max-width: 540px;
+    }
+    .section-header { margin-bottom: 56px; }
+
+    .services__grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .svc-card {
+      border-radius: var(--r-md);
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: var(--shadow-card);
+      transition: transform 300ms cubic-bezier(0.16,1,0.3,1), box-shadow 300ms;
+    }
+    .svc-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(22,87,192,0.12); }
+
+    .svc-card__img {
+      aspect-ratio: 16/9;
+      overflow: hidden;
+    }
+    .svc-card__img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 400ms cubic-bezier(0.16,1,0.3,1);
+    }
+    .svc-card:hover .svc-card__img img { transform: scale(1.06); }
+
+    .svc-card__body { padding: 24px; }
+    .svc-card__icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(22,87,192,0.07);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--blue); margin-bottom: 14px;
+    }
+    .svc-card__title {
+      font-family: var(--font-d); font-size: 1.25rem; font-weight: 800;
+      color: var(--on-surface); margin-bottom: 8px;
+    }
+    .svc-card__desc {
+      font-size: 0.875rem; line-height: 1.65;
+      color: var(--on-variant); margin-bottom: 16px;
+    }
+    .svc-card__link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.875rem; font-weight: 700;
+      color: var(--blue);
+      transition: gap 180ms;
+    }
+    .svc-card:hover .svc-card__link { gap: 10px; }
+
+    /* ============================================================
+       VALEUR SECTION (split 2-col)
+       ============================================================ */
+    .value {
+      padding: 96px 24px;
+      background: var(--surface-low);
+    }
+    .value__inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr;
+      gap: 64px; align-items: center;
+    }
+    @media (min-width: 1024px) { .value__inner { grid-template-columns: 1fr 1fr; } }
+
+    .value__stat {
+      font-family: var(--font-d);
+      font-size: clamp(5rem, 12vw, 9rem);
+      font-weight: 800; line-height: 0.9;
+      letter-spacing: -0.04em;
+      background: var(--grad-cta);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+    .value__stat-label {
+      font-size: 1rem; font-weight: 600; color: var(--on-variant);
+      margin-bottom: 32px;
+    }
+    .value__bullets {
+      display: flex; flex-direction: column; gap: 14px;
+      margin-bottom: 36px;
+    }
+    .value__bullet {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 0.9375rem; color: var(--on-variant);
+    }
+    .value__bullet-icon {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: rgba(22,87,192,0.1);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--blue); flex-shrink: 0; margin-top: 1px;
+    }
+
+    .value__img-wrap {
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      box-shadow: 0 24px 64px rgba(20,24,32,0.12);
+      position: relative;
+    }
+    .value__img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .value__img-badge {
+      position: absolute; bottom: 20px; left: 20px;
+      background: rgba(255,255,255,0.96);
+      border-radius: var(--r-md);
+      padding: 14px 18px;
+      display: flex; align-items: center; gap: 12px;
+      box-shadow: var(--shadow-card);
+    }
+    .value__img-badge-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(17,161,172,0.1);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--teal); flex-shrink: 0;
+    }
+    .value__img-badge strong { display: block; font-weight: 700; font-size: 0.875rem; color: var(--on-surface); }
+    .value__img-badge span { font-size: 0.75rem; color: var(--on-variant); }
+
+    /* ============================================================
+       RÉALISATIONS
+       ============================================================ */
+    .realisations {
+      padding: 96px 24px;
+      background: var(--white);
+    }
+    .realisations__grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .real-card {
+      border-radius: var(--r-md);
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4/3;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+    }
+    .real-card img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 500ms cubic-bezier(0.16,1,0.3,1);
+    }
+    .real-card:hover img { transform: scale(1.08); }
+    .real-card__overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,9,13,0.85) 0%, transparent 50%);
+      display: flex; align-items: flex-end;
+      padding: 24px;
+      transition: background 300ms;
+    }
+    .real-card:hover .real-card__overlay { background: linear-gradient(to top, rgba(22,87,192,0.88) 0%, rgba(22,87,192,0.2) 60%, transparent 100%); }
+    .real-card__label {
+      font-family: var(--font-d); font-size: 1.125rem; font-weight: 800;
+      color: #fff; line-height: 1.2;
+    }
+    .real-card__sub { font-size: 0.75rem; color: rgba(255,255,255,0.65); margin-top: 4px; }
+    .real-card__arrow {
+      position: absolute; top: 20px; right: 20px;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      opacity: 0; transform: translateY(4px);
+      transition: opacity 200ms, transform 200ms;
+    }
+    .real-card:hover .real-card__arrow { opacity: 1; transform: translateY(0); }
+
+    /* ============================================================
+       EXPERT DARK SECTION
+       ============================================================ */
+    .expert {
+      padding: 96px 24px;
+      background: var(--navy);
+      position: relative; overflow: hidden;
+    }
+    .expert::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 80% at 80% 50%, rgba(17,161,172,0.1) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .expert__inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr;
+      gap: 64px; align-items: center;
+      position: relative; z-index: 1;
+    }
+    @media (min-width: 1024px) { .expert__inner { grid-template-columns: 1fr 1fr; } }
+
+    .expert__img-wrap {
+      border-radius: var(--r-lg); overflow: hidden;
+      aspect-ratio: 3/2;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+    }
+    .expert__img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+    .expert__label { color: var(--teal); }
+    .expert__title { font-family: var(--font-d); font-size: clamp(2rem,4vw,3.25rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; color: #fff; margin-bottom: 20px; }
+    .expert__title .stroke { -webkit-text-stroke: 2px rgba(255,255,255,0.4); color: transparent; }
+    .expert__desc { font-size: 1rem; line-height: 1.75; color: var(--on-dark); margin-bottom: 36px; max-width: 480px; }
+    .expert__points { display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
+    .expert__point {
+      display: flex; align-items: center; gap: 14px;
+      font-size: 0.9375rem; font-weight: 600; color: rgba(255,255,255,0.7);
+    }
+    .expert__point-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 10px rgba(17,161,172,0.6);
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       STATS ROW
+       ============================================================ */
+    .stats-row {
+      background: var(--grad-cta);
+      padding: 64px 24px;
+    }
+    .stats-row__inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 32px;
+    }
+    @media (min-width: 768px) { .stats-row__inner { grid-template-columns: repeat(4,1fr); } }
+
+    .stat-item { text-align: center; }
+    .stat-item__val {
+      font-family: var(--font-d);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800; line-height: 1;
+      color: #fff; letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+    .stat-item__lbl { font-size: 0.875rem; font-weight: 600; color: rgba(255,255,255,0.65); }
+
+    /* ============================================================
+       TÉMOIGNAGES
+       ============================================================ */
+    .testimonials {
+      padding: 96px 24px;
+      background: var(--surface-low);
+    }
+    .testimonials__grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .testi-card {
+      background: var(--white);
+      border-radius: var(--r-md);
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+      display: flex; flex-direction: column; gap: 16px;
+      transition: transform 300ms;
+    }
+    .testi-card:hover { transform: translateY(-4px); }
+    .testi-stars { display: flex; gap: 3px; color: #f7be19; }
+    .testi-text {
+      font-size: 0.9375rem; line-height: 1.75;
+      color: var(--on-variant);
+      flex: 1;
+      font-style: italic;
+    }
+    .testi-text::before { content: '\201C'; color: var(--blue); font-size: 2rem; line-height: 0; vertical-align: -0.5em; margin-right: 4px; font-style: normal; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--grad-cta);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-family: var(--font-d); font-weight: 800; font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .testi-name { font-weight: 700; font-size: 0.9375rem; color: var(--on-surface); }
+    .testi-loc  { font-size: 0.75rem; color: var(--on-variant); }
+
+    /* ============================================================
+       FAQ
+       ============================================================ */
+    .faq {
+      padding: 96px 24px;
+      background: var(--white);
+    }
+    .faq__inner {
+      max-width: 760px; margin: 0 auto;
+    }
+    .faq__header { text-align: center; margin-bottom: 56px; }
+    .faq-item {
+      border-bottom: 1px solid rgba(22,87,192,0.08);
+    }
+    .faq-item__btn {
+      width: 100%; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px;
+      padding: 22px 0; background: none; border: none;
+      cursor: pointer; text-align: left;
+    }
+    .faq-item__btn span {
+      font-family: var(--font-d); font-size: 1.0625rem; font-weight: 700;
+      color: var(--on-surface); line-height: 1.35;
+    }
+    .faq-item__icon { color: var(--blue); flex-shrink: 0; transition: transform 250ms; }
+    .faq-item.is-open .faq-item__icon { transform: rotate(45deg); }
+    .faq-item__body { display: none; padding-bottom: 20px; }
+    .faq-item.is-open .faq-item__body { display: block; }
+    .faq-item__body p { font-size: 0.9375rem; line-height: 1.75; color: var(--on-variant); }
+
+    /* ============================================================
+       CTA FINAL
+       ============================================================ */
+    .cta-final {
+      background: var(--navy);
+      padding: 96px 24px;
+      position: relative; overflow: hidden;
+    }
+    .cta-final::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 50% 100%, rgba(59,113,219,0.18) 0%, transparent 65%);
+    }
+    .cta-final__inner {
+      position: relative; z-index: 1;
+      max-width: 680px; margin: 0 auto; text-align: center;
+    }
+    .cta-final__title {
+      font-family: var(--font-d);
+      font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+      font-weight: 800; line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: #fff; margin-bottom: 20px;
+    }
+    .cta-final__sub { font-size: 1.0625rem; line-height: 1.7; color: var(--on-dark); margin-bottom: 36px; }
+    .cta-final__btns { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    footer {
+      background: #06070b;
+      padding: 64px 24px 32px;
+    }
+    .footer__grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr;
+      gap: 40px; margin-bottom: 48px;
+    }
+    @media (min-width: 768px) { .footer__grid { grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 32px; } }
+
+    .footer__brand .nav__logo { font-family: var(--font-d); color: #fff; font-size: 1.25rem; display: block; margin-bottom: 16px; }
+    .footer__brand p { font-size: 0.875rem; line-height: 1.7; color: rgba(255,255,255,0.4); }
+
+    .footer__col h4 {
+      font-family: var(--font-d); font-size: 0.875rem; font-weight: 800;
+      color: rgba(255,255,255,0.7); letter-spacing: 0.06em;
+      text-transform: uppercase; margin-bottom: 20px;
+    }
+    .footer__col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer__col a { font-size: 0.875rem; color: rgba(255,255,255,0.4); transition: color 180ms; }
+    .footer__col a:hover { color: rgba(255,255,255,0.8); }
+
+    .footer__contact-item { display: flex; align-items: center; gap: 10px; font-size: 0.875rem; color: rgba(255,255,255,0.4); margin-bottom: 10px; }
+    .footer__contact-item i { color: var(--teal); flex-shrink: 0; }
+
+    .footer__bottom {
+      max-width: 1200px; margin: 0 auto;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+    .footer__bottom p { font-size: 0.8125rem; color: rgba(255,255,255,0.25); }
+    .footer__bottom-links { display: flex; gap: 20px; list-style: none; }
+    .footer__bottom-links a { font-size: 0.8125rem; color: rgba(255,255,255,0.25); transition: color 180ms; }
+    .footer__bottom-links a:hover { color: rgba(255,255,255,0.6); }
+
+    /* ============================================================
+       MOBILE TEL BUTTON
+       ============================================================ */
+    .mobile-tel {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      z-index: 90;
+      display: flex; align-items: center; gap: 8px;
+      background: var(--grad-cta);
+      color: #fff; border-radius: var(--r-pill);
+      padding: 14px 28px; min-height: 52px;
+      font-family: var(--font-b); font-weight: 700; font-size: 1rem;
+      box-shadow: 0 8px 32px rgba(22,87,192,0.4);
+      transition: transform 180ms, box-shadow 180ms;
+    }
+    .mobile-tel:hover { transform: translateX(-50%) translateY(-2px); box-shadow: 0 12px 40px rgba(22,87,192,0.5); }
+    @media (min-width: 768px) { .mobile-tel { display: none; } }
+
+    /* ============================================================
+       SCROLL REVEAL
+       ============================================================ */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<header>
+  <nav class="nav" aria-label="Navigation principale">
+    <div class="nav__inner">
+      <a href="#" class="nav__logo">Clim<span>Confort</span></a>
+      <ul class="nav__links" role="list">
+        <li><a href="#services">Climatisation</a></li>
+        <li><a href="#services">Pompe à chaleur</a></li>
+        <li><a href="#services">Chaudières</a></li>
+        <li><a href="#zones">Zones</a></li>
+      </ul>
+      <div class="nav__actions">
+        <a href="tel:0437480336" class="nav__tel">
+          <i data-lucide="phone" width="15" height="15" aria-hidden="true"></i>
+          04 37 48 03 36
+        </a>
+        <a href="#devis" class="btn btn-primary" style="padding:10px 22px;min-height:44px;font-size:0.875rem;">Devis gratuit</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__bg-img" aria-hidden="true">
+    <img src="images/v3-hero-bg.png" alt="" width="1400" height="800" loading="eager" fetchpriority="high" />
+  </div>
+  <div class="hero__orb" aria-hidden="true"></div>
+
+  <div class="hero__inner">
+    <!-- Left — content -->
+    <div>
+      <div class="hero__tag">
+        <span class="hero__tag-dot" aria-hidden="true"></span>
+        Certifié RGE — Expert CVC depuis 2016
+      </div>
+      <h1 id="hero-title" class="hero__title">
+        Vivez le<br>
+        <span class="accent">confort</span><br>
+        <span class="stroke">thermique</span><br>
+        parfait.
+      </h1>
+      <p class="hero__sub">
+        Installation, entretien et dépannage de climatisation, pompes à chaleur et chaudières à Lyon. Artisans certifiés, devis gratuit sous 48h.
+      </p>
+      <div class="hero__ctas">
+        <a href="#devis" class="btn btn-primary">
+          <i data-lucide="file-text" width="18" height="18" aria-hidden="true"></i>
+          Demander un devis
+        </a>
+        <a href="#services" class="btn btn-outline-white">Nos services</a>
+      </div>
+      <div class="hero__trust">
+        <span class="hero__trust-item"><i data-lucide="shield-check" width="14" height="14" aria-hidden="true"></i>Certifié RGE</span>
+        <span class="hero__trust-item"><i data-lucide="map-pin" width="14" height="14" aria-hidden="true"></i>Lyon &amp; 30km</span>
+        <span class="hero__trust-item"><i data-lucide="clock" width="14" height="14" aria-hidden="true"></i>Devis 48h</span>
+      </div>
+    </div>
+
+    <!-- Right — visual -->
+    <div class="hero__visual" aria-hidden="true">
+      <div class="hero__stars-badge">
+        <div class="hero__stars-row">
+          <i data-lucide="star" width="12" height="12" style="fill:currentColor"></i>
+          <i data-lucide="star" width="12" height="12" style="fill:currentColor"></i>
+          <i data-lucide="star" width="12" height="12" style="fill:currentColor"></i>
+          <i data-lucide="star" width="12" height="12" style="fill:currentColor"></i>
+          <i data-lucide="star" width="12" height="12" style="fill:currentColor"></i>
+        </div>
+        <span>5.0 · 250+ avis</span>
+      </div>
+      <div class="hero__visual-frame">
+        <img src="images/hero-technician.png" alt="Technicien ClimConfort installant une climatisation à Lyon" width="800" height="600" loading="eager" />
+      </div>
+      <div class="hero__stat-card">
+        <div class="hero__stat-icon">
+          <i data-lucide="award" width="22" height="22" aria-hidden="true"></i>
+        </div>
+        <div>
+          <div class="hero__stat-val">+1 450</div>
+          <div class="hero__stat-lbl">Installations réalisées</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     LABEL BAR
+     ============================================================ -->
+<div class="label-bar" aria-hidden="true">
+  <div class="label-bar__inner">
+    <span class="label-bar__item"><i data-lucide="shield-check" width="15" height="15"></i>Certifié RGE QualiPAC</span>
+    <span class="label-bar__sep">·</span>
+    <span class="label-bar__item"><i data-lucide="zap" width="15" height="15"></i>Partenaire Daikin &amp; Mitsubishi</span>
+    <span class="label-bar__sep">·</span>
+    <span class="label-bar__item"><i data-lucide="map-pin" width="15" height="15"></i>Lyon &amp; Métropole — 30km</span>
+    <span class="label-bar__sep">·</span>
+    <span class="label-bar__item"><i data-lucide="clock" width="15" height="15"></i>Devis gratuit sous 48h</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     SERVICES GRID
+     ============================================================ -->
+<section class="services" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Nos expertises</span>
+      <h2 id="services-title" class="section-title">Solutions thermiques<br>pour chaque besoin</h2>
+      <p class="section-sub">Multi-énergie, certifiés, locaux. Nous installons et entretenons tous types de systèmes CVC pour particuliers et professionnels.</p>
+    </div>
+    <div class="services__grid">
+      <article class="svc-card reveal" aria-labelledby="svc-clim">
+        <div class="svc-card__img">
+          <img src="images/service-clim.png" alt="Climatisation murale dans un salon moderne" width="600" height="338" loading="lazy" />
+        </div>
+        <div class="svc-card__body">
+          <div class="svc-card__icon"><i data-lucide="wind" width="22" height="22" aria-hidden="true"></i></div>
+          <h3 id="svc-clim" class="svc-card__title">Climatisation</h3>
+          <p class="svc-card__desc">Split, gainable, VRV. Confort toute l'année, efficacité énergétique optimale.</p>
+          <a href="#devis" class="svc-card__link">Demander un devis <i data-lucide="arrow-right" width="15" height="15" aria-hidden="true"></i></a>
+        </div>
+      </article>
+
+      <article class="svc-card reveal" style="transition-delay:0.1s" aria-labelledby="svc-pac">
+        <div class="svc-card__img">
+          <img src="images/service-pac.png" alt="Pompe à chaleur extérieure" width="600" height="338" loading="lazy" />
+        </div>
+        <div class="svc-card__body">
+          <div class="svc-card__icon"><i data-lucide="thermometer" width="22" height="22" aria-hidden="true"></i></div>
+          <h3 id="svc-pac" class="svc-card__title">Pompe à chaleur</h3>
+          <p class="svc-card__desc">Air-Air ou Air-Eau. Réduisez vos factures jusqu'à 70% avec MaPrimeRénov'.</p>
+          <a href="#devis" class="svc-card__link">Demander un devis <i data-lucide="arrow-right" width="15" height="15" aria-hidden="true"></i></a>
+        </div>
+      </article>
+
+      <article class="svc-card reveal" style="transition-delay:0.2s" aria-labelledby="svc-chaud">
+        <div class="svc-card__img" style="background:var(--surface-low);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;">
+          <img src="images/v3-chauffage.png" alt="Chaudière gaz à condensation" width="600" height="338" loading="lazy" />
+        </div>
+        <div class="svc-card__body">
+          <div class="svc-card__icon"><i data-lucide="flame" width="22" height="22" aria-hidden="true"></i></div>
+          <h3 id="svc-chaud" class="svc-card__title">Chaudières gaz</h3>
+          <p class="svc-card__desc">Installation et remplacement de chaudières à condensation haute performance.</p>
+          <a href="#devis" class="svc-card__link">Demander un devis <i data-lucide="arrow-right" width="15" height="15" aria-hidden="true"></i></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     VALEUR — split 2-col avec grande stat
+     ============================================================ -->
+<section class="value" aria-labelledby="value-title">
+  <div class="value__inner">
+    <div class="reveal">
+      <p class="hero__stat-val" style="font-family:var(--font-d)"></p>
+      <div class="value__stat" aria-label="Jusqu'à 70% d'économies">70%</div>
+      <p class="value__stat-label">d'économies sur vos factures de chauffage</p>
+      <span class="section-label">Pourquoi choisir une PAC ?</span>
+      <h2 id="value-title" class="section-title" style="margin-top:8px;">Valorisez votre<br>logement avec<br>une pompe à chaleur</h2>
+      <div class="value__bullets">
+        <div class="value__bullet">
+          <div class="value__bullet-icon"><i data-lucide="check" width="12" height="12" aria-hidden="true"></i></div>
+          <span>MaPrimeRénov' jusqu'à 70% du coût prise en charge</span>
+        </div>
+        <div class="value__bullet">
+          <div class="value__bullet-icon"><i data-lucide="check" width="12" height="12" aria-hidden="true"></i></div>
+          <span>Certification RGE QualiPAC — éligibilité garantie</span>
+        </div>
+        <div class="value__bullet">
+          <div class="value__bullet-icon"><i data-lucide="check" width="12" height="12" aria-hidden="true"></i></div>
+          <span>Étude thermique gratuite sur site incluse</span>
+        </div>
+        <div class="value__bullet">
+          <div class="value__bullet-icon"><i data-lucide="check" width="12" height="12" aria-hidden="true"></i></div>
+          <span>+15 à 20% de valeur verte sur votre bien immobilier</span>
+        </div>
+      </div>
+      <a href="#devis" class="btn btn-primary">
+        <i data-lucide="file-text" width="18" height="18" aria-hidden="true"></i>
+        Étude gratuite
+      </a>
+    </div>
+
+    <div class="value__img-wrap reveal" style="transition-delay:0.15s">
+      <img src="images/v3-realisation.png" alt="Pompe à chaleur installée devant une maison" width="800" height="600" loading="lazy" />
+      <div class="value__img-badge">
+        <div class="value__img-badge-icon">
+          <i data-lucide="leaf" width="18" height="18" aria-hidden="true"></i>
+        </div>
+        <div>
+          <strong>Énergie renouvelable</strong>
+          <span>COP jusqu'à 4.5</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     RÉALISATIONS
+     ============================================================ -->
+<section class="realisations" id="zones" aria-labelledby="real-title">
+  <div class="container">
+    <div class="section-header reveal" style="max-width:560px;">
+      <span class="section-label">Nos réalisations</span>
+      <h2 id="real-title" class="section-title">Projets récents<br>sur Lyon &amp; région</h2>
+    </div>
+    <div class="realisations__grid">
+      <div class="real-card reveal">
+        <img src="images/hero-technician.png" alt="Installation climatisation à Lyon 6e" width="600" height="450" loading="lazy" />
+        <div class="real-card__overlay">
+          <div>
+            <p class="real-card__label">Climatisation réversible</p>
+            <p class="real-card__sub">Lyon 6e — Appartement T4</p>
+          </div>
+        </div>
+        <div class="real-card__arrow"><i data-lucide="arrow-up-right" width="16" height="16" aria-hidden="true"></i></div>
+      </div>
+      <div class="real-card reveal" style="transition-delay:0.1s">
+        <img src="images/v3-realisation.png" alt="Pompe à chaleur maison individuelle" width="600" height="450" loading="lazy" />
+        <div class="real-card__overlay">
+          <div>
+            <p class="real-card__label">Pompe à chaleur Air-Eau</p>
+            <p class="real-card__sub">Caluire-et-Cuire — Maison individuelle</p>
+          </div>
+        </div>
+        <div class="real-card__arrow"><i data-lucide="arrow-up-right" width="16" height="16" aria-hidden="true"></i></div>
+      </div>
+      <div class="real-card reveal" style="transition-delay:0.2s">
+        <img src="images/service-pac.png" alt="Installation PAC Ecully" width="600" height="450" loading="lazy" />
+        <div class="real-card__overlay">
+          <div>
+            <p class="real-card__label">Remplacement chaudière</p>
+            <p class="real-card__sub">Écully — Résidence 12 logements</p>
+          </div>
+        </div>
+        <div class="real-card__arrow"><i data-lucide="arrow-up-right" width="16" height="16" aria-hidden="true"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EXPERT DARK SECTION
+     ============================================================ -->
+<section class="expert" aria-labelledby="expert-title">
+  <div class="expert__inner">
+    <div class="expert__img-wrap reveal">
+      <img src="images/v3-technician-2.png" alt="Équipe ClimConfort sur chantier à Lyon" width="800" height="533" loading="lazy" />
+    </div>
+    <div class="reveal" style="transition-delay:0.15s">
+      <span class="section-label expert__label">Notre engagement</span>
+      <h2 id="expert-title" class="expert__title">
+        L'expertise au<br>service de votre<br><span class="stroke">confort</span>
+      </h2>
+      <p class="expert__desc">
+        Depuis 2016, ClimConfort intervient sur Lyon et sa métropole avec une équipe d'artisans certifiés. Chaque installation est réalisée dans les règles de l'art, garantie décennale incluse.
+      </p>
+      <div class="expert__points">
+        <div class="expert__point"><span class="expert__point-dot"></span>Artisans certifiés RGE QualiPAC &amp; QualiClimA</div>
+        <div class="expert__point"><span class="expert__point-dot"></span>Garantie décennale sur toutes les installations</div>
+        <div class="expert__point"><span class="expert__point-dot"></span>Contrats de maintenance adaptés à chaque équipement</div>
+        <div class="expert__point"><span class="expert__point-dot"></span>Prise en charge complète des dossiers d'aides</div>
+      </div>
+      <a href="#devis" class="btn btn-primary">
+        <i data-lucide="phone" width="18" height="18" aria-hidden="true"></i>
+        Parler à un expert
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STATS ROW
+     ============================================================ -->
+<section class="stats-row" aria-label="Chiffres clés ClimConfort">
+  <div class="stats-row__inner">
+    <div class="stat-item reveal">
+      <div class="stat-item__val">8 ans</div>
+      <div class="stat-item__lbl">D'expérience métier</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.1s">
+      <div class="stat-item__val">+1 450</div>
+      <div class="stat-item__lbl">Installations réalisées</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.2s">
+      <div class="stat-item__val">95%</div>
+      <div class="stat-item__lbl">Satisfaction client</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.3s">
+      <div class="stat-item__val">30 km</div>
+      <div class="stat-item__lbl">Rayon d'intervention</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TÉMOIGNAGES
+     ============================================================ -->
+<section class="testimonials" aria-labelledby="testi-title">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center;max-width:520px;margin-left:auto;margin-right:auto;">
+      <span class="section-label">Témoignages clients</span>
+      <h2 id="testi-title" class="section-title">Ce que nos clients<br>disent de nous</h2>
+    </div>
+    <div class="testimonials__grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars" aria-label="5 étoiles">
+          <i data-lucide="star" width="14" height="14" style="fill:currentColor" aria-hidden="true"></i>
+          <i data-lucide="star" width="14" height="14" style="fill:currentColor" aria-hidden="true"></i>
+          <i data-lucide="star" width="14" height="14" style="fill:currentColor" aria-hidden="true"></i>
+          <i data-lucide="star" width="14" height="14" style="fill:currentColor" aria-hidden="true"></i>
+          <i data-lucide="star" width="14" height="14" style="fill:currentColor" aria-hidden="true"></i>
+        </div>
+        <p class="testi-text">Installation impeccable à Villeurbanne. Équipe ponctuelle, travail soigné et devis respecté à l'euro près. La clim tourne silencieusement, je recommande sans hésitation.</p>
+        <div class="testi-author">
+          <div class="testi-avatar" aria-hidden="true">J</div>
+          <div>
+            <p class="testi-name">Jean-Pierre L.</p>
+            <p class="testi-loc">Villeurbanne — Particulier</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal" style="transition-delay:0.1s">
+        <div class="testi-stars" aria-label="5 étoiles">
+          <i data-lucide="star" width="14" height="14" style="fill:currentColor" aria-hidden="true"></i>
+          <i data-lucide="star" width="14" height="14" style="fill:currentColor" aria-hidden="true"></i>
+          <i data-lucide="star" width="14" height="14" style="fill:currentColor" aria-hidden="true"></i>
+          <i data-lucide="star" width="14" height="14" style="fill:currentColor" aria-hidden="true"></i>
+          <i data-lucide="star" width="14" height="14" style="fill:currentColor" aria-hidden="true"></i>
+        </div>
+        <p class="testi-text">Pompe à chaleur posée en deux jours, le technicien a tout expliqué. J'ai économisé 60% sur ma facture de chauffage le premier hiver. Excellent rapport qualité/prix.</p>
+        <div class="testi-author">
+          <div class="testi-avatar" aria-hidden="true">S</div>
+          <div>
+            <p class="testi-name">Sophie M.</p>
+            <p class="testi-loc">Caluire-et-Cuire — Propriétaire</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal" style="transition-delay:0.2s">
+        <div class="testi-stars" aria-label="5 étoiles">
+          <i data-lucide="star" width="14" height="14" style="fill:currentColor" aria-hidden="true"></i>
+          <i data-lucide="star" width="14" height="14" style="fill:currentColor" aria-hidden="true"></i>
+          <i data-lucide="star" width="14" height="14" style="fill:currentColor" aria-hidden="true"></i>
+          <i data-lucide="star" width="14" height="14" style="fill:currentColor" aria-hidden="true"></i>
+          <i data-lucide="star" width="14" height="14" style="fill:currentColor" aria-hidden="true"></i>
+        </div>
+        <p class="testi-text">Dépannage chaudière un samedi matin, intervention en 2h. Pièce remplacée, tout expliqué clairement. Sérieux professionnel rare. Je leur fais confiance pour tout l'entretien.</p>
+        <div class="testi-author">
+          <div class="testi-avatar" aria-hidden="true">M</div>
+          <div>
+            <p class="testi-name">Marc D.</p>
+            <p class="testi-loc">Lyon 3e — Gestionnaire locatif</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ
+     ============================================================ -->
+<section class="faq" aria-labelledby="faq-title" id="devis">
+  <div class="faq__inner">
+    <div class="faq__header reveal">
+      <span class="section-label">FAQ</span>
+      <h2 id="faq-title" class="section-title">Questions fréquentes</h2>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-item__btn" aria-expanded="false" aria-controls="faq1">
+        <span>Quelles aides pour une pompe à chaleur à Lyon ?</span>
+        <i data-lucide="plus" class="faq-item__icon" width="20" height="20" aria-hidden="true"></i>
+      </button>
+      <div class="faq-item__body" id="faq1" role="region">
+        <p>MaPrimeRénov' peut couvrir jusqu'à 70% du coût. En tant qu'installateur certifié RGE QualiPAC, ClimConfort vous accompagne dans toutes les démarches administratives pour maximiser vos aides.</p>
+      </div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-item__btn" aria-expanded="false" aria-controls="faq2">
+        <span>Dans quelles zones intervenez-vous autour de Lyon ?</span>
+        <i data-lucide="plus" class="faq-item__icon" width="20" height="20" aria-hidden="true"></i>
+      </button>
+      <div class="faq-item__body" id="faq2" role="region">
+        <p>Nous intervenons dans un rayon de 30km autour de Lyon 6e : Villeurbanne, Caluire-et-Cuire, Écully, Tassin-la-Demi-Lune, Saint-Priest, Vénissieux et les Monts d'Or.</p>
+      </div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-item__btn" aria-expanded="false" aria-controls="faq3">
+        <span>Quel délai pour obtenir un devis ?</span>
+        <i data-lucide="plus" class="faq-item__icon" width="20" height="20" aria-hidden="true"></i>
+      </button>
+      <div class="faq-item__body" id="faq3" role="region">
+        <p>Devis personnalisé et gratuit sous 48h. Un technicien se déplace si nécessaire pour évaluer vos besoins et contraintes techniques.</p>
+      </div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-item__btn" aria-expanded="false" aria-controls="faq4">
+        <span>Durée d'une installation de climatisation ?</span>
+        <i data-lucide="plus" class="faq-item__icon" width="20" height="20" aria-hidden="true"></i>
+      </button>
+      <div class="faq-item__body" id="faq4" role="region">
+        <p>Une installation split standard (1 unité intérieure) prend 4 à 6 heures. Pour les systèmes multi-split ou gainables, prévoir 1 à 2 jours selon la configuration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA FINAL
+     ============================================================ -->
+<section class="cta-final" aria-labelledby="cta-title">
+  <div class="cta-final__inner">
+    <h2 id="cta-title" class="cta-final__title">Prêt pour un confort<br>thermique sur-mesure ?</h2>
+    <p class="cta-final__sub">Étude technique gratuite sous 48h. Nos experts vous accompagnent de A à Z, de la conception à la mise en service.</p>
+    <div class="cta-final__btns">
+      <a href="#" class="btn btn-primary">
+        <i data-lucide="file-text" width="18" height="18" aria-hidden="true"></i>
+        Demander mon devis
+      </a>
+      <a href="tel:0437480336" class="btn btn-outline-white">
+        <i data-lucide="phone" width="18" height="18" aria-hidden="true"></i>
+        04 37 48 03 36
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer__grid">
+    <div class="footer__brand">
+      <a href="#" class="nav__logo">Clim<span style="color:var(--blue)">Confort</span></a>
+      <p>Expert certifié RGE en installation, entretien et dépannage CVC sur la métropole de Lyon depuis 2016.</p>
+    </div>
+    <div class="footer__col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Climatisation</a></li>
+        <li><a href="#">Pompe à chaleur</a></li>
+        <li><a href="#">Chaudières gaz</a></li>
+        <li><a href="#">Maintenance</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h4>Zones</h4>
+      <ul>
+        <li><a href="#">Lyon 6e</a></li>
+        <li><a href="#">Villeurbanne</a></li>
+        <li><a href="#">Caluire-et-Cuire</a></li>
+        <li><a href="#">Écully &amp; Tassin</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h4>Contact</h4>
+      <div class="footer__contact-item"><i data-lucide="phone" width="14" height="14" aria-hidden="true"></i><a href="tel:0437480336">04 37 48 03 36</a></div>
+      <div class="footer__contact-item"><i data-lucide="mail" width="14" height="14" aria-hidden="true"></i><a href="mailto:contact@climconfort-lyon.fr">contact@climconfort-lyon.fr</a></div>
+      <div class="footer__contact-item"><i data-lucide="clock" width="14" height="14" aria-hidden="true"></i><span>Lun–Ven : 08:30–18:30</span></div>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <p>© 2025 ClimConfort — Expert CVC certifié RGE à Lyon</p>
+    <ul class="footer__bottom-links">
+      <li><a href="#">Mentions légales</a></li>
+      <li><a href="#">Confidentialité</a></li>
+    </ul>
+  </div>
+</footer>
+
+<a href="tel:0437480336" class="mobile-tel" aria-label="Appeler ClimConfort">
+  <i data-lucide="phone" width="18" height="18" aria-hidden="true"></i>
+  04 37 48 03 36
+</a>
+
+<script>
+  window.addEventListener('load', () => { if (window.lucide) lucide.createIcons(); });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item__btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('is-open');
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('is-open');
+        i.querySelector('.faq-item__btn').setAttribute('aria-expanded','false');
+      });
+      if (!isOpen) { item.classList.add('is-open'); btn.setAttribute('aria-expanded','true'); }
+    });
+  });
+
+  // Scroll reveal
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }});
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+  }
+</script>
+
+</body>
+</html>
