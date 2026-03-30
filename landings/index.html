@@ -92,15 +92,15 @@
     .t-display {
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: clamp(3rem, 7.5vw, 4.8rem);
-      line-height: 1.02;
-      letter-spacing: -0.05em;
-      color: #0c0d12;
+      font-size: clamp(2.5rem, 6.5vw, 4.2rem); /* Réduit légèrement pour favoriser les 2 lignes */
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      color: #fff; /* Assuré en blanc pour le Hero */
     }
     .t-display em {
       font-style: italic;
-      color: #11A1AC; /* Changement de l'orange vers le Teal demandé */
-      font-weight: 500;
+      color: #11A1AC; 
+      font-weight: 700; /* Plus d'accent sur le Teal */
     }
     .t-body-xl { font-size: 1.25rem; font-weight: 400; color: rgba(12, 13, 18, 0.6); line-height: 1.6; letter-spacing: -0.01em; }
     .t-label   { font-size: 0.8125rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; opacity: 0.5; }
@@ -317,7 +317,7 @@
 
 
     .hero__inner { position: relative; z-index: 2; width: 100%; text-align: center; }
-    .hero__content { max-width: 960px; margin: 0 auto; margin-bottom: 96px; }
+    .hero__content { max-width: 1100px; margin: 0 auto; margin-bottom: 96px; }
     .hero__title { 
       margin-bottom: 24px; color: #fff; 
       text-shadow: 0 4px 24px rgba(0, 0, 0, 0.25); /* Subtle depth for readability */
@@ -940,7 +940,7 @@
       <div class="container">
         <div class="hero__content reveal">
           <h1 class="t-display hero__title">
-            L'expert en <em>climatisation silencieuse</em><br class="hide-mobile"> pour foyers exigeants
+            L'expert en <em>climatisation silencieuse</em><br class="hide-mobile"> pour les foyers exigeants
           </h1>
           <p class="t-body-xl hero__sub">
             Affordable, sustainable, and smart HVAC solutions for your all homes &amp; businesses in Lyon.
