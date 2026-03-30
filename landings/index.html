@@ -100,7 +100,17 @@
     .t-display em {
       font-style: italic;
       color: #11A1AC; 
-      font-weight: 700; /* Plus d'accent sur le Teal */
+      font-weight: 700;
+    }
+    /* Forçage des lignes sur desktop */
+    .t-display .line {
+      display: block;
+      white-space: nowrap;
+    }
+    @media (max-width: 768px) {
+      .t-display .line {
+        white-space: normal; /* Autorise le wrap sur mobile */
+      }
     }
     .t-body-xl { font-size: 1.25rem; font-weight: 400; color: rgba(12, 13, 18, 0.6); line-height: 1.6; letter-spacing: -0.01em; }
     .t-label   { font-size: 0.8125rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; opacity: 0.5; }
@@ -320,7 +330,12 @@
     .hero__content { max-width: 1200px; margin: 0 auto; margin-bottom: 96px; }
     .hero__title { 
       margin-bottom: 24px; color: #fff; 
-      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.25); /* Subtle depth for readability */
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+      width: 100vw;
+      max-width: 1440px; /* S'assure de ne pas être contraint par les 1200px du parent si besoin expert */
+      margin-left: -50vw;
+      left: 50%;
+      position: relative;
     } 
     .hero__sub { 
       max-width: 640px; margin: 0 auto 48px; color: rgba(255,255,255,0.9); 
@@ -940,7 +955,8 @@
       <div class="container">
         <div class="hero__content reveal">
           <h1 class="t-display hero__title">
-            L'expert en <em>climatisation silencieuse</em><br class="hide-mobile"> pour les foyers exigeants
+            <span class="line">L'expert en <em>climatisation silencieuse</em></span>
+            <span class="line">pour les foyers exigeants</span>
           </h1>
           <p class="t-body-xl hero__sub">
             Affordable, sustainable, and smart HVAC solutions for your all homes &amp; businesses in Lyon.
