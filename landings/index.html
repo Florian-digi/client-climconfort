@@ -352,24 +352,33 @@
     .glass-card { 
       padding: 40px; border-radius: 36px; text-align: left;
       display: flex; flex-direction: column; gap: 24px; position: relative; overflow: hidden;
-      min-height: 280px;
+      min-height: 320px; justify-content: space-between;
     }
     
-    .glass-card__content h3 { font-family: var(--font-display); font-size: 1.625rem; font-weight: 600; margin-bottom: 14px; letter-spacing: -0.02em; color: #fff; }
-    .glass-card__content p  { font-size: 0.875rem; opacity: 0.7; line-height: 1.7; font-weight: 500; max-width: 260px; color: #fff; }
+    .glass-card__content h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; margin-bottom: 14px; letter-spacing: -0.025em; color: #fff; line-height: 1.2; }
+    .glass-card__content p  { font-size: 0.9375rem; opacity: 0.75; line-height: 1.6; font-weight: 400; max-width: 280px; color: #fff; }
     
-    /* Middle Block Overhaul (Split layout) */
-    .glass-card--middle { flex-direction: row; padding: 0; gap: 0; color: #fff; }
-    .glass-card--middle .card-video { width: 44%; height: 280px; position: relative; overflow: hidden; background: #000; border-radius: 36px 0 0 36px; }
-    .glass-card--middle .card-video img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; filter: contrast(1.1) brightness(0.9); transition: 0.4s; }
-    .glass-card--middle:hover .card-video img { transform: scale(1.05); }
-    .glass-card--middle .play-btn { 
-      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); 
-      width: 52px; height: 52px; border-radius: 50%; background: #fff; 
-      display: flex; align-items: center; justify-content: center; color: #0c0d12;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.2); z-index: 2;
+    /* Middle Block Overhaul (Balanced 50/50) */
+    .glass-card--middle { flex-direction: row; padding: 0; gap: 0; color: #fff; min-height: 320px; }
+    .glass-card--middle .card-video { width: 50%; height: 100%; position: relative; overflow: hidden; background: #000; border-radius: 36px 0 0 36px; }
+    .glass-card--middle .card-video img { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; filter: contrast(1.05); transition: 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .glass-card--middle:hover .card-video img { transform: scale(1.08); }
+    
+    .glass-card--middle .card-stats { 
+      width: 50%; padding: 40px; display: flex; flex-direction: column; 
+      justify-content: center; gap: 24px; background: rgba(255,255,255,0.02);
     }
-    .glass-card--middle .card-stats { width: 56%; padding: 40px; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+    
+    .stat-item { display: flex; flex-direction: column; gap: 2px; }
+    .stat-number { font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; color: #467FFF; letter-spacing: -0.02em; }
+    .stat-label { font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.5; }
+    
+    .card-footer { 
+      margin-top: auto; padding-top: 20px; 
+      border-top: 1px solid rgba(255,255,255,0.1); 
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%;
+    }
     
     .avatar-stack { display: flex; align-items: center; margin-bottom: 12px; }
     .avatar-stack img { width: 36px; height: 36px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.4); margin-left: -10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
@@ -979,35 +988,36 @@
           <div class="glass-card glass reveal" style="transition-delay: 0.1s">
             <div class="glass-card__content">
               <h3>Vos artisans RGE à Lyon & Alentours</h3>
-              <p>Pas de plateforme téléphonique, mais une équipe basée à Lyon (69). En tant qu'installateur certifié RGE QualiPAC, nous pilotons votre dossier d'aides (CEE, MaPrimeRénov') de A à Z.</p>
+              <p>Pas de plateforme téléphonique, mais une équipe de proximité basée à Lyon (6). Nous pilotons vos aides de A à Z.</p>
             </div>
-            <a href="https://maps.app.goo.gl/C2V8u7v4G5rGvS7Y9" target="_blank" class="read-more">23 Av. Maréchal Foch, 69006 Lyon</a>
-            <div class="arrow-circ"><i data-lucide="map-pin" width="18"></i></div>
+            <div class="card-footer">
+              <a href="https://maps.app.goo.gl/C2V8u7v4G5rGvS7Y9" target="_blank" class="read-more">23 Av. Maréchal Foch, Lyon</a>
+              <div class="arrow-circ" style="position: static;"><i data-lucide="map-pin" width="16"></i></div>
+            </div>
           </div>
 
-          <!-- Card 2 (Middle - Video + Avatars) -->
+          <!-- Card 2 (Middle) -->
           <div class="glass-card glass glass-card--middle reveal" style="transition-delay: 0.2s">
             <div class="card-video">
               <img src="images/2025-11-06.webp" alt="entreprise climatisation lyon - réalisation ClimConfort" />
-              <div class="play-btn"><i data-lucide="star" width="16" fill="currentColor"></i></div>
             </div>
             <div class="card-stats">
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: left; width: 100%;">
-                <div>
-                  <div style="font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: #467FFF;">+200</div>
-                  <div class="t-label" style="font-size: 0.55rem; opacity: 0.7;">Avis Google</div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%;">
+                <div class="stat-item">
+                  <div class="stat-number">+200</div>
+                  <div class="stat-label">Avis Google</div>
                 </div>
-                <div>
-                  <div style="font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: #467FFF;">4,7/5</div>
-                  <div class="t-label" style="font-size: 0.55rem; opacity: 0.7;">Excellent (NPS)</div>
+                <div class="stat-item">
+                  <div class="stat-number">4,7/5</div>
+                  <div class="stat-label">Satisfaction</div>
                 </div>
-                <div>
-                  <div style="font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: #467FFF;">+1500</div>
-                  <div class="t-label" style="font-size: 0.55rem; opacity: 0.7;">Installations</div>
+                <div class="stat-item">
+                  <div class="stat-number">+1500</div>
+                  <div class="stat-label">Installations</div>
                 </div>
-                <div>
-                  <div style="font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: #467FFF;">10 ans</div>
-                  <div class="t-label" style="font-size: 0.55rem; opacity: 0.7;">D'expérience</div>
+                <div class="stat-item">
+                  <div class="stat-number">10 ans</div>
+                  <div class="stat-label">Expertise</div>
                 </div>
               </div>
             </div>
@@ -1017,10 +1027,12 @@
           <div class="glass-card glass reveal" style="transition-delay: 0.3s">
             <div class="glass-card__content">
               <h3>Matériel garanti & Pose certifiée</h3>
-              <p>Nous installons votre climatisation Pac Air / Air silencieuse et certifiée sous 21db, sous 15 jours. Garantie décennale + garantie constructeur</p>
+              <p>Installation silencieuse (21db) sous 15 jours. Garantie décennale + garantie constructeur incluses.</p>
             </div>
-            <a href="#about" class="read-more">Double garantie</a>
-            <div class="arrow-circ"><i data-lucide="shield-check" width="18"></i></div>
+            <div class="card-footer">
+              <a href="#about" class="read-more">Double garantie</a>
+              <div class="arrow-circ" style="position: static;"><i data-lucide="shield-check" width="16"></i></div>
+            </div>
           </div>
         </div>
 
