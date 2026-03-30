@@ -331,11 +331,11 @@
     .hero__title { 
       margin-bottom: 24px; color: #fff; 
       text-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
-      width: 100vw;
-      max-width: 1440px; /* S'assure de ne pas être contraint par les 1200px du parent si besoin expert */
-      margin-left: -50vw;
-      left: 50%;
+      width: 98vw; /* Presque plein écran pour éviter tout scroll horizontal résiduel */
       position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
     } 
     .hero__sub { 
       max-width: 640px; margin: 0 auto 48px; color: rgba(255,255,255,0.9); 
