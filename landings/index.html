@@ -172,6 +172,41 @@
           .form-card { padding: 40px 20px !important; }
           .form-grid { grid-template-columns: 1fr !important; }
         }
+
+        /* Mobile Menu Styles */
+        .mobile-nav-panel {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100vh;
+            background: #ffffff;
+            z-index: 100;
+            transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+        }
+        .mobile-nav-panel.open { right: 0; }
+        
+        .fixed-phone-btn {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            background: #467FF7;
+            color: white;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(70,127,247,0.3);
+            z-index: 90;
+            transition: 0.3s;
+        }
+        .fixed-phone-btn:active { transform: scale(0.9); }
+        .fixed-phone-btn span { font-size: 28px; }
     </style>
 </head>
 <body class="bg-surface font-body text-on-surface selection:bg-secondary-fixed selection:text-on-secondary-fixed">
@@ -188,12 +223,15 @@
 <a class="text-primary opacity-80 hover:text-secondary transition-colors duration-300 font-headline font-bold text-sm" href="#realisations">Réalisations</a>
 </div>
 <div class="flex items-center gap-4">
-<a class="flex items-center text-primary hover:text-secondary transition-colors" href="tel:0437480336">
+<a class="hidden md:flex items-center text-primary hover:text-secondary transition-colors" href="tel:0437480336">
 <span class="material-symbols-outlined" data-icon="call">call</span>
 </a>
-<a href="#devis" class="text-white px-6 py-2.5 rounded-xl font-bold text-sm scale-95 active:scale-90 transition-transform shadow-sm" style="background:#467FF7; font-family:'Poppins',sans-serif;">
+<a href="#devis" class="hidden md:block text-white px-6 py-2.5 rounded-xl font-bold text-sm scale-95 active:scale-90 transition-transform shadow-sm" style="background:#467FF7; font-family:'Poppins',sans-serif;">
   Devis Gratuit
 </a>
+<button id="burger-toggle" class="md:hidden flex items-center text-primary">
+  <span class="material-symbols-outlined" style="font-size:32px">menu</span>
+</button>
 </div>
 </div>
 </nav>
@@ -1396,4 +1434,58 @@ document.addEventListener('DOMContentLoaded', function() {
 </div>
 </div>
 </footer>
+
+<!-- Mobile Menu Panel -->
+<div id="mobile-nav" class="mobile-nav-panel md:hidden">
+    <div class="flex justify-between items-center mb-12">
+        <img alt="ClimConfort" class="h-8 w-auto" src="img/logo.webp"/>
+        <button id="burger-close" class="text-primary">
+            <span class="material-symbols-outlined" style="font-size:32px">close</span>
+        </button>
+    </div>
+    <div class="flex flex-col gap-6">
+        <a class="mobile-nav-link text-2xl font-headline font-extrabold text-primary" href="#a-propos">À propos</a>
+        <a class="mobile-nav-link text-2xl font-headline font-extrabold text-primary" href="#comment-ca-marche">Nos Services</a>
+        <a class="mobile-nav-link text-2xl font-headline font-extrabold text-primary" href="#temoignages">Témoignages</a>
+        <a class="mobile-nav-link text-2xl font-headline font-extrabold text-primary" href="#realisations">Réalisations</a>
+        <a class="mobile-nav-link text-2xl font-headline font-extrabold text-secondary mt-4 flex items-center gap-2" href="#devis">
+            Devis Gratuit
+            <span class="material-symbols-outlined">arrow_forward</span>
+        </a>
+    </div>
+    <div class="mt-auto pb-12 border-t border-outline-variant/10 pt-8">
+        <p class="text-xs font-bold uppercase tracking-widest text-primary/40 mb-4">Contact direct</p>
+        <a href="tel:0437480336" class="text-xl font-headline font-bold text-primary flex items-center gap-3">
+            <span class="material-symbols-outlined text-secondary">call</span>
+            04 37 48 03 36
+        </a>
+    </div>
+</div>
+
+<!-- Fixed Call Button Mobile -->
+<a href="tel:0437480336" class="fixed-phone-btn md:hidden">
+    <span class="material-symbols-outlined">call</span>
+</a>
+
+<script>
+    const burgerToggle = document.getElementById('burger-toggle');
+    const burgerClose = document.getElementById('burger-close');
+    const mobileNav = document.getElementById('mobile-nav');
+    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+    function toggleMenu() {
+        mobileNav.classList.toggle('open');
+        document.body.classList.toggle('overflow-hidden');
+    }
+
+    burgerToggle.addEventListener('click', toggleMenu);
+    burgerClose.addEventListener('click', toggleMenu);
+    
+    mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            mobileNav.classList.remove('open');
+            document.body.classList.remove('overflow-hidden');
+        });
+    });
+</script>
 </body></html>
