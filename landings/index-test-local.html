@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ClimConfort - Climatisation &amp; PAC Air/Air à Lyon</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="tailwind.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-nav {
+        background: rgba(247, 249, 251, 0.8);
+        backdrop-filter: blur(20px);
+      }
+      .stagger-headline {
+        letter-spacing: -0.02em;
+      }
+      details[open] summary .expand-icon {
+        transform: rotate(180deg);
+      }
+        /* Marquee Animation */
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-container {
+            overflow: hidden;
+            user-select: none;
+            display: flex;
+            gap: 4rem;
+            position: relative;
+            padding: 2rem 0;
+        }
+        .marquee-content {
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            min-width: 100%;
+            gap: 4rem;
+            animation: marquee 30s linear infinite;
+        }
+        .marquee-content img {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+            filter: grayscale(0);
+            transition: all 0.3s ease;
+            opacity: 0.8;
+        }
+        .marquee-content img:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        /* ── Contact Form (Lead Center) ── */
+        .contact-form-section { padding: 40px 0 100px; background: #f7f9fb; }
+        .form-card {
+          background: #fff; border-radius: 48px; padding: 60px;
+          width: 94%; max-width: 1000px; margin: 0 auto;
+          box-shadow: 0 40px 100px rgba(0,0,0,0.03);
+        }
+        .form-title-wrap { text-align: center; margin-bottom: 48px; }
+        .form-title-wrap h2 { font-size: 2.5rem; font-family: 'Manrope', sans-serif; font-weight: 800; color: #00152a; margin-bottom: 12px; }
+        .form-title-wrap p { opacity: 0.6; font-size: 1.125rem; }
+        .purpose-tabs {
+          display: flex; gap: 8px; background: #f8f8f8; padding: 6px;
+          border-radius: 12px; margin-bottom: 40px;
+        }
+        .purpose-tab {
+          flex: 1; text-align: center; padding: 14px; border-radius: 8px;
+          font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: 0.3s;
+          color: #777;
+        }
+        .purpose-tab.active { background: #fff; color: #00152a; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .form-grid { display: grid; gap: 24px; margin-bottom: 32px; }
+        @media (min-width: 768px) { .form-grid { grid-template-columns: 1fr 1fr; } }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-label { font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.8; }
+        .form-input, .form-select {
+          padding: 16px 20px; border-radius: 12px; border: 1px solid rgba(0,0,0,0.1);
+          font-size: 0.9375rem; background: #fdfdfd; transition: 0.3s; font-family: 'Inter', sans-serif;
+        }
+        .form-input:focus, .form-select:focus { border-color: #00152a; outline: none; background: #fff; box-shadow: 0 0 0 4px rgba(0,21,42,0.08); }
+        .form-rooms { display: flex; gap: 10px; flex-wrap: wrap; }
+        .room-btn {
+          padding: 10px 18px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.1);
+          background: #fff; font-size: 0.875rem; cursor: pointer; transition: 0.3s;
+        }
+        .room-btn.active { border-color: #006d37; color: #006d37; background: rgba(0,109,55,0.05); }
+        .legal-check { display: flex; gap: 12px; align-items: flex-start; margin-top: 24px; }
+        .legal-check input { margin-top: 4px; border-radius: 4px; cursor: pointer; accent-color: #006d37; }
+        .legal-check label { font-size: 0.8125rem; line-height: 1.5; opacity: 0.6; cursor: pointer; }
+        .btn-submit {
+          width: 100%; padding: 20px; border-radius: 16px;
+          background: #467FF7; color: #fff; font-weight: 700; font-size: 1rem;
+          border: none; cursor: pointer; transition: 0.3s; margin-top: 32px;
+          display: flex; align-items: center; justify-content: center; gap: 12px;
+          font-family: 'Poppins', sans-serif;
+        }
+        .btn-submit:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(70,127,247,0.3); }
+        @media (max-width: 767px) {
+          .form-card { padding: 40px 20px !important; }
+          .form-grid { grid-template-columns: 1fr !important; }
+        }
+
+        /* Mobile Menu Styles */
+        .mobile-nav-panel {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100vh;
+            background: #ffffff;
+            z-index: 100;
+            transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+        }
+        .mobile-nav-panel.open { right: 0; }
+        
+        .fixed-phone-btn {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            background: #467FF7;
+            color: white;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(70,127,247,0.3);
+            z-index: 90;
+            transition: 0.3s;
+        }
+        .fixed-phone-btn:active { transform: scale(0.9); }
+        .fixed-phone-btn span { font-size: 28px; }
+
+        /* Marquee Animation */
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        @media (max-width: 767px) {
+            .mobile-marquee-container {
+                overflow: hidden;
+                width: 100%;
+            }
+            .mobile-marquee-content {
+                display: flex;
+                width: max-content;
+                animation: marquee 25s linear infinite;
+                gap: 3rem;
+            }
+            .marquee-item {
+                flex-shrink: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 glass-nav shadow-sm">
+<div class="max-w-7xl mx-auto flex justify-between items-center px-8 py-4">
+<a class="flex items-center" href="#">
+  <img alt="ClimConfort" class="h-10 w-auto" src="img/logo.webp"/>
+</a>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-primary opacity-80 hover:text-secondary transition-colors duration-300 font-headline font-bold text-sm" href="#a-propos">À propos</a>
+<a class="text-primary opacity-80 hover:text-secondary transition-colors duration-300 font-headline font-bold text-sm" href="#comment-ca-marche">Nos Services</a>
+<a class="text-primary opacity-80 hover:text-secondary transition-colors duration-300 font-headline font-bold text-sm" href="#temoignages">Témoignages</a>
+<a class="text-primary opacity-80 hover:text-secondary transition-colors duration-300 font-headline font-bold text-sm" href="#realisations">Réalisations</a>
+</div>
+<div class="flex items-center gap-4">
+<a class="hidden md:flex items-center text-primary hover:text-secondary transition-colors" href="tel:0437480336">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+</a>
+<a href="#devis" class="hidden md:block text-white px-6 py-2.5 rounded-xl font-bold text-sm scale-95 active:scale-90 transition-transform shadow-sm" style="background:#467FF7; font-family:'Poppins',sans-serif;">
+  Devis Gratuit
+</a>
+<button id="burger-toggle" class="md:hidden flex items-center text-primary">
+  <span class="material-symbols-outlined" style="font-size:32px">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- SECTION 1: Hero -->
+<header class="relative pt-32 pb-20 overflow-hidden bg-surface">
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="z-10">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold mb-6" style=""><span class="material-symbols-outlined text-sm" data-icon="energy_savings_leaf" style="">energy_savings_leaf</span>
+                    Climatisation Pac Air Air
+                </div>
+<h1 class="text-5xl md:text-6xl font-headline font-extrabold text-primary leading-[1.1] stagger-headline mb-6" style="">Installez votre climatisation réversible au meilleur prix à Lyon.</h1>
+<p class="text-lg text-on-surface-variant mb-8 max-w-xl" style="">
+                    Restez au chaud l'hiver et au frais l'été tout en divisant votre facture de chauffage par 3.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 mb-8">
+<a href="#devis" class="inline-block text-white px-8 py-4 rounded-xl font-bold text-lg hover:shadow-xl transition-all" style="background:#467FF7; font-family:'Poppins',sans-serif;">
+  Devis gratuit sous 24h
+</a>
+<a href="tel:0437480336" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-bold text-lg border-2 transition-all" style="border-color:#11A1AC; color:#11A1AC; font-family:'Poppins',sans-serif;">
+  <span class="material-symbols-outlined text-xl">call</span>
+  04 37 48 03 36
+</a>
+</div>
+<div class="flex flex-wrap items-center gap-4 text-sm font-semibold text-primary/70">
+<div class="flex items-center gap-1.5" style="">
+<span class="material-symbols-outlined text-secondary" data-icon="location_on" style="">location_on</span>
+                        📍 Intervention Lyon (69) &amp; Rayon 40km
+                    </div>
+<div class="w-1 h-1 bg-outline-variant rounded-full"></div>
+<div class="flex items-center gap-1.5" style="">
+<span class="material-symbols-outlined text-secondary" data-icon="verified" style="">verified</span>
+                        Artisan RGE QualiPAC
+                    </div>
+</div>
+<!-- Certifications Zone -->
+<div class="mt-10">
+    <p class="text-xs font-bold uppercase tracking-widest text-primary/40 mb-4">Nos certifications officielles</p>
+    <div class="flex flex-wrap items-center gap-6">
+        <img src="img/certif/certificat-entretien-clim.webp" alt="Certification RGE QualiPAC" class="h-12 w-auto opacity-80 hover:opacity-100 transition-all filter grayscale hover:grayscale-0">
+    </div>
+</div>
+</div>
+<div class="relative">
+<div class="aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-500">
+    <img class="w-full h-full object-cover" src="img/hero-worker.webp" alt="Installation ClimConfort" style=""/>
+</div>
+<!-- Silence Royal bubble higher for design balance -->
+<div class="absolute -top-8 -right-8 bg-surface-container-lowest p-6 rounded-2xl shadow-xl flex items-center gap-4 border border-outline-variant/10 -rotate-3 hover:rotate-0 transition-transform">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="ac_unit" style="">ac_unit</span>
+</div>
+<div>
+<div class="text-primary font-bold" style="">21dB - Silence Royal</div>
+<div class="text-on-surface-variant text-sm" style="">Même la nuit</div>
+</div>
+</div>
+<!-- Other bubbles at bottom -->
+<div class="absolute -bottom-8 -left-8 flex flex-col gap-4">
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-xl flex items-center gap-4 border border-outline-variant/10">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="euro_symbol" style="">euro_symbol</span>
+</div>
+<div>
+<div class="text-primary font-bold" style="">Dès 45 € / mois (1)</div>
+<div class="text-on-surface-variant text-sm" style="">✅ Ou dès 2 100 € TTC</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-xl flex items-center gap-4 border border-outline-variant/10 translate-x-8">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="schedule" style="">schedule</span>
+</div>
+<div>
+<div class="text-primary font-bold" style="">Pose sous 15j</div>
+<div class="text-on-surface-variant text-sm" style="">&amp; Mise en service incluses</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- SECTION 2: Trust Bar -->
+<section class="bg-surface-container-low py-8 overflow-hidden">
+<div class="max-w-7xl mx-auto px-8 mobile-marquee-container">
+<div class="flex items-center justify-between gap-12 text-on-surface-variant font-bold text-sm tracking-wide mobile-marquee-content">
+    <!-- Set 1 -->
+    <div class="flex items-center gap-2 marquee-item">
+        <span class="text-secondary font-extrabold text-lg">211</span> avis clients (4.6/5 ⭐)
+    </div>
+    <div class="w-1 h-1 bg-outline-variant rounded-full shrink-0 md:block hidden"></div>
+    <div class="flex items-center gap-2 marquee-item">
+        <span class="text-secondary font-extrabold text-lg">1500</span> installations réussies
+    </div>
+    <div class="w-1 h-1 bg-outline-variant rounded-full shrink-0 md:block hidden"></div>
+    <div class="flex items-center gap-2 marquee-item">
+        <span class="text-secondary font-extrabold text-lg">8 ans</span> d’expérience lyonnaise
+    </div>
+    <div class="w-1 h-1 bg-outline-variant rounded-full shrink-0 md:block hidden"></div>
+    <div class="flex items-center gap-2 marquee-item">
+        Garantie Décennale
+    </div>
+    
+    <!-- Duplicated Set for Mobile Marquee Loop -->
+    <div class="flex md:hidden items-center gap-2 marquee-item">
+        <span class="text-secondary font-extrabold text-lg">211</span> avis clients (4.6/5 ⭐)
+    </div>
+    <div class="flex md:hidden items-center gap-2 marquee-item">
+        <span class="text-secondary font-extrabold text-lg">1500</span> installations réussies
+    </div>
+    <div class="flex md:hidden items-center gap-2 marquee-item">
+        <span class="text-secondary font-extrabold text-lg">8 ans</span> d’expérience lyonnaise
+    </div>
+    <div class="flex md:hidden items-center gap-2 marquee-item">
+        Garantie Décennale
+    </div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: Expertise 40/60 -->
+<section class="py-24 bg-surface">
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-10 gap-16 items-center">
+<div class="md:col-span-4 relative">
+<div class="rounded-3xl overflow-hidden shadow-lg aspect-square">
+<img class="w-full h-full object-cover" alt="Technicien ClimConfort en pleine installation d'une unité de climatisation" src="./images/photo-pose.webp" style=""/>
+</div>
+<div class="absolute -top-6 -right-6 bg-primary text-on-primary p-8 rounded-full w-32 h-32 flex flex-col items-center justify-center text-center leading-tight">
+<span class="text-3xl font-bold" style="">60%</span>
+<span class="text-[10px] uppercase font-bold tracking-widest" style="">Expertise</span>
+</div>
+</div>
+<div class="md:col-span-6">
+<div class="text-secondary font-bold tracking-widest text-xs uppercase mb-4" style="">L'ART DE LA POSE</div>
+<h2 class="text-4xl font-headline font-extrabold text-primary mb-6 leading-tight" style="">
+                    60% de votre confort dépend de la main qui pose la machine.
+                </h2>
+<div class="space-y-6 text-on-surface-variant text-lg">
+<p class="" style="">
+                        Beaucoup vendent une boîte blanche. Chez <span class="text-primary font-bold" style="">ClimConfort</span>, nous installons un système. La machine représente 40% du résultat. Les 60% restants ? 
+                    </p>
+<p class="" style="">
+                        C’est la précision de la pose, l’étanchéité parfaite et les finitions que vous ne voyez pas. Un mauvais branchement, et c’est le bruit ou la fuite garantis. Faites le choix de l’artisan, pas du vendeur.
+                    </p>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 4: The 4 Pillars -->
+<section class="py-24 bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Pillar 0 (New) -->
+<div class="bg-surface-container-lowest p-10 rounded-3xl shadow-sm hover:shadow-xl transition-shadow group border border-outline-variant/10">
+<div class="w-14 h-14 bg-secondary-container rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-secondary-container text-3xl" data-icon="euro_symbol" style="">euro_symbol</span>
+</div>
+<h3 class="text-2xl font-headline font-extrabold text-primary mb-4" style="">Primes &amp; TVA à 10%</h3>
+<p class="text-on-surface-variant leading-relaxed" style="">
+                        Profitez des Primes Énergie et d'une TVA réduite à 10% seulement pour votre installation d'une pac air / air. Un investissement durable qui s'amortit grâce à vos économies de chauffage.
+                    </p>
+</div>
+<!-- Pillar 1 -->
+<div class="bg-surface-container-lowest p-10 rounded-3xl shadow-sm hover:shadow-xl transition-shadow group border border-outline-variant/10">
+<div class="w-14 h-14 bg-secondary-container rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-secondary-container text-3xl" data-icon="volume_off" style="">volume_off</span>
+</div>
+<h3 class="text-2xl font-headline font-extrabold text-primary mb-4" style="">Silence Royal (21dB)</h3>
+<p class="text-on-surface-variant leading-relaxed" style="">
+                        Dormez la fenêtre fermée, dans un calme absolu. Nos unités extérieures sont certifiées sous 21dB — moins qu’un chuchotement. Vos voisins ne sauront même pas qu’elle tourne.
+                    </p>
+</div>
+<!-- Pillar 2 -->
+<div class="bg-surface-container-lowest p-10 rounded-3xl shadow-sm hover:shadow-xl transition-shadow group border border-outline-variant/10">
+<div class="w-14 h-14 bg-secondary-container rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-secondary-container text-3xl" data-icon="visibility_off" style="">visibility_off</span>
+</div>
+<h3 class="text-2xl font-headline font-extrabold text-primary mb-4" style="">L’Intégration Invisible</h3>
+<p class="text-on-surface-variant leading-relaxed" style="">
+                        Fini les câbles apparents et les goulottes moches dans le salon. Nous assurons une pose 'Zéro Trace' pour préserver l'esthétique de votre intérieur. Madame valide, Monsieur respire.
+                    </p>
+</div>
+<!-- Pillar 3 -->
+<div class="bg-surface-container-lowest p-10 rounded-3xl shadow-sm hover:shadow-xl transition-shadow group border border-outline-variant/10">
+<div class="w-14 h-14 bg-secondary-container rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-secondary-container text-3xl" data-icon="trending_down" style="">trending_down</span>
+</div>
+<h3 class="text-2xl font-headline font-extrabold text-primary mb-4" style="">Économies x3</h3>
+<p class="text-on-surface-variant leading-relaxed" style="">
+                        Grâce au rendement haute performance (COP), pour 1€ d'électricité consommé, vous produisez 3€ de chaleur. Un investissement qui se finance par vos économies d'énergie.
+                    </p>
+                </div>
+                <!-- Bouton sous le bloc Economies x3 sur mobile -->
+                <div class="mt-4 md:hidden">
+                    <a href="#devis" class="inline-block w-full text-center text-white px-6 py-4 rounded-xl font-bold text-sm shadow-lg active:scale-95 transition-transform" style="background:#467FF7; font-family:'Poppins',sans-serif;">
+                        Devis offert
+                    </a>
+                </div>
+
+</div>
+</div>
+</section>
+<!-- NEW SECTION: Produits (Une PAC pour chaque besoin) -->
+<section class="py-24 bg-surface" id="solutions">
+<div class="max-w-7xl mx-auto px-8">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+<div>
+<div class="text-secondary font-bold tracking-widest text-xs uppercase mb-4" style="">NOS SOLUTIONS THERMIQUES</div>
+<h2 class="text-4xl font-headline font-extrabold text-primary" style="">Une PAC air / air pour chaque besoin !</h2>
+</div>
+<p class="text-on-surface-variant max-w-sm" style="">
+                    Nous sélectionnons les meilleures configurations pour votre confort, de l'appartement en centre-ville à la maison d'architecte.
+                </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Card 1: Mono-split -->
+            <div class="bg-surface-container-low rounded-[2rem] flex flex-col border border-outline-variant/5 hover:shadow-2xl transition-all duration-500 group overflow-hidden h-full">
+                <div class="h-52 overflow-hidden">
+                    <img src="img/products/clim-monosplit.webp" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Climatisation Mono-split">
+                </div>
+                <div class="p-8 flex flex-col flex-grow">
+                    <h3 class="text-2xl font-headline font-extrabold text-primary mb-6" style="">Mono-split (1 pièce)</h3>
+                    <ul class="space-y-4 mb-8 flex-grow">
+                        <li class="flex items-start gap-2 text-sm font-semibold text-on-surface-variant" style="">
+                            <span class="material-symbols-outlined text-secondary text-lg" data-icon="check_circle" style="">check_circle</span>
+                            Confort immédiat été comme hiver (PAC réversible)
+                        </li>
+                        <li class="flex items-start gap-2 text-sm font-semibold text-on-surface-variant" style="">
+                            <span class="material-symbols-outlined text-secondary text-lg" data-icon="check_circle" style="">check_circle</span>
+                            Installation rapide et coût maîtrisé
+                        </li>
+                        <li class="flex items-start gap-2 text-sm font-semibold text-on-surface-variant" style="">
+                            <span class="material-symbols-outlined text-secondary text-lg" data-icon="check_circle" style="">check_circle</span>
+                            Idéal pour une pièce (salon, chambre, bureau)
+                        </li>
+                        <li class="flex items-start gap-2 text-sm font-semibold text-on-surface-variant" style="">
+                            <span class="material-symbols-outlined text-secondary text-lg" data-icon="check_circle" style="">check_circle</span>
+                            Très bon rendement énergétique
+                        </li>
+                    </ul>
+                    <div class="mt-auto pt-6 border-t border-outline-variant/10">
+                        <div class="text-[10px] font-black uppercase tracking-widest text-secondary mb-2" style="">Idéale pour :</div>
+                        <p class="text-xs font-bold text-primary flex items-center gap-1" style="">
+                            <span class="material-symbols-outlined text-xs" data-icon="chevron_right" style="">chevron_right</span> 
+                            Studio, chambre, bureau, local professionnel
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Multi-split -->
+            <div class="bg-surface-container-low rounded-[2rem] flex flex-col border border-outline-variant/5 hover:shadow-2xl transition-all duration-500 group overflow-hidden h-full">
+                <div class="h-52 overflow-hidden bg-white/50 p-4">
+                    <img src="img/products/clim-multisplit.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" alt="Climatisation Multi-split">
+                </div>
+                <div class="p-8 flex flex-col flex-grow">
+                    <h3 class="text-2xl font-headline font-extrabold text-primary mb-6" style="">Multi-split (plusieurs pièces)</h3>
+                    <ul class="space-y-4 mb-8 flex-grow">
+                        <li class="flex items-start gap-2 text-sm font-semibold text-on-surface-variant" style="">
+                            <span class="material-symbols-outlined text-secondary text-lg" data-icon="check_circle" style="">check_circle</span>
+                            Climatisation de plusieurs pièces avec une seule installation
+                        </li>
+                        <li class="flex items-start gap-2 text-sm font-semibold text-on-surface-variant" style="">
+                            <span class="material-symbols-outlined text-secondary text-lg" data-icon="check_circle" style="">check_circle</span>
+                            Température réglable pièce par pièce
+                        </li>
+                        <li class="flex items-start gap-2 text-sm font-semibold text-on-surface-variant" style="">
+                            <span class="material-symbols-outlined text-secondary text-lg" data-icon="check_circle" style="">check_circle</span>
+                            Solution évolutive (ajout d’unités possible)
+                        </li>
+                        <li class="flex items-start gap-2 text-sm font-semibold text-on-surface-variant" style="">
+                            <span class="material-symbols-outlined text-secondary text-lg" data-icon="check_circle" style="">check_circle</span>
+                            Gain de place extérieur
+                        </li>
+                    </ul>
+                    <div class="mt-auto pt-6 border-t border-outline-variant/10">
+                        <div class="text-[10px] font-black uppercase tracking-widest text-secondary mb-2" style="">Idéale pour :</div>
+                        <p class="text-xs font-bold text-primary flex items-center gap-1" style="">
+                            <span class="material-symbols-outlined text-xs" data-icon="chevron_right" style="">chevron_right</span> 
+                            Appartement T3/T4, maison, bureaux
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Cassette -->
+            <div class="bg-surface-container-low rounded-[2rem] flex flex-col border border-outline-variant/5 hover:shadow-2xl transition-all duration-500 group overflow-hidden h-full">
+                <div class="h-52 overflow-hidden">
+                    <img src="img/products/clim-cassette.webp" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Climatisation Cassette">
+                </div>
+                <div class="p-8 flex flex-col flex-grow">
+                    <h3 class="text-2xl font-headline font-extrabold text-primary mb-6" style="">Climatisation cassette</h3>
+                    <ul class="space-y-4 mb-8 flex-grow">
+                        <li class="flex items-start gap-2 text-sm font-semibold text-on-surface-variant" style="">
+                            <span class="material-symbols-outlined text-secondary text-lg" data-icon="check_circle" style="">check_circle</span>
+                            Diffusion uniforme dans toute la pièce
+                        </li>
+                        <li class="flex items-start gap-2 text-sm font-semibold text-on-surface-variant" style="">
+                            <span class="material-symbols-outlined text-secondary text-lg" data-icon="check_circle" style="">check_circle</span>
+                            Discrétion totale (seule la grille est visible)
+                        </li>
+                        <li class="flex items-start gap-2 text-sm font-semibold text-on-surface-variant" style="">
+                            <span class="material-symbols-outlined text-secondary text-lg" data-icon="check_circle" style="">check_circle</span>
+                            Idéal pour grands volumes
+                        </li>
+                        <li class="flex items-start gap-2 text-sm font-semibold text-on-surface-variant" style="">
+                            <span class="material-symbols-outlined text-secondary text-lg" data-icon="check_circle" style="">check_circle</span>
+                            Silencieuse et performante
+                        </li>
+                    </ul>
+                    <div class="mt-auto pt-6 border-t border-outline-variant/10">
+                        <div class="text-[10px] font-black uppercase tracking-widest text-secondary mb-2" style="">Idéale pour :</div>
+                        <p class="text-xs font-bold text-primary flex items-center gap-1" style="">
+                            <span class="material-symbols-outlined text-xs" data-icon="chevron_right" style="">chevron_right</span> 
+                            Bureaux, commerces, restaurants, grands salons
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Gainable -->
+            <div class="bg-surface-container-low rounded-[2rem] flex flex-col border border-outline-variant/5 hover:shadow-2xl transition-all duration-500 group overflow-hidden h-full">
+                <div class="h-52 overflow-hidden">
+                    <img src="img/products/clim-gainable.webp" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Climatisation Gainable">
+                </div>
+                <div class="p-8 flex flex-col flex-grow">
+                    <h3 class="text-2xl font-headline font-extrabold text-primary mb-6" style="">Climatisation gainable</h3>
+                    <ul class="space-y-4 mb-8 flex-grow">
+                        <li class="flex items-start gap-2 text-sm font-semibold text-on-surface-variant" style="">
+                            <span class="material-symbols-outlined text-secondary text-lg" data-icon="check_circle" style="">check_circle</span>
+                            Invisible (aucune unité apparente)
+                        </li>
+                        <li class="flex items-start gap-2 text-sm font-semibold text-on-surface-variant" style="">
+                            <span class="material-symbols-outlined text-secondary text-lg" data-icon="check_circle" style="">check_circle</span>
+                            Confort homogène dans tout le logement
+                        </li>
+                        <li class="flex items-start gap-2 text-sm font-semibold text-on-surface-variant" style="">
+                            <span class="material-symbols-outlined text-secondary text-lg" data-icon="check_circle" style="">check_circle</span>
+                            Ultra silencieuse
+                        </li>
+                        <li class="flex items-start gap-2 text-sm font-semibold text-on-surface-variant" style="">
+                            <span class="material-symbols-outlined text-secondary text-lg" data-icon="check_circle" style="">check_circle</span>
+                            Pilotage centralisé ou pièce par pièce
+                        </li>
+                    </ul>
+                    <div class="mt-auto pt-6 border-t border-outline-variant/10">
+                        <div class="text-[10px] font-black uppercase tracking-widest text-secondary mb-2" style="">Idéale pour :</div>
+                        <p class="text-xs font-bold text-primary flex items-center gap-1" style="">
+                            <span class="material-symbols-outlined text-xs" data-icon="chevron_right" style="">chevron_right</span> 
+                            Maisons, rénovations haut de gamme, architectes
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: Eau Perdue -->
+            <div class="bg-surface-container-low rounded-[2rem] flex flex-col border border-outline-variant/5 hover:shadow-2xl transition-all duration-500 group overflow-hidden h-full">
+                <div class="h-52 overflow-hidden bg-white/50 p-4">
+                    <img src="img/products/clim-eau-perdue.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" alt="Climatisation Eau Perdue">
+                </div>
+                <div class="p-8 flex flex-col flex-grow">
+                    <h3 class="text-2xl font-headline font-extrabold text-primary mb-6" style="">Climatisation à eau perdue</h3>
+                    <ul class="space-y-4 mb-8 flex-grow">
+                        <li class="flex items-start gap-2 text-sm font-semibold text-on-surface-variant" style="">
+                            <span class="material-symbols-outlined text-secondary text-lg" data-icon="check_circle" style="">check_circle</span>
+                            Aucune unité extérieure visible
+                        </li>
+                        <li class="flex items-start gap-2 text-sm font-semibold text-on-surface-variant" style="">
+                            <span class="material-symbols-outlined text-secondary text-lg" data-icon="check_circle" style="">check_circle</span>
+                            Compatible bâtiments classés / copro strictes
+                        </li>
+                        <li class="flex items-start gap-2 text-sm font-semibold text-on-surface-variant" style="">
+                            <span class="material-symbols-outlined text-secondary text-lg" data-icon="check_circle" style="">check_circle</span>
+                            Installation discrète
+                        </li>
+                        <li class="flex items-start gap-2 text-sm font-semibold text-on-surface-variant" style="">
+                            <span class="material-symbols-outlined text-secondary text-lg" data-icon="check_circle" style="">check_circle</span>
+                            Faible bruit
+                        </li>
+                    </ul>
+                    <div class="mt-auto pt-6 border-t border-outline-variant/10">
+                        <div class="text-[10px] font-black uppercase tracking-widest text-secondary mb-2" style="">Idéale pour :</div>
+                        <p class="text-xs font-bold text-primary flex items-center gap-1" style="">
+                            <span class="material-symbols-outlined text-xs" data-icon="chevron_right" style="">chevron_right</span> 
+                            Centre-ville, immeubles classés, bureaux
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6: Monobloc -->
+            <div class="bg-surface-container-low rounded-[2rem] flex flex-col border border-outline-variant/5 hover:shadow-2xl transition-all duration-500 group overflow-hidden h-full">
+                <div class="h-52 overflow-hidden">
+                    <img src="img/products/clim-monobloc.webp" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Climatisation Monobloc">
+                </div>
+                <div class="p-8 flex flex-col flex-grow">
+                    <h3 class="text-2xl font-headline font-extrabold text-primary mb-6" style="">Climatisation monobloc</h3>
+                    <ul class="space-y-4 mb-8 flex-grow">
+                        <li class="flex items-start gap-2 text-sm font-semibold text-on-surface-variant" style="">
+                            <span class="material-symbols-outlined text-secondary text-lg" data-icon="check_circle" style="">check_circle</span>
+                            Installation simple (peu de travaux)
+                        </li>
+                        <li class="flex items-start gap-2 text-sm font-semibold text-on-surface-variant" style="">
+                            <span class="material-symbols-outlined text-secondary text-lg" data-icon="check_circle" style="">check_circle</span>
+                            Idéal en appartement ou location
+                        </li>
+                        <li class="flex items-start gap-2 text-sm font-semibold text-on-surface-variant" style="">
+                            <span class="material-symbols-outlined text-secondary text-lg" data-icon="check_circle" style="">check_circle</span>
+                            Solution rapide à mettre en place
+                        </li>
+                        <li class="flex items-start gap-2 text-sm font-semibold text-on-surface-variant" style="">
+                            <span class="material-symbols-outlined text-secondary text-lg" data-icon="check_circle" style="">check_circle</span>
+                            Compact et pratique
+                        </li>
+                    </ul>
+                    <div class="mt-auto pt-6 border-t border-outline-variant/10">
+                        <div class="text-[10px] font-black uppercase tracking-widest text-secondary mb-2" style="">Idéale pour :</div>
+                        <p class="text-xs font-bold text-primary flex items-center gap-1" style="">
+                            <span class="material-symbols-outlined text-xs" data-icon="chevron_right" style="">chevron_right</span> 
+                            Locataires, petites surfaces, usage ponctuel
+                        </p>
+                    </div>
+                </div>
+                <!-- Bouton sous le bloc Monobloc sur mobile -->
+                <div class="mt-4 md:hidden">
+                    <a href="#devis" class="inline-block w-full text-center text-white px-6 py-4 rounded-xl font-bold text-sm shadow-lg active:scale-95 transition-transform" style="background:#467FF7; font-family:'Poppins',sans-serif;">
+                        Devis gratuit
+                    </a>
+                </div>
+
+            </div>
+    </section>
+
+    <!-- SECTION: Nos tarifs (Pricing) -->
+    <section class="py-24 bg-[#f8fbfe] border-y border-outline-variant/10">
+        <div class="max-w-7xl mx-auto px-8 text-center mb-16">
+            <h2 class="text-4xl font-headline font-extrabold text-[#467FF7] mb-4">Nos tarifs, tout inclus</h2>
+            <p class="text-lg text-on-surface-variant max-w-2xl mx-auto mb-4 font-medium">Matériel + pose + mise en service. Aucune surprise à la facture.</p>
+            <p class="text-secondary font-bold text-sm bg-secondary/5 inline-block px-4 py-2 rounded-full border border-secondary/10">
+                Prix avant la déduction des aides d'Etat pour lesquelles nous pouvons vous accompagner.
+            </p>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-8 mb-16">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white p-8 rounded-[2.5rem] shadow-sm border border-outline-variant/5 flex flex-col items-center text-center hover:shadow-xl transition-all duration-300">
+                    <h3 class="text-xl font-bold text-[#467FF7] mb-4">Mono Split</h3>
+                    <div class="text-4xl font-black text-[#467FF7] mb-2">1 900 €</div>
+                    <p class="text-sm text-on-surface-variant font-medium mb-6">1 pièce climatisée</p>
+                    <div class="mt-auto pt-4 border-t border-outline-variant/10 w-full">
+                        <span class="text-[#11A1AC] font-black text-sm">dès 45€/mois</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 (Populaire) -->
+                <div class="bg-white p-8 rounded-[2.5rem] shadow-2xl border-2 border-[#11A1AC] flex flex-col items-center text-center relative hover:scale-[1.02] transition-all duration-300">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#11A1AC] text-white px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest flex items-center gap-1 shadow-lg">
+                        <span class="material-symbols-outlined text-xs fill-1" data-icon="star" style="">star</span>
+                        Populaire
+                    </div>
+                    <h3 class="text-xl font-bold text-[#467FF7] mb-4">Bi Split</h3>
+                    <div class="text-4xl font-black text-[#467FF7] mb-2">3 500 €</div>
+                    <p class="text-sm text-on-surface-variant font-medium mb-6">2 pièces - le plus demandé</p>
+                    <div class="mt-auto pt-4 border-t border-outline-variant/10 w-full">
+                        <span class="text-[#11A1AC] font-black text-sm">dès 80€/mois</span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-8 rounded-[2.5rem] shadow-sm border border-outline-variant/5 flex flex-col items-center text-center hover:shadow-xl transition-all duration-300">
+                    <h3 class="text-xl font-bold text-[#467FF7] mb-4">Tri Split</h3>
+                    <div class="text-4xl font-black text-[#467FF7] mb-2">5 000 €</div>
+                    <p class="text-sm text-on-surface-variant font-medium mb-6">3 pièces climatisées</p>
+                    <div class="mt-auto pt-4 border-t border-outline-variant/10 w-full">
+                        <span class="text-[#11A1AC] font-black text-sm">dès 115€/mois</span>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white p-8 rounded-[2.5rem] shadow-sm border border-outline-variant/5 flex flex-col items-center text-center hover:shadow-xl transition-all duration-300">
+                    <h3 class="text-xl font-bold text-[#467FF7] mb-4">Quadri Split</h3>
+                    <div class="text-4xl font-black text-[#467FF7] mb-2">8 000 €</div>
+                    <p class="text-sm text-on-surface-variant font-medium mb-6">4 pièces climatisées</p>
+                    <div class="mt-auto pt-4 border-t border-outline-variant/10 w-full">
+                        <span class="text-[#11A1AC] font-black text-sm">dès 180€/mois</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Financing Disclaimer Box -->
+            <div class="mt-12 bg-white/60 p-6 rounded-2xl border-l-4 border-[#4f81bd] text-left">
+                <p class="text-xs text-on-surface-variant leading-relaxed">
+                    <span class="inline-block mr-2 text-base">💳</span>
+                    <strong>Financement partenaire :</strong> Exemple pour 2 300€ sur 60 mois — TAEG 4%. Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.
+                </p>
+            </div>
+
+            <!-- CTA Button -->
+            <div class="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#devis" class="inline-flex items-center justify-center px-10 py-5 bg-[#11A1AC] text-white rounded-full font-headline font-extrabold text-xl shadow-xl hover:shadow-[#11A1AC]/20 hover:-translate-y-1 active:translate-y-0 transition-all duration-300">
+                    Obtenir mon devis personnalisé →
+                </a>
+                <a href="tel:0437480336" class="inline-flex items-center justify-center gap-2 px-10 py-5 rounded-full font-headline font-extrabold text-xl border-2 border-[#467FF7] text-[#467FF7] hover:bg-[#467FF7] hover:text-white transition-all duration-300">
+                    <span class="material-symbols-outlined text-xl">call</span>
+                    04 37 48 03 36
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: Marques Partenaires (Marquee) -->
+    <section class="py-12 bg-white border-y border-outline-variant/10 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-8 mb-8 text-center">
+            <h2 class="text-sm font-black uppercase tracking-[0.2em] text-secondary/60">Nos marques partenaires</h2>
+        </div>
+        <div class="marquee-container">
+            <div class="marquee-content">
+                <img src="img/brands/brand-daikin.webp" alt="Daikin">
+                <img src="img/brands/brand-atlantic.webp" alt="Atlantic">
+                <img src="img/brands/brand-toshiba.webp" alt="Toshiba">
+                <img src="img/brands/brand-bosch.webp" alt="Bosch">
+                <img src="img/brands/brand-heiwa.webp" alt="Heiwa">
+                <img src="img/brands/brand-hitachi.webp" alt="Hitachi">
+                <img src="img/brands/brand-mitsubishi.webp" alt="Mitsubishi">
+            </div>
+            <!-- Duplicate for seamless loop -->
+            <div class="marquee-content" aria-hidden="true">
+                <img src="img/brands/brand-daikin.webp" alt="Daikin">
+                <img src="img/brands/brand-atlantic.webp" alt="Atlantic">
+                <img src="img/brands/brand-toshiba.webp" alt="Toshiba">
+                <img src="img/brands/brand-bosch.webp" alt="Bosch">
+                <img src="img/brands/brand-heiwa.webp" alt="Heiwa">
+                <img src="img/brands/brand-hitachi.webp" alt="Hitachi">
+                <img src="img/brands/brand-mitsubishi.webp" alt="Mitsubishi">
+            </div>
+        </div>
+    </section>
+<!-- SECTION 5: Aids & Admin -->
+<section class="py-24 text-white overflow-hidden relative" style="background:#467FF7;">
+<div class="absolute top-0 right-0 w-1/3 h-full bg-secondary/10 skew-x-12 transform translate-x-20"></div>
+<div class="max-w-7xl mx-auto px-8 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div>
+<div class="font-bold tracking-widest text-xs uppercase mb-4 text-white opacity-70">SÉRÉNITÉ ADMINISTRATIVE</div>
+<h2 class="text-4xl md:text-5xl font-headline font-extrabold mb-8 leading-tight" style="">
+                        On s'occupe de tout, vous profitez du frais.
+                    </h2>
+<p class="text-primary-fixed-dim text-lg mb-10" style="">
+                        Ne laissez pas la paperasse freiner votre confort. ClimConfort vous accompagne de A à Z. Nos experts gèrent l'intégralité de votre dossier pour que vos Primes CEE soient déduites immédiatement de votre devis.
+                    </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div class="bg-white/5 border border-white/10 p-6 rounded-2xl">
+<div class="font-bold text-sm mb-1 uppercase tracking-widest text-white opacity-70">À partir de</div>
+<div class="text-3xl font-extrabold" style="">45 € / mois <span class="text-xs font-normal opacity-60" style="">(1)</span></div>
+<div class="text-xs opacity-60 mt-2 italic" style="">Paiement 10x sans frais possible</div>
+</div>
+<div class="bg-white/5 border border-white/10 p-6 rounded-2xl">
+<div class="font-bold text-sm mb-1 uppercase tracking-widest text-white opacity-70">Ou comptant</div>
+<div class="text-3xl font-extrabold" style="">2 100 € TTC</div>
+<div class="text-xs opacity-60 mt-2 italic" style="">Pose incluse</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-[2.5rem] p-10 text-primary">
+<div class="flex items-center gap-4 mb-8">
+<div class="w-12 h-12 bg-secondary-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="description" style="">description</span>
+</div>
+<div class="font-headline font-extrabold text-xl" style="">Dossier Simplifié</div>
+</div>
+<ul class="space-y-6">
+<li class="flex items-start gap-4" style="">
+<span class="material-symbols-outlined text-secondary mt-1" data-icon="check_circle" style="">check_circle</span>
+<div>
+<span class="font-bold block" style="">Accompagnement Aides d'Etat</span>
+<span class="text-sm text-on-surface-variant" style="">On s'occupe de la déclaration pour vous.</span>
+</div>
+</li>
+<li class="flex items-start gap-4" style="">
+<span class="material-symbols-outlined text-secondary mt-1" data-icon="check_circle" style="">check_circle</span>
+<div>
+<span class="font-bold block" style="">Prime CEE Directe</span>
+<span class="text-sm text-on-surface-variant" style="">Déduite immédiatement de votre devis.</span>
+</div>
+</li>
+<li class="flex items-start gap-4" style="">
+<span class="material-symbols-outlined text-secondary mt-1" data-icon="check_circle" style="">check_circle</span>
+<div>
+<span class="font-bold block" style="">Zéro paperasse</span>
+<span class="text-sm text-on-surface-variant" style="">Signature électronique et suivi en ligne.</span>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECTION: Témoignages (Google Reviews) -->
+<section id="temoignages" class="py-24 bg-surface-container-low overflow-hidden">
+    <div class="max-w-7xl mx-auto px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <div class="text-secondary font-bold tracking-widest text-xs uppercase mb-4">VOS RETOURS D'EXPÉRIENCE</div>
+            <h2 class="text-4xl font-headline font-extrabold text-primary mb-6">Confort thermique toute l'année.</h2>
+        </div>
+        <!-- Elfsight Google Reviews | Google Avis Climconfort -->
+        <script src="https://elfsightcdn.com/platform.js" async></script>
+        <div class="elfsight-app-c572738f-849f-4a43-845b-b7a7659d0d29" data-elfsight-app-lazy></div>
+    </div>
+</section>
+
+<!-- SECTION 6: Local Team & Trust -->
+<section id="a-propos" class="py-24 bg-surface border-b border-outline-variant/5">
+    <div class="max-w-7xl mx-auto px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+            <!-- Left Grid: Visuals -->
+            <div class="space-y-8">
+                <div class="rounded-3xl overflow-hidden aspect-video shadow-xl">
+                    <img class="w-full h-full object-cover" data-alt="La vraie équipe ClimConfort en intervention à Lyon" src="img/team.webp"/>
+                </div>
+                <!-- Google Maps Integration -->
+                <div class="rounded-3xl overflow-hidden shadow-lg border border-outline-variant/10 aspect-[4/3] w-full">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2782.9002361817943!2d4.8406529120878465!3d45.77318957096004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47f4eb603cd04a43%3A0x4f8d5cf1fd3dad08!2sClim%20Confort!5e0!3m2!1sfr!2sfr!4v1774964703698!5m2!1sfr!2sfr" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div class="flex items-center justify-center gap-3 py-4 px-6 bg-secondary/5 rounded-2xl border border-secondary/10 text-primary font-bold">
+                    <span class="material-symbols-outlined text-secondary">local_shipping</span>
+                    <span>Déplacement partout à Lyon & 40 km alentour</span>
+                </div>
+            </div>
+
+            <!-- Right Grid: Copywriting -->
+            <div class="flex flex-col justify-center">
+                <div class="text-secondary font-bold tracking-widest text-xs uppercase mb-6">L'EXCELLENCE LYONNAISE</div>
+                <h2 class="text-4xl lg:text-5xl font-headline font-extrabold text-primary mb-8 leading-tight">7 ans à climatiser la "Cuvette Lyonnaise" et 40 km alentour</h2>
+                
+                <p class="text-on-surface-variant text-lg mb-10 leading-relaxed">
+                    Parce qu'une climatisation "bon marché" finit toujours par coûter cher. ClimConfort est une entreprise lyonnaise certifiée <strong>RGE QualiPAC</strong>. Ce label n'est pas qu'un tampon administratif : c'est votre bouclier technique et le sésame qui débloque vos aides d'État.
+                </p>
+
+                <!-- Radical Approach List -->
+                <div class="mb-12 bg-error/5 border border-error/10 p-8 rounded-3xl">
+                    <h3 class="text-error font-bold mb-6 flex items-center gap-3">
+                        <span class="material-symbols-outlined">warning</span>
+                        Notre démarche s'inscrit radicalement contre :
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-4">
+                            <span class="material-symbols-outlined text-error mt-0.5">cancel</span>
+                            <span class="text-on-surface-variant leading-snug"><strong>L'illusion du "prix cassé" :</strong> Les indépendants non-certifiés qui vous laissent sans recours (et sans subventions) dès la première panne.</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="material-symbols-outlined text-error mt-0.5">cancel</span>
+                            <span class="text-on-surface-variant leading-snug"><strong>Le mirage des grandes surfaces :</strong> Le matériel d'entrée de gamme posé par des sous-traitants inconnus, au mépris de l'esthétique.</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="material-symbols-outlined text-error mt-0.5">cancel</span>
+                            <span class="text-on-surface-variant leading-snug"><strong>Le piège des plateformes :</strong> Ces intermédiaires qui revendent vos coordonnées sans aucune garantie de pérennité.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Triple Guarantee -->
+                <div class="mb-10">
+                    <h3 class="text-primary font-bold mb-6 text-xl">La Triple Garantie ClimConfort</h3>
+                    <div class="grid grid-cols-1 gap-4">
+                        <div class="flex items-start gap-4 p-5 bg-surface-container-low rounded-2xl border border-outline-variant/10">
+                            <div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined">verified</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-primary">Garantie Technique</h4>
+                                <p class="text-on-surface-variant text-sm">Le choix des géants (Mitsubishi, Daikin) avec une installation certifiée garantie 7 ans.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-5 bg-surface-container-low rounded-2xl border border-outline-variant/10">
+                            <div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined">imagesmode</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-primary">Garantie Esthétique</h4>
+                                <p class="text-on-surface-variant text-sm">Une intégration invisible. Votre habitat est respecté, vos voisins aussi.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-5 bg-surface-container-low rounded-2xl border border-outline-variant/10">
+                            <div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined">edit_note</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-primary">Garantie Administrative</h4>
+                                <p class="text-on-surface-variant text-sm">Nous gérons mairies/copros et déduisons vos primes d'État directement de votre devis.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-primary font-headline font-bold text-xl italic border-l-4 border-secondary pl-6 py-2">
+                    "Le confort n'est pas une option, c'est un droit au repos."
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Mobile CTA Bar before realisations -->
+    <div class="md:hidden px-8 mb-24">
+        <a href="#devis" class="flex items-center justify-center gap-4 w-full bg-primary text-white p-6 rounded-[2rem] shadow-xl active:scale-95 transition-transform">
+            <div class="text-left">
+                <p class="text-[10px] font-black uppercase tracking-widest opacity-70">Étude gratuite</p>
+                <p class="text-lg font-headline font-extrabold leading-tight">Obtenez votre devis sous 24h</p>
+            </div>
+            <span class="material-symbols-outlined text-3xl">arrow_forward</span>
+        </a>
+    </div>
+</section>
+<!-- SECTION: Réalisations (Puzzle Grid) -->
+<section id="realisations" class="py-24 bg-surface-container-low">
+  <div class="max-w-7xl mx-auto px-8">
+
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold mb-6">
+        <span class="material-symbols-outlined text-sm">photo_camera</span>
+        Nos chantiers, nos fiertés
+      </div>
+      <h2 class="text-3xl md:text-4xl font-headline font-extrabold text-primary mb-3">Nos réalisations</h2>
+      <p class="text-on-surface-variant font-medium">Des installations soignées, des clients satisfaits — dans toute la région lyonnaise.</p>
+    </div>
+
+    <!-- Puzzle Grid -->
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); grid-auto-rows:240px; gap:12px;">
+
+      <!-- 1: large landscape -->
+      <div style="grid-column:1/3; grid-row:1; border-radius:1.5rem; overflow:hidden;">
+        <img src="img/realisations/2025-02-14 (5).webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+      </div>
+      <!-- 2: tall portrait -->
+      <div style="grid-column:3; grid-row:1/3; border-radius:1.5rem; overflow:hidden;">
+        <img src="img/realisations/2024-04-11.webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+      </div>
+      <!-- 3: square -->
+      <div style="grid-column:1; grid-row:2; border-radius:1.5rem; overflow:hidden;">
+        <img src="img/realisations/2021-04-13.webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+      </div>
+      <!-- 4: square -->
+      <div style="grid-column:2; grid-row:2; border-radius:1.5rem; overflow:hidden;">
+        <img src="img/realisations/2020-10-01.webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+      </div>
+
+      <!-- 5: tall portrait -->
+      <div style="grid-column:1; grid-row:3/5; border-radius:1.5rem; overflow:hidden;">
+        <img src="img/realisations/2025-11-09 (1).webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+      </div>
+      <!-- 6: large landscape -->
+      <div style="grid-column:2/4; grid-row:3; border-radius:1.5rem; overflow:hidden;">
+        <img src="img/realisations/2025-02-14 (3).webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+      </div>
+      <!-- 7: square -->
+      <div style="grid-column:2; grid-row:4; border-radius:1.5rem; overflow:hidden;">
+        <img src="img/realisations/2025-11-09 (2).webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+      </div>
+      <!-- 8: square -->
+      <div style="grid-column:3; grid-row:4; border-radius:1.5rem; overflow:hidden;">
+        <img src="img/realisations/2025-11-09.webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+      </div>
+
+      <!-- 9: large landscape -->
+      <div style="grid-column:1/3; grid-row:5; border-radius:1.5rem; overflow:hidden;">
+        <img src="img/realisations/2025-02-14 (4).webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+      </div>
+      <!-- 10: square -->
+      <div style="grid-column:3; grid-row:5; border-radius:1.5rem; overflow:hidden;">
+        <img src="img/realisations/2020-09-06.webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+      </div>
+
+      <!-- 11 -->
+      <div style="grid-column:1; grid-row:6; border-radius:1.5rem; overflow:hidden;">
+        <img src="img/realisations/2020-05-06.webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+      </div>
+      <!-- 12 -->
+      <div style="grid-column:2; grid-row:6; border-radius:1.5rem; overflow:hidden;">
+        <img src="img/realisations/2025-02-14 (1).webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+      </div>
+      <!-- 13 -->
+      <div style="grid-column:3; grid-row:6; border-radius:1.5rem; overflow:hidden;">
+        <img src="img/realisations/Réalisation Clim Confort 24.webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- NEW SECTION: FAQ (Questions Fréquentes) -->
+<section id="faq" class="py-24 bg-surface">
+<div class="max-w-4xl mx-auto px-8">
+<div class="text-center mb-16">
+<div class="text-secondary font-bold tracking-widest text-xs uppercase mb-4" style="">DES RÉPONSES À VOS QUESTIONS</div>
+<h2 class="text-4xl font-headline font-extrabold text-primary" style="">Tout savoir sur votre projet.</h2>
+</div>
+            <div class="space-y-4">
+                <!-- FAQ 1: Bill -->
+                <details name="faq" open class="group bg-surface-container-low rounded-2xl border border-outline-variant/5">
+                    <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+                        <span class="font-headline font-bold text-primary">Ma facture d'électricité va-t-elle exploser avec la climatisation ?</span>
+                        <span class="material-symbols-outlined transition-transform duration-300 expand-icon" data-icon="expand_more">expand_more</span>
+                    </summary>
+                    <div class="px-6 pb-6 text-on-surface-variant leading-relaxed border-t border-outline-variant/5 pt-4">
+                        C’est une idée reçue. Nos pompes à chaleur air-air utilisent la technologie Inverter : elles consomment 4 à 5 fois moins qu’un radiateur électrique classique. En réalité, en mode chauffage l’hiver, nos clients divisent souvent leur facture d'énergie par deux. C'est un investissement qui s'autofinance sur la durée.
+                    </div>
+                </details>
+
+                <!-- FAQ 2: 35°C Lyon -->
+                <details name="faq" class="group bg-surface-container-low rounded-2xl border border-outline-variant/5">
+                    <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+                        <span class="font-headline font-bold text-primary">Est-ce encore efficace quand il fait plus de 35°C à Lyon ?</span>
+                        <span class="material-symbols-outlined transition-transform duration-300 expand-icon" data-icon="expand_more">expand_more</span>
+                    </summary>
+                    <div class="px-6 pb-6 text-on-surface-variant leading-relaxed border-t border-outline-variant/5 pt-4">
+                        Nos installations sont dimensionnées spécifiquement pour les "îlots de chaleur" lyonnais. Là où des systèmes d'entrée de gamme saturent, nos pompes à chaleur Mitsubishi ou Daikin maintiennent une température stable de 22°C même en plein pic de chaleur. Votre droit au sommeil est garanti tout l'été.
+                    </div>
+                </details>
+
+                <!-- FAQ 3: Aesthetics -->
+                <details name="faq" class="group bg-surface-container-low rounded-2xl border border-outline-variant/5">
+                    <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+                        <span class="font-headline font-bold text-primary">Est-ce qu'on va voir des câbles ou des goulottes sur mes murs intérieurs ?</span>
+                        <span class="material-symbols-outlined transition-transform duration-300 expand-icon" data-icon="expand_more">expand_more</span>
+                    </summary>
+                    <div class="px-6 pb-6 text-on-surface-variant leading-relaxed border-t border-outline-variant/5 pt-4">
+                        Non. Notre signature "Artisan-Expert" repose sur des finitions invisibles. Nous effectuons un passage de tubes encastré ou ultra-discret à chaque fois que c’est techniquement possible. Votre climatisation doit se fondre dans votre décor, pas le défigurer.
+                    </div>
+                </details>
+
+                <!-- FAQ 4: Health -->
+                <details name="faq" class="group bg-surface-container-low rounded-2xl border border-outline-variant/5">
+                    <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+                        <span class="font-headline font-bold text-primary">La climatisation risque-t-elle de rendre mes enfants malades ?</span>
+                        <span class="material-symbols-outlined transition-transform duration-300 expand-icon" data-icon="expand_more">expand_more</span>
+                    </summary>
+                    <div class="px-6 pb-6 text-on-surface-variant leading-relaxed border-t border-outline-variant/5 pt-4">
+                        Pas avec un matériel bien réglé et entretenu. Nos unités intérieures sont équipées de filtres haute performance qui purifient l’air (pollens, poussières, allergènes). Contrairement à un ventilateur qui brasse la poussière, une climatisation régulée assainit votre foyer et garantit un sommeil sans irritation, même pour les plus petits.
+                    </div>
+                </details>
+
+                <!-- FAQ 5: Value -->
+                <details name="faq" class="group bg-surface-container-low rounded-2xl border border-outline-variant/5">
+                    <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+                        <span class="font-headline font-bold text-primary">Une installation de climatisation valorise-t-elle mon bien ?</span>
+                        <span class="material-symbols-outlined transition-transform duration-300 expand-icon" data-icon="expand_more">expand_more</span>
+                    </summary>
+                    <div class="px-6 pb-6 text-on-surface-variant leading-relaxed border-t border-outline-variant/5 pt-4">
+                        À Lyon, la climatisation n'est plus un luxe mais un standard de confort. Un appartement ou une maison équipée ClimConfort avec des finitions esthétiques parfaites se revend plus vite et plus cher. C'est un argument de poids pour votre DPE et pour d'éventuels acheteurs qui n'auront pas à subir les travaux eux-mêmes.
+                    </div>
+                </details>
+
+                <!-- FAQ 6: Winter Heating (KEPT) -->
+                <details name="faq" class="group bg-surface-container-low rounded-2xl border border-outline-variant/5">
+                    <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+                        <span class="font-headline font-bold text-primary">Puis-je me chauffer avec ma climatisation en hiver ?</span>
+                        <span class="material-symbols-outlined transition-transform duration-300 expand-icon" data-icon="expand_more">expand_more</span>
+                    </summary>
+                    <div class="px-6 pb-6 text-on-surface-variant leading-relaxed border-t border-outline-variant/5 pt-4">
+                        Absolument ! Il s'agit de pompes à chaleur Air/Air réversibles. Elles sont <span class="font-bold text-primary">3 fois plus économes</span> qu'un radiateur électrique classique. Elles conservent leur pleine puissance de chauffe même par -15°C extérieur.
+                    </div>
+                </details>
+            </div>
+</div>
+</section>
+<!-- SECTION 7: Process -->
+<section id="comment-ca-marche" class="py-24 bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-8">
+
+  <!-- Header -->
+  <div class="text-center mb-16">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold mb-6">
+      <span class="material-symbols-outlined text-sm">route</span>
+      Processus simple &amp; transparent
+    </div>
+    <h2 class="text-3xl md:text-4xl font-headline font-extrabold text-primary mb-3">Comment ça marche ?</h2>
+    <p class="text-on-surface-variant font-medium">4 étapes vers le frais — sans surprise, sans stress.</p>
+  </div>
+
+  <!-- Steps -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+    <!-- Étape 1 -->
+    <div class="bg-surface-container-lowest rounded-[2rem] p-8 border border-outline-variant/5 hover:shadow-xl transition-all duration-500 flex flex-col gap-5">
+      <div class="flex items-start justify-between">
+        <div class="w-14 h-14 rounded-2xl bg-secondary-container flex items-center justify-center flex-shrink-0">
+          <span class="material-symbols-outlined text-on-secondary-container" style="font-size:26px">fact_check</span>
+        </div>
+        <span class="text-5xl font-headline font-extrabold text-outline-variant/20 leading-none">01</span>
+      </div>
+      <div>
+        <div class="text-[10px] font-black uppercase tracking-widest text-secondary mb-2">Sans engagement</div>
+        <h4 class="text-lg font-headline font-extrabold text-primary mb-3">Audit &amp; Éligibilité</h4>
+        <p class="text-sm text-on-surface-variant leading-relaxed">On calcule le montant de vos aides d'État et réalisons une étude thermique personnalisée. Devis clair, transparent et gratuit sous 24h.</p>
+      </div>
+      <div class="mt-auto pt-4 border-t border-outline-variant/10 flex items-center gap-2 text-xs font-bold text-secondary">
+        <span class="material-symbols-outlined text-sm">schedule</span>
+        Réponse sous 24h garantie
+      </div>
+    </div>
+
+    <!-- Étape 2 -->
+    <div class="bg-surface-container-lowest rounded-[2rem] p-8 border border-outline-variant/5 hover:shadow-xl transition-all duration-500 flex flex-col gap-5">
+      <div class="flex items-start justify-between">
+        <div class="w-14 h-14 rounded-2xl bg-secondary-container flex items-center justify-center flex-shrink-0">
+          <span class="material-symbols-outlined text-on-secondary-container" style="font-size:26px">handyman</span>
+        </div>
+        <span class="text-5xl font-headline font-extrabold text-outline-variant/20 leading-none">02</span>
+      </div>
+      <div>
+        <div class="text-[10px] font-black uppercase tracking-widest text-secondary mb-2">Finitions parfaites</div>
+        <h4 class="text-lg font-headline font-extrabold text-primary mb-3">Installation "Zéro Défaut"</h4>
+        <p class="text-sm text-on-surface-variant leading-relaxed">On choisit pour vous le matériel le plus silencieux et discret. Nos techniciens RGE assurent une pose aux finitions parfaites, sans goulottes apparentes, chantier impeccable.</p>
+      </div>
+      <div class="mt-auto pt-4 border-t border-outline-variant/10 flex items-center gap-2 text-xs font-bold text-secondary">
+        <span class="material-symbols-outlined text-sm">verified</span>
+        Techniciens RGE certifiés
+      </div>
+    </div>
+
+    <!-- Étape 3 -->
+    <div class="bg-surface-container-lowest rounded-[2rem] p-8 border border-outline-variant/5 hover:shadow-xl transition-all duration-500 flex flex-col gap-5">
+      <div class="flex items-start justify-between">
+        <div class="w-14 h-14 rounded-2xl bg-secondary-container flex items-center justify-center flex-shrink-0">
+          <span class="material-symbols-outlined text-on-secondary-container" style="font-size:26px">shield_check</span>
+        </div>
+        <span class="text-5xl font-headline font-extrabold text-outline-variant/20 leading-none">03</span>
+      </div>
+      <div>
+        <div class="text-[10px] font-black uppercase tracking-widest text-secondary mb-2">On gère tout</div>
+        <h4 class="text-lg font-headline font-extrabold text-primary mb-3">Paperasse &amp; Sérénité</h4>
+        <p class="text-sm text-on-surface-variant leading-relaxed">On s'occupe de vos autorisations (Mairie, Copro) et de vos dossiers de subvention. On active votre contrat 'Zéro Tracas'. Vous n'avez plus qu'à profiter du frais.</p>
+      </div>
+      <div class="mt-auto pt-4 border-t border-outline-variant/10 flex items-center gap-2 text-xs font-bold text-secondary">
+        <span class="material-symbols-outlined text-sm">task_alt</span>
+        Subventions prises en charge
+      </div>
+    </div>
+
+    <!-- Étape 4 -->
+    <div class="bg-primary rounded-[2rem] p-8 border border-outline-variant/5 hover:shadow-xl transition-all duration-500 flex flex-col gap-5">
+      <div class="flex items-start justify-between">
+        <div class="w-14 h-14 rounded-2xl bg-on-primary/10 flex items-center justify-center flex-shrink-0">
+          <span class="material-symbols-outlined text-on-primary" style="font-size:26px">autorenew</span>
+        </div>
+        <span class="text-5xl font-headline font-extrabold text-on-primary/15 leading-none">04</span>
+      </div>
+      <div>
+        <div class="text-[10px] font-black uppercase tracking-widest text-secondary-fixed mb-2">Performance durable</div>
+        <h4 class="text-lg font-headline font-extrabold text-on-primary mb-3">Contrat 'Zéro Tracas'</h4>
+        <p class="text-sm text-on-primary/70 leading-relaxed">La garantie d'une performance optimale et d'une longévité maximale. Visite de contrôle annuelle planifiée automatiquement — vous n'avez plus jamais à y penser.</p>
+      </div>
+      <div class="mt-auto pt-4 border-t border-on-primary/10 flex items-center gap-2 text-xs font-bold text-secondary-fixed">
+        <span class="material-symbols-outlined text-sm">calendar_month</span>
+        Visite annuelle automatique
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- SECTION 9: Final Form -->
+<section id="devis" class="contact-form-section">
+  <div class="form-card">
+    <div class="form-title-wrap">
+      <h2>Prêt à sauter le pas ?</h2>
+      <p>Obtenez une étude personnalisée pour votre projet énergétique.</p>
+    </div>
+
+    <!-- Purpose Tabs (Desktop) -->
+    <div class="purpose-tabs">
+      <div class="purpose-tab active" onclick="this.parentElement.querySelectorAll('.purpose-tab').forEach(t=>t.classList.remove('active')); this.classList.add('active');">Estimation Devis</div>
+      <div class="purpose-tab" onclick="this.parentElement.querySelectorAll('.purpose-tab').forEach(t=>t.classList.remove('active')); this.classList.add('active');">Éligibilité Aides</div>
+      <div class="purpose-tab" onclick="this.parentElement.querySelectorAll('.purpose-tab').forEach(t=>t.classList.remove('active')); this.classList.add('active');">Question Services</div>
+    </div>
+
+    <form onsubmit="event.preventDefault(); alert('Demande envoyée !');">
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Prénom &amp; Nom</label>
+          <input type="text" class="form-input" placeholder="Ex: Jean Martin" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Téléphone</label>
+          <input type="tel" class="form-input" placeholder="06 01 02 03 04" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" placeholder="jean@email.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Code Postal</label>
+          <input type="text" class="form-input" placeholder="69006" required />
+        </div>
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label class="form-label">Nombre de pièces à équiper</label>
+          <div class="form-rooms">
+            <div class="room-btn active" onclick="this.parentElement.querySelectorAll('.room-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');">1</div>
+            <div class="room-btn" onclick="this.parentElement.querySelectorAll('.room-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');">2</div>
+            <div class="room-btn" onclick="this.parentElement.querySelectorAll('.room-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');">3</div>
+            <div class="room-btn" onclick="this.parentElement.querySelectorAll('.room-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');">4</div>
+            <div class="room-btn" onclick="this.parentElement.querySelectorAll('.room-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');">5+</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="legal-check">
+        <input type="checkbox" id="legal-stitch" required />
+        <label for="legal-stitch">
+          J'accepte que les informations soient utilisées exclusivement par ClimConfort pour répondre à ma demande dans le respect de la confidentialité.
+        </label>
+      </div>
+
+      <button type="submit" class="btn-submit">
+        Envoyer ma demande
+        <span class="material-symbols-outlined" style="font-size:18px">send</span>
+      </button>
+    </form>
+  </div>
+</section>
+<!-- Footer -->
+<footer class="pt-20 pb-10" style="background-color: #173289;">
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-12 text-on-tertiary-fixed">
+<div class="col-span-1">
+<div class="mb-6">
+  <img alt="ClimConfort" class="h-16 w-auto" src="img/logo-footer.webp"/>
+</div>
+<p class="text-sm text-primary-fixed-dim leading-relaxed" style="">
+                    Experts en génie thermique à Lyon. Installation, maintenance et dépannage de systèmes de climatisation haute performance.
+                </p>
+</div>
+<div>
+<h5 class="text-white font-bold mb-6" style="">L'Entreprise</h5>
+<ul class="space-y-4 text-sm text-primary-fixed-dim">
+<li class="" style=""><a class="hover:text-secondary transition-colors" href="#a-propos" style="">Qui sommes-nous ?</a></li>
+<li class="" style=""><a class="hover:text-secondary transition-colors" href="#realisations" style="">Nos Réalisations</a></li>
+<li class="" style=""><a class="hover:text-secondary transition-colors" href="#faq" style="">FAQ</a></li>
+<li class="" style=""><a class="hover:text-secondary transition-colors" href="#devis" style="">Contact</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-white font-bold mb-6" style="">Services</h5>
+<ul class="space-y-4 text-sm text-primary-fixed-dim">
+<li class="" style=""><a class="hover:text-secondary transition-colors" href="#comment-ca-marche" style="">Audit</a></li>
+<li class="" style=""><a class="hover:text-secondary transition-colors" href="#comment-ca-marche" style="">Installation</a></li>
+<li class="" style=""><a class="hover:text-secondary transition-colors" href="#comment-ca-marche" style="">Accompagnement</a></li>
+<li class="" style=""><a class="hover:text-secondary transition-colors" href="#comment-ca-marche" style="">Entretien manuel</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-white font-bold mb-6" style="">Zone d'intervention</h5>
+<ul class="space-y-4 text-sm text-primary-fixed-dim">
+<li class="" style="">Lyon</li>
+<li class="" style="">40km autour de Lyon</li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-8 mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-xs text-primary-fixed-dim opacity-60" style="">
+                © 2024 ClimConfort Lyon - Artisan RGE QualiPAC - Garantie Décennale
+            </p>
+<div class="flex gap-6 text-xs text-primary-fixed-dim opacity-60">
+<a class="hover:underline" href="#" style="">Mentions Légales</a>
+<a class="hover:underline" href="#" style="">Lyon &amp; 40km</a>
+</div>
+</div>
+</footer>
+
+<!-- Mobile Menu Panel -->
+<div id="mobile-nav" class="mobile-nav-panel md:hidden">
+    <div class="flex justify-between items-center mb-12">
+        <img alt="ClimConfort" class="h-8 w-auto" src="img/logo.webp"/>
+        <button id="burger-close" class="text-primary">
+            <span class="material-symbols-outlined" style="font-size:32px">close</span>
+        </button>
+    </div>
+    <div class="flex flex-col gap-6">
+        <a class="mobile-nav-link text-2xl font-headline font-extrabold text-primary" href="#a-propos">À propos</a>
+        <a class="mobile-nav-link text-2xl font-headline font-extrabold text-primary" href="#comment-ca-marche">Nos Services</a>
+        <a class="mobile-nav-link text-2xl font-headline font-extrabold text-primary" href="#temoignages">Témoignages</a>
+        <a class="mobile-nav-link text-2xl font-headline font-extrabold text-primary" href="#realisations">Réalisations</a>
+        <a class="mobile-nav-link text-2xl font-headline font-extrabold text-secondary mt-4 flex items-center gap-2" href="#devis">
+            Devis Gratuit
+            <span class="material-symbols-outlined">arrow_forward</span>
+        </a>
+    </div>
+    <div class="mt-auto pb-12 border-t border-outline-variant/10 pt-8">
+        <p class="text-xs font-bold uppercase tracking-widest text-primary/40 mb-4">Contact direct</p>
+        <a href="tel:0437480336" class="text-xl font-headline font-bold text-primary flex items-center gap-3">
+            <span class="material-symbols-outlined text-secondary">call</span>
+            04 37 48 03 36
+        </a>
+    </div>
+</div>
+
+<!-- Fixed Call Button Mobile -->
+<a href="tel:0437480336" class="fixed-phone-btn md:hidden">
+    <span class="material-symbols-outlined">call</span>
+</a>
+
+<script>
+    const burgerToggle = document.getElementById('burger-toggle');
+    const burgerClose = document.getElementById('burger-close');
+    const mobileNav = document.getElementById('mobile-nav');
+    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+    function toggleMenu() {
+        mobileNav.classList.toggle('open');
+        document.body.classList.toggle('overflow-hidden');
+    }
+
+    burgerToggle.addEventListener('click', toggleMenu);
+    burgerClose.addEventListener('click', toggleMenu);
+    
+    mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            mobileNav.classList.remove('open');
+            document.body.classList.remove('overflow-hidden');
+        });
+    });
+</script>
+</body></html>
