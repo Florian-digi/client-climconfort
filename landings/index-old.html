@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClimConfort Lyon — V4 | Excellence Thermique & Économies d'Énergie</title>
+  <meta name="description" content="Expert CVC certifié RGE à Lyon. Installation de climatisation, pompes à chaleur et chaudières. Réduisez vos factures d'énergie avec une installation haute performance. Devis gratuit 48h." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS — "Glass Editorial"
+       ============================================================ */
+    :root {
+      --color-primary:            #1657c0;
+      --color-primary-container:  #3b71db;
+      --color-secondary:          #1D3557;
+      --color-accent:             #f7be19; /* Amber/Gold for "Value" and highlights */
+      --color-accent-teal:        #11a1ac;
+      
+      --color-on-primary:         #ffffff;
+      --color-on-secondary:       #ffffff;
+
+      --color-surface:            #fcfaf6;
+      --color-surface-low:        #f4f2ee;
+      --color-surface-container:  #e9e7e3;
+      --color-surface-lowest:     #ffffff;
+
+      --color-on-surface:         #0a0b10;
+      --color-on-surface-variant: #4a5068;
+      --color-outline-variant:    rgba(10, 11, 16, 0.08);
+      --color-shadow:             rgba(10, 11, 16, 0.08);
+
+      --gradient-cta:  linear-gradient(135deg, var(--color-primary-container) 0%, var(--color-primary) 100%);
+      --gradient-hero: linear-gradient(to bottom, rgba(10, 11, 16, 0.1), rgba(10, 11, 16, 0.3));
+
+      --font-display: 'Poppins', system-ui, sans-serif;
+      --font-body:    'Manrope', system-ui, sans-serif;
+
+      --sp-1: 4px; --sp-2: 8px; --sp-4: 16px; --sp-6: 24px; --sp-8: 32px; 
+      --sp-12: 48px; --sp-16: 64px; --sp-24: 96px; --sp-32: 128px;
+
+      --radius-sm:   12px;
+      --radius-md:   20px;
+      --radius-lg:   32px;
+      --radius-pill: 9999px;
+
+      --shadow-sm:    0 2px 12px var(--color-shadow);
+      --shadow-md:    0 12px 32px var(--color-shadow);
+      --shadow-lg:    0 32px 64px rgba(10, 11, 16, 0.12);
+      
+      /* Glassmorphism primitives */
+      --glass-bg:      rgba(255, 255, 255, 0.12);
+      --glass-border:  rgba(255, 255, 255, 0.2);
+      --glass-blur:    blur(24px);
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --t-fast: 180ms ease-out;
+      --t-med:  450ms var(--ease-out);
+    }
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      overflow-x: hidden; /* Prevent horizontal scroll */
+      width: 100%;
+      position: relative;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--color-surface);
+      color: var(--color-on-surface);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a   { text-decoration: none; color: inherit; transition: var(--t-fast); }
+    button { background: none; border: none; font: inherit; cursor: pointer; }
+
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 var(--sp-6); }
+    .sr-only   { position: absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+
+    /* ============================================================
+       TYPOGRAPHY (The VOOL Logic) — Pro Max Refinement
+       ============================================================ */
+    .t-display {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.5rem, 6.5vw, 4.2rem); /* Réduit légèrement pour favoriser les 2 lignes */
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      color: #fff; /* Assuré en blanc pour le Hero */
+    }
+    .t-display em {
+      font-style: italic;
+      color: #11A1AC; 
+      font-weight: 700;
+    }
+    /* Forçage des lignes sur desktop */
+    .t-display .line {
+      display: block;
+      white-space: nowrap;
+    }
+    @media (max-width: 768px) {
+      .t-display .line {
+        white-space: normal; /* Autorise le wrap sur mobile */
+      }
+    }
+    .t-body-xl { font-size: 1.25rem; font-weight: 400; color: rgba(12, 13, 18, 0.6); line-height: 1.6; letter-spacing: -0.01em; }
+    .t-label   { font-size: 0.8125rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; opacity: 0.5; }
+
+    /* ============================================================
+       COMPONENTS: The ULTIMATE Glass (VOOL Style)
+       ============================================================ */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 16px 40px; min-height: 58px; border-radius: var(--radius-pill);
+      font-family: var(--font-display); font-weight: 600; font-size: 1.0625rem;
+      transition: var(--t-med);
+    }
+    .btn-primary { background: #467FFF; color: #fff; box-shadow: 0 20px 40px rgba(70, 127, 255, 0.2); }
+    .btn-primary:hover { transform: translateY(-4px); box-shadow: 0 25px 50px rgba(70, 127, 255, 0.35); }
+    
+    .btn-outline { background: #fff; color: #0c0d12; border: 1.5px solid rgba(0,0,0,0.08); }
+    .btn-outline:hover { border-color: #467FFF; color: #467FFF; }
+
+    /* The "Glacy Crystal" Logic */
+    .glass { 
+      background: rgba(255, 255, 255, 0.03); /* Almost invisible but catches the blur */
+      backdrop-filter: blur(40px) saturate(180%);
+      -webkit-backdrop-filter: blur(40px) saturate(180%); 
+      border: 1px solid rgba(255, 255, 255, 0.12); 
+      box-shadow: 
+        inset 0 1px 1px rgba(255, 255, 255, 0.5), /* Sharp top highlight */
+        0 1px 0 rgba(0, 0, 0, 0.05), /* Subtle shadow grounding */
+        0 20px 60px rgba(0, 0, 0, 0.1); /* Atmospheric depth */
+      border-radius: 36px;
+    }
+    .glass:hover { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.25); }
+
+    /* ============================================================
+       NAVBAR — Clean Glass Style (No Border, Soft Shadow)
+       ============================================================ */
+    .nav { 
+      position: fixed; top: 32px; left: 50%; transform: translateX(-50%); 
+      width: fit-content; max-width: 1440px; z-index: 1000; 
+      border-radius: var(--radius-pill);
+      background: rgba(12, 13, 18, 0.15); /* Slightly darker glass for white links */
+      backdrop-filter: blur(40px) saturate(180%);
+      -webkit-backdrop-filter: blur(40px) saturate(180%);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2); 
+      border: none;
+      padding: 6px 6px 6px 40px;
+    }
+    .nav__inner { display: flex; align-items: center; gap: 48px; }
+    .nav__logo { font-family: var(--font-display); font-weight: 800; font-size: 1.45rem; letter-spacing: -0.05em; color: #fff; flex-shrink: 0; }
+    .nav__logo span { color: #467FFF; }
+    .nav__links { display: none; gap: 40px; align-items: center; list-style: none; margin: 0; padding: 0; }
+    .nav__links a { font-family: var(--font-display); font-size: 0.9375rem; font-weight: 500; color: #fff; opacity: 0.8; transition: 0.2s; white-space: nowrap; }
+    .nav__links a:hover { opacity: 1; color: #467FFF; }
+
+    .nav__right { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+
+    .nav__phone { 
+      display: none; align-items: center; gap: 8px; color: #fff; 
+      font-family: var(--font-display); font-weight: 600; font-size: 0.9375rem; 
+      transition: 0.2s;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      padding: 10px 24px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+    .nav__phone:hover { color: #467FFF; border-color: #467FFF; }
+    @media (min-width: 600px) { .nav__phone { display: flex; } }
+
+    .nav__cta { 
+      background: #467FFF; color: #fff; padding: 14px 36px; border-radius: var(--radius-pill); 
+      font-weight: 600; font-size: 0.9375rem; display: flex; align-items: center; gap: 8px; 
+      transition: var(--t-med); box-shadow: 0 10px 20px rgba(70, 127, 255, 0.2);
+      white-space: nowrap;
+    }
+
+    /* BURGER MENU & MOBILE OVERLAY */
+    .nav__burger { 
+      display: none; width: 44px; height: 44px; align-items: center; justify-content: center; 
+      cursor: pointer; color: #fff; background: rgba(255,255,255,0.1); border-radius: 50%;
+    }
+    .mobile-overlay {
+      position: fixed; inset: 0; background: rgba(12, 13, 18, 0.98); z-index: 2000;
+      backdrop-filter: blur(40px); display: none; flex-direction: column; align-items: center; justify-content: center;
+      padding: 40px; text-align: center;
+    }
+    .mobile-overlay.active { display: flex; }
+    .mobile-overlay .nav__links { display: flex; flex-direction: column; gap: 32px; margin-bottom: 48px; }
+    .mobile-overlay .nav__links a { font-size: 1.75rem; opacity: 1; font-weight: 700; }
+    .mobile-close { position: absolute; top: 40px; right: 40px; color: #fff; cursor: pointer; }
+
+    @media (max-width: 900px) { 
+      .nav__links, .nav__phone, .nav__cta { display: none; }
+      .nav__burger { display: flex; }
+      .nav { padding: 8px 8px 8px 24px; width: calc(100% - 32px); max-width: none; }
+    }
+
+    /* COMPREHENSIVE RESPONSIVE OVERRIDES */
+    @media (max-width: 768px) {
+      
+      /* Hero Section Refinement */
+      .hero { padding-top: 120px; padding-bottom: 60px; }
+      .hero .container { width: 96% !important; max-width: none !important; padding: 0 !important; }
+      .hero__content { margin-bottom: 64px !important; padding: 0 16px !important; width: 100% !important; }
+      .hero__title { font-size: 2.5rem !important; line-height: 1.15 !important; max-width: 100% !important; margin-bottom: 24px !important; }
+      .hero__sub { font-size: 0.95rem !important; margin-bottom: 32px !important; padding: 0 !important; }
+      .hero__actions { gap: 12px !important; padding: 0 !important; }
+      .hero__actions .btn { width: 100% !important; }
+      
+      .hero__grid { padding: 0 !important; gap: 16px !important; width: 100% !important; grid-template-columns: 1fr !important; }
+      .glass-card { padding: 32px 20px !important; min-height: 220px !important; border-radius: 24px !important; width: 100% !important; margin: 0 !important; }
+      .glass-card__content h3 { font-size: 1.35rem !important; }
+      .glass-card--middle { flex-direction: column !important; }
+      .glass-card--middle .card-video { width: 100% !important; height: 180px !important; border-radius: 24px 24px 0 0 !important; }
+      .glass-card--middle .card-stats { width: 100% !important; padding: 24px !important; }
+      
+      .hide-mobile { display: none !important; }
+
+      /* Floating Call Button (Mobile Only) */
+      .fab-call { 
+         display: flex !important; position: fixed; bottom: 32px; left: 24px; 
+         width: 64px; height: 64px; border-radius: 50%; background: #467FFF; color: #fff; 
+         align-items: center; justify-content: center; z-index: 10000; 
+         box-shadow: 0 12px 32px rgba(254,139,65,0.4); border: 2.5px solid #fff;
+         animation: fab-bounce 2s infinite;
+      }
+      @keyframes fab-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+      /* Mission & Services Cards */
+      .mission-card, .services-card, .future-card { grid-template-columns: 1fr !important; padding: 32px 20px !important; gap: 40px; }
+      .mission__img, .services__img, .future__media { min-height: 280px; height: 320px; order: -1; }
+      
+      .mission-card { text-align: center; }
+      .mission__content { text-align: center; width: 100%; box-sizing: border-box; }
+      .badge-capsule { margin-inline: auto; margin-bottom: 24px; }
+      .t-mission-title { font-size: 1.85rem !important; line-height: 1.15; margin-bottom: 32px; word-wrap: break-word; overflow-wrap: break-word; }
+      .btn-text-bar { justify-content: center; padding: 20px 0; font-size: 1.1rem; }
+      .mission-info-grid { grid-template-columns: 1fr !important; gap: 20px; width: 100%; }
+      .info-card { align-items: center; text-align: center; padding: 32px 20px; min-width: 0; }
+      
+      /* Ticker */
+      .ticker { font-size: 1.75rem; }
+      
+      /* Features */
+      .f-card { padding: 32px; min-height: 400px; border-radius: 32px; }
+      .f-card__title { font-size: 1.8rem; }
+      .f-card__val { font-size: 4rem; }
+      
+      /* Accordion Section */
+      .accordion-section h2.t-display { font-size: 2.2rem !important; margin-bottom: 40px !important; }
+      .accordion-header { 
+        padding: 24px 20px !important; 
+        flex-direction: column !important; 
+        align-items: flex-start !important; 
+        gap: 8px !important; 
+        position: relative !important;
+      }
+      .accordion-header h3 { font-size: 1.25rem !important; max-width: 85% !important; line-height: 1.2 !important; }
+      .accordion-header .loc { font-size: 0.8rem !important; opacity: 0.6 !important; order: 2 !important; margin: 0 !important; }
+      .accordion-header .chevron { position: absolute !important; right: 20px !important; top: 30px !important; }
+      
+      .acc-img-wrap { height: 480px !important; padding: 40px 20px !important; justify-content: flex-end !important; }
+      .glass-pill { padding: 8px 14px !important; font-size: 0.7rem !important; }
+      .acc-pills .glass-pill:nth-child(n+3) { display: none !important; }
+      .acc-footer p { font-size: 0.95rem !important; line-height: 1.5 !important; margin-bottom: 24px !important; }
+      .acc-footer .btn { width: 100% !important; justify-content: center !important; }
+
+      /* Showcase */
+      .showcase-card { height: auto !important; min-height: 800px; padding: 48px 20px !important; display: flex; flex-direction: column; justify-content: flex-start; gap: 40px !important; }
+      .showcase__header { flex-direction: column !important; align-items: flex-start !important; gap: 24px !important; width: 100% !important; }
+      .showcase__title { font-size: 1.85rem !important; margin: 0 !important; max-width: 100% !important; }
+      .showcase__grid { grid-template-columns: 1fr !important; gap: 16px !important; width: 100% !important; }
+      .glass-row-card { padding: 16px !important; width: 100% !important; }
+      .showcase-card .btn-outline { width: 100% !important; justify-content: center !important; }
+      
+      /* Testimonials */
+      .testimonial-card { grid-template-columns: 1fr !important; padding: 40px 24px; gap: 60px; }
+      .testimonial__content { padding: 0 !important; }
+      .btn-row-testimonial { flex-direction: column !important; gap: 12px !important; width: 100% !important; }
+      .btn-row-testimonial .btn { width: 100% !important; justify-content: center !important; }
+      .review-scroll-wrap { height: 450px; padding: 0; }
+      
+      /* Lead Center */
+      .lead-center-container { padding: 40px 24px; border-radius: 32px; }
+      .form-card { padding: 40px 20px !important; }
+      .form-grid { grid-template-columns: 1fr !important; }
+      .purpose-tabs { display: none !important; }
+      .purpose-select-wrap { display: block !important; margin: 0 0 32px 0 !important; }
+      .purpose-select { 
+         width: 100%; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(0,0,0,0.08); 
+         background: #fcfaf6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23fe8b41' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 20px center;
+         font-family: var(--font-body); font-size: 1rem; color: #0c0d12; appearance: none; cursor: pointer;
+         transition: var(--t-med);
+      }
+      .purpose-select:focus { border-color: #467FFF; outline: none; box-shadow: 0 0 0 4px rgba(254,139,65,0.05); }
+      .tabs-nav { flex-wrap: wrap; gap: 12px; }
+      .tab-btn { flex: 1 1 140px; font-size: 0.8rem; }
+      
+      /* FAQ & Footer */
+      .footer-grid { grid-template-columns: 1fr !important; gap: 48px; }
+      .footer-col { text-align: center; }
+      .contact-item { justify-content: center; }
+    }
+
+    /* ============================================================
+       HERO — The VOOL Replication (Full Atmosphere)
+       ============================================================ */
+    .hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding-top: 180px; padding-bottom: 100px; overflow: hidden; }
+    .hero__bg { position: absolute; inset: 0; z-index: 0; background-image: url('images/v4-hero-family.jpg'); background-size: cover; background-position: center; }
+    /* Higher Contrast Overlay for White Text visibility */
+    .hero__bg::before { 
+      content: ''; position: absolute; inset: 0; 
+      background: linear-gradient(135deg, rgba(12, 13, 18, 0.65) 0%, rgba(12, 13, 18, 0.3) 50%, rgba(12, 13, 18, 0.75) 100%); 
+    }
+
+
+    .hero__inner { position: relative; z-index: 2; width: 100%; text-align: center; }
+    .hero__content { max-width: 1200px; margin: 0 auto; margin-bottom: 96px; }
+    .hero__title { 
+      margin-bottom: 24px; color: #fff; 
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+      width: 98vw; /* Presque plein écran pour éviter tout scroll horizontal résiduel */
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+    } 
+    .hero__sub { 
+      max-width: 640px; margin: 0 auto 48px; color: rgba(255,255,255,0.9); 
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); 
+    }
+
+
+    .hero__actions { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+
+    /* The Glacy Grid — Bottom row */
+    .hero__grid { display: grid; grid-template-columns: 1fr; gap: 48px; max-width: 1800px; margin: 0 auto; padding: 0 60px; }
+    @media (min-width: 1024px) { .hero__grid { grid-template-columns: 1.25fr 1.5fr 1.25fr; } } 
+
+    .glass-card { 
+      padding: 40px; border-radius: 36px; text-align: left;
+      display: flex; flex-direction: column; gap: 24px; position: relative; overflow: hidden;
+      min-height: 320px; justify-content: space-between;
+    }
+    
+    .glass-card__content h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; margin-bottom: 14px; letter-spacing: -0.025em; color: #fff; line-height: 1.2; }
+    .glass-card__content p  { font-size: 0.9375rem; opacity: 0.75; line-height: 1.6; font-weight: 400; max-width: 550px; color: #fff; }
+    
+    /* Middle Block Overhaul (Balanced 50/50) */
+    .glass-card--middle { flex-direction: row; padding: 0; gap: 0; color: #fff; min-height: 320px; }
+    .glass-card--middle .card-video { width: 50%; height: 100%; position: relative; overflow: hidden; background: #000; border-radius: 36px 0 0 36px; }
+    .glass-card--middle .card-video img { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; filter: contrast(1.05); transition: 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .glass-card--middle:hover .card-video img { transform: scale(1.08); }
+    
+    .glass-card--middle .card-stats { 
+      width: 50%; padding: 40px; display: flex; flex-direction: column; 
+      justify-content: center; gap: 24px; background: rgba(255,255,255,0.02);
+    }
+    
+    .stat-item { display: flex; flex-direction: column; gap: 2px; }
+    .stat-number { font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; color: #467FFF; letter-spacing: -0.02em; }
+    .stat-label { font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.5; }
+    
+    .card-footer { 
+      margin-top: auto; padding-top: 20px; 
+      border-top: 1px solid rgba(255,255,255,0.1); 
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%;
+    }
+    
+    .avatar-stack { display: flex; align-items: center; margin-bottom: 12px; }
+    .avatar-stack img { width: 36px; height: 36px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.4); margin-left: -10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .avatar-stack img:first-child { margin-left: 0; }
+
+    .read-more { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.9375rem; border-bottom: 1.5px solid currentColor; margin-top: auto; width: fit-content; transition: 0.2s; color: #fff; }
+    .read-more:hover { color: #467FFF; }
+    
+    .arrow-circ { 
+      width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); 
+      display: flex; align-items: center; justify-content: center; position: absolute; bottom: 36px; right: 36px;
+      transition: var(--t-med); color: #fff;
+    }
+
+    .glass-card:not(.glass-card--middle):hover .arrow-circ { background: #467FFF; border-color: #467FFF; color: #fff; transform: scale(1.1); }
+
+
+
+    /* ============================================================
+       SECTIONS — Maintaining the Glacy feel
+       ============================================================ */
+    .section { padding: var(--sp-24) 0; }
+    .section-dark { background: #0a0b10; color: #fff; }
+    
+    .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+    .bento-card { border-radius: var(--radius-lg); padding: 40px; }
+
+    /* ============================================================
+       MISSION SECTION — VOOL Replica
+       ============================================================ */
+    .mission-section { padding: 120px 0; }
+    .mission-card { 
+      background: #ffffff; 
+      border-radius: 48px; 
+      padding: 64px; 
+      display: grid; 
+      gap: 64px; 
+      align-items: center; /* Vertically center image vs text */
+      box-shadow: 0 40px 100px rgba(0,0,0,0.03);
+      width: 94%; /* Expansive look */
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    @media (min-width: 1024px) { 
+      .mission-card { grid-template-columns: 1fr 1.3fr; }
+    }
+
+    .mission__media { display: flex; flex-direction: column; gap: 40px; align-self: flex-start; }
+    .mission__img { width: 100%; height: auto; min-height: 520px; object-fit: cover; border-radius: 40px; }
+
+    .badge-capsule {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 24px; border: 1.5px solid rgba(70, 127, 255, 0.3); 
+      border-radius: var(--radius-pill); color: #467FFF;
+      font-size: 0.8125rem; font-weight: 600; text-transform: capitalize;
+      margin-bottom: 32px;
+      text-align: left;
+      width: fit-content; /* Cap the width to content */
+    }
+
+    .t-mission-title { font-family: var(--font-display); font-size: clamp(2.2rem, 4.5vw, 3.4rem); line-height: 1.1; letter-spacing: -0.04em; margin-bottom: 40px; text-align: left; }
+    .t-mission-title b { font-weight: 700; color: #0c0d12; }
+    .t-mission-title span { font-weight: 400; color: #b0b1b8; }
+
+    .btn-text-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 0; border-bottom: 1.5px solid rgba(0,0,0,0.05); /* Line below as requested */
+      font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: #0c0d12;
+      transition: 0.3s; margin-bottom: 48px;
+    }
+    .btn-text-bar .arrow-circ { position: static; background: #467FFF; color: #fff; border: none; }
+    .btn-text-bar:hover { color: #467FFF; }
+
+    .mission-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .info-card { 
+      background: #f7f8fa; padding: 32px; border-radius: 32px; 
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .info-card .icon-box { 
+      width: 48px; height: 48px; border-radius: 12px; background: #467FFF; 
+      display: flex; align-items: center; justify-content: center; color: #fff;
+    }
+    .info-card h4 { font-family: var(--font-display); font-size: 1.125rem; font-weight: 700; }
+    .info-card p { font-size: 0.8125rem; opacity: 0.6; line-height: 1.6; }
+
+    /* ============================================================
+       TICKER & FEATURE CARDS — VOOL Replica
+       ============================================================ */
+    .ticker-section { padding: 40px 0 100px; overflow: hidden; }
+    
+    .ticker-wrap { 
+      white-space: nowrap; overflow: hidden; display: flex;
+      border-top: 1px solid var(--color-surface-container);
+      border-bottom: 1px solid var(--color-surface-container);
+      padding: 40px 0; margin-bottom: 80px;
+    }
+    .ticker { 
+      display: inline-flex; animation: marquee 30s linear infinite; gap: 40px;
+      font-family: var(--font-display); font-size: 3rem; font-weight: 700; color: #0c0d12;
+      letter-spacing: -0.02em; text-transform: uppercase;
+    }
+    .ticker span { opacity: 0.3; color: #b0b1b8; }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    .feature-grid { display: grid; gap: 24px; grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 900px) { .feature-grid { grid-template-columns: 1fr; } }
+
+    .f-card { 
+      border-radius: 40px; padding: 40px; min-height: 480px; 
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; overflow: hidden;
+    }
+    .f-card--orange { background: #467FFF; color: #fff; }
+    .f-card--sky    { background: #c5d8e9; color: #0c0d12; }
+    .f-card--azure  { background: #a8c4db; color: #0c0d12; }
+
+    .f-card__header { display: flex; justify-content: space-between; align-items: flex-start; }
+    .f-card__title { font-family: var(--font-display); font-size: 2.5rem; line-height: 1; font-weight: 700; }
+    .f-card__icon { width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; }
+    .f-card--orange .f-card__icon { background: rgba(255,255,255,0.35); }
+
+    .f-card__val { font-family: var(--font-display); font-size: 6rem; font-weight: 700; line-height: 0.9; letter-spacing: -0.04em; }
+    .f-card__label { font-size: 1rem; opacity: 0.8; font-weight: 500; }
+
+    .pill-status { 
+      display: inline-flex; align-items: center; gap: 6px; 
+      padding: 8px 16px; border-radius: var(--radius-pill); 
+      background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.75rem; font-weight: 600; width: fit-content;
+    }
+    .pill-dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+    .f-card--sky .pill-status { background: #fff; border: 1px solid rgba(0,0,0,0.05); }
+    .f-card--sky .pill-dot { background: #0c0d12; opacity: 0.5; }
+
+    .f-card__img { position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); width: 68%; transition: 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); z-index: 1; }
+    .f-card:hover .f-card__img { transform: translateX(-50%) translateY(-10px) scale(1.05); }
+
+    /* ============================================================
+       SERVICES SECTION — VOOL Replica
+       ============================================================ */
+    .services-section { padding: 100px 0; }
+    .services-card { 
+      background: #ffffff; border-radius: 48px; padding: 60px; 
+      display: grid; gap: 60px; align-items: center;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.03);
+      width: 94%; max-width: 1440px; margin: 0 auto;
+    }
+    @media (min-width: 1024px) { .services-card { grid-template-columns: 1fr 1.2fr; } }
+
+    .services__img { width: 100%; height: auto; min-height: 520px; object-fit: cover; border-radius: 40px; }
+
+    .services-list { display: flex; flex-direction: column; gap: 32px; margin: 40px 0 48px; }
+    .service-item { 
+      display: flex; align-items: flex-start; gap: 24px; 
+      padding: 0; background: transparent; /* Clean minimalist look */
+      transition: var(--t-med);
+    }
+    .service-item:hover { transform: translateX(8px); }
+    .service-item .icon-box { 
+      flex-shrink: 0;
+      width: 56px; height: 56px; border-radius: 16px; background: #467FFF; 
+      display: flex; align-items: center; justify-content: center; color: #fff;
+      box-shadow: 0 4px 12px rgba(70, 127, 255, 0.2);
+    }
+    .service-item h4 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: #0c0d12; margin-bottom: 8px; }
+    .service-item p { font-size: 0.9375rem; opacity: 0.6; line-height: 1.6; }
+
+    /* ============================================================
+       ACCORDION SECTION — VOOL Replica
+       ============================================================ */
+    .accordion-section { padding: 100px 0; }
+    .accordion-list { display: flex; flex-direction: column; gap: 16px; width: 94%; max-width: 1440px; margin: 0 auto; }
+    
+    .accordion-item { 
+      background: #ffffff; border-radius: 24px; overflow: hidden; 
+      transition: var(--t-med); 
+    }
+    .accordion-header { 
+      padding: 32px 40px; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+      user-select: none;
+    }
+    .accordion-header h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; color: #b0b1b8; transition: 0.3s; }
+    .accordion-header .loc { font-size: 0.8125rem; color: #b0b1b8; font-weight: 500; transition: 0.3s; margin-left: auto; margin-right: 24px; }
+    .accordion-header .chevron { color: #b0b1b8; transition: 0.4s var(--ease-out); }
+
+    .accordion-item.active .accordion-header h3,
+    .accordion-item.active .accordion-header .loc { color: #0c0d12; }
+    .accordion-item.active .accordion-header .chevron { transform: rotate(180deg); color: #0c0d12; }
+
+    .accordion-content { 
+      max-height: 0; overflow: hidden; transition: max-height 0.6s var(--ease-out), padding 0.6s ease;
+      padding: 0 40px;
+    }
+    .accordion-item.active .accordion-content { max-height: 1000px; padding-bottom: 40px; }
+
+    .acc-inner { position: relative; }
+    .acc-img-wrap { 
+      position: relative; border-radius: 24px; overflow: hidden; height: 600px;
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 60px;
+    }
+    .acc-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+    
+    .acc-overlay { 
+      position: absolute; inset: 0; 
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 60%, transparent 100%);
+      backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+      z-index: 1;
+    }
+
+    .acc-pills { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .glass-pill { 
+      padding: 10px 20px; border-radius: var(--radius-pill); 
+      background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; font-size: 0.75rem; font-weight: 600; 
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.2);
+    }
+
+    .acc-footer { position: relative; z-index: 2; max-width: 700px; }
+    .acc-footer p { font-size: 1.125rem; line-height: 1.6; color: #fff; opacity: 0.9; margin-bottom: 32px; }
+
+    /* ============================================================
+       FUTURE OF ENERGY SECTION — VOOL Replica
+       ============================================================ */
+    .future-section { padding: 80px 0 120px; }
+    .future-card { 
+      background: #ffffff; border-radius: 48px; padding: 60px; 
+      display: grid; gap: 60px; align-items: center;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.03);
+      width: 94%; max-width: 1440px; margin: 0 auto;
+    }
+    @media (min-width: 1024px) { .future-card { grid-template-columns: 1.2fr 1fr; } }
+
+    .benefit-list { display: flex; flex-direction: column; gap: 16px; margin: 40px 0 48px; }
+    .benefit-box { 
+      display: flex; align-items: center; gap: 20px; 
+      padding: 24px; border-radius: 20px; border: 1px solid rgba(0,0,0,0.06); 
+      background: #fff; transition: var(--t-med);
+    }
+    .benefit-box:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.04); transform: translateY(-2px); }
+    .benefit-box .icon-box { 
+      flex-shrink: 0; width: 48px; height: 48px; border-radius: 12px; background: #fcfaf6; 
+      display: flex; align-items: center; justify-content: center; color: #467FFF;
+    }
+    .benefit-box p { font-size: 0.9375rem; color: #0c0d12; opacity: 0.7; line-height: 1.5; }
+
+    .future__media { position: relative; border-radius: 40px; overflow: hidden; height: 580px; }
+    .future__img { width: 100%; height: 100%; object-fit: cover; }
+    .play-trigger { 
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); 
+      width: 100px; height: 100px; border-radius: 50%; background: #fff; 
+      display: flex; align-items: center; justify-content: center; color: #467FFF;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15); cursor: pointer; transition: var(--t-med);
+    }
+    .play-trigger:hover { transform: translate(-50%, -50%) scale(1.1); }
+
+    /* ============================================================
+       STATS SECTION — VOOL Replica
+       ============================================================ */
+    .stats-section { padding: 40px 0 100px; }
+    .stats-grid { 
+      display: grid; gap: 24px;   
+      width: 94%; max-width: 1440px; margin: 0 auto;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+    .stat-card { 
+      background: #ffffff; border-radius: 40px; padding: 48px; text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.02);
+      transition: var(--t-med);
+    }
+    .stat-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,0.04); }
+    
+    .stat-val { 
+      font-family: var(--font-display); font-size: 3.5rem; font-weight: 700; color: #0c0d12; 
+      line-height: 1; margin-bottom: 12px; letter-spacing: -0.02em;
+    }
+    .stat-label { font-size: 0.9375rem; font-weight: 500; color: #b0b1b8; letter-spacing: 0.02em; }
+
+    /* ============================================================
+       SHOWCASE SECTION — VOOL Replica
+       ============================================================ */
+    .showcase-section { padding: 80px 0; }
+    .showcase-card { 
+      position: relative; width: 94%; max-width: 1440px; margin: 0 auto;
+      height: 700px; border-radius: 40px; overflow: hidden;
+      background-image: url('images/v4-showcase-bg.png'); 
+      background-size: cover; background-position: center;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 60px;
+    }
+    .showcase-card::after { 
+      content: ''; position: absolute; inset: 0; 
+      background: radial-gradient(circle at 10% 10%, rgba(0,0,0,0.3) 0%, transparent 60%),
+                  linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 40%);
+      pointer-events: none; z-index: 1;
+    }
+
+    .showcase__header { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; }
+    .showcase__title { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 4rem); line-height: 1.1; font-weight: 700; color: #fff; max-width: 600px; }
+
+    .showcase__grid { position: relative; z-index: 2; display: grid; gap: 24px; grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 900px) { .showcase__grid { grid-template-columns: 1fr; } }
+
+    .glass-row-card { 
+      padding: 24px; border-radius: 20px;
+      background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1); display: flex; align-items: center; gap: 20px;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.1); color: #fff;
+    }
+    .thumb-play { 
+      width: 72px; height: 72px; border-radius: 12px; position: relative; overflow: hidden; flex-shrink: 0;
+      background: #000;
+    }
+    .thumb-play img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; }
+    .thumb-play .play-mini { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #fff; }
+
+    .glass-row-card h4 { font-family: var(--font-display); font-size: 1.125rem; font-weight: 700; margin-bottom: 4px; }
+    .glass-row-card p { font-size: 0.8125rem; opacity: 0.7; line-height: 1.4; }
+
+    /* ============================================================
+       TESTIMONIAL SECTION — VOOL Replica
+       ============================================================ */
+    .testimonial-section { padding: 40px 0 100px; }
+    .testimonial-card { 
+      background: #ffffff; border-radius: 48px; padding: 80px;
+      display: grid; gap: 80px; align-items: center;
+      width: 94%; max-width: 1440px; margin: 0 auto;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.02);
+      overflow: hidden;
+    }
+    @media (min-width: 1024px) { .testimonial-card { grid-template-columns: 1fr 1.15fr; } }
+
+    .review-scroll-wrap { 
+      position: relative; height: 600px; overflow: hidden; 
+      perspective: 1200px;
+      padding: 0 60px; /* Space for the arc translation */
+      mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent);
+      -webkit-mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent);
+    }
+    @media (max-width: 768px) { .review-scroll-wrap { padding: 0; width: 100%; } }
+    
+    /* The Arc Container */
+    .review-list { 
+      display: flex; flex-direction: column; gap: 30px; 
+      animation: scroll-arc 25s linear infinite;
+      transform-style: preserve-3d;
+    }
+    .review-list:hover { animation-play-state: paused; }
+
+    /* The "Circular" Motion Keyframe */
+    @keyframes scroll-arc {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50.5%); }
+    }
+
+    .review-item { 
+      background: #fff; border-radius: 20px; padding: 24px; 
+      border: 1px solid rgba(0,0,0,0.05); display: flex; flex-direction: column; gap: 16px;
+      box-shadow: 10px 10px 40px rgba(0,0,0,0.05);
+      transition: border-color 0.3s;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .review-item:hover { z-index: 10; border-color: #467FFF; }
+
+    .review-item__header { display: flex; align-items: center; justify-content: space-between; }
+    .review-user { display: flex; align-items: center; gap: 12px; }
+    .review-user img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+    .review-user h4 { font-size: 0.9375rem; font-weight: 700; color: #0c0d12; }
+    
+    .review-meta { text-align: right; }
+    .stars { color: #467FFF; display: flex; gap: 2px; justify-content: flex-end; margin-bottom: 2px; }
+    .google-logo { font-size: 0.75rem; font-weight: 700; color: #4285F4; }
+    .google-logo span:nth-child(2) { color: #EA4335; }
+    .google-logo span:nth-child(3) { color: #FBBC05; }
+    .google-logo span:nth-child(4) { color: #34A853; }
+
+    .review-text { font-size: 0.875rem; color: #0c0d12; opacity: 0.7; line-height: 1.5; }
+
+    /* ============================================================
+       FAQ SECTION — VOOL Replica
+       ============================================================ */
+    .faq-section { padding: 80px 0 120px; }
+    .faq-header { text-align: center; margin-bottom: 64px; }
+    .faq-header p { font-size: 1rem; color: #b0b1b8; margin-top: 16px; max-width: 600px; margin-inline: auto; }
+
+    .faq-list { width: 94%; max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .faq-item { 
+      background: #ffffff; border-radius: 20px; overflow: hidden; 
+      border: 1px solid transparent; transition: border-color 0.4s ease;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+    }
+    .faq-item.active { border-color: #467FFF; }
+
+    .faq-question { 
+      padding: 32px 40px; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+      user-select: none;
+    }
+    .faq-question h4 { font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; color: #0c0d12; }
+    .faq-question .chevron { color: #b0b1b8; transition: 0.4s var(--ease-out); }
+    .faq-item.active .faq-question .chevron { transform: rotate(180deg); color: #0c0d12; }
+
+    .faq-answer { 
+      max-height: 0; overflow: hidden; transition: max-height 0.4s var(--ease-out);
+      padding: 0 40px;
+    }
+    .faq-item.active .faq-answer { max-height: 400px; padding-bottom: 32px; }
+    .faq-answer p { font-size: 1rem; line-height: 1.6; color: rgba(0,0,0,0.6); }
+
+    /* ============================================================
+       FOOTER SECTION — ClimConfort Final
+       ============================================================ */
+    .footer-section { 
+      background: #1a3382; color: #fff; padding: 100px 0 60px;
+    }
+    .footer-grid { 
+      display: grid; gap: 60px; width: 94%; max-width: 1440px; margin: 0 auto; 
+    }
+    @media (min-width: 1024px) { .footer-grid { grid-template-columns: 1.2fr 1fr 1.2fr; } }
+
+    .footer-col h3 { 
+      font-size: 0.9375rem; font-weight: 700; text-transform: uppercase; 
+      letter-spacing: 0.1em; margin-bottom: 32px; color: #fff;
+    }
+    .footer-logo { max-width: 220px; margin-bottom: 24px; }
+    .footer-desc { font-size: 0.875rem; line-height: 1.6; opacity: 0.8; margin-bottom: 24px; }
+    .footer-dots { font-weight: 700; font-size: 1rem; color: #fff; }
+
+    .contact-item { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px; font-size: 0.9375rem; opacity: 0.9; }
+    .contact-item i { color: #fff; opacity: 0.6; flex-shrink: 0; }
+
+    .btn-footer-call { 
+      background: linear-gradient(135deg, #4c82f9, #2b56f5); color: #fff; 
+      padding: 18px 32px; border-radius: 50px; display: inline-flex; align-items: center; gap: 12px;
+      font-weight: 600; font-size: 0.9375rem; text-decoration: none; margin: 24px 0 32px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .btn-footer-call:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(0,0,0,0.3); }
+
+    .footer-socials { display: flex; gap: 12px; }
+    .social-btn { 
+      width: 40px; height: 40px; border-radius: 8px; background: rgba(255,255,255,0.1); 
+      display: flex; align-items: center; justify-content: center; color: #fff; text-decoration: none;
+      transition: 0.3s;
+    }
+    .social-btn:hover { background: #fff; color: #1a3382; }
+
+    .certif-grid { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 32px; }
+    .certif-badge { 
+      background: #fff; border-radius: 4px; padding: 8px 12px; height: 40px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .certif-badge img { height: 100%; object-fit: contain; filter: grayscale(0); }
+
+    .intervention-zone { background: rgba(255,255,255,0.05); padding: 24px; border-radius: 12px; }
+    .intervention-zone h4 { font-size: 1rem; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .intervention-zone p { font-size: 0.8125rem; opacity: 0.7; line-height: 1.5; margin-bottom: 8px; }
+    .view-list { font-size: 0.8125rem; font-weight: 700; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 4px; }
+
+    /* ============================================================
+       CONTACT FORM SECTION — Lead Center
+       ============================================================ */
+    .contact-form-section { padding: 40px 0 100px; }
+    .form-card { 
+      background: #fff; border-radius: 48px; padding: 60px;
+      width: 94%; max-width: 1000px; margin: 0 auto;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.03);
+    }
+    .form-title-wrap { text-align: center; margin-bottom: 48px; }
+    .form-title-wrap h2 { font-size: 2.5rem; margin-bottom: 12px; }
+    .form-title-wrap p { opacity: 0.6; font-size: 1.125rem; }
+
+    /* Purpose Tabs */
+    .purpose-tabs { 
+      display: flex; gap: 8px; background: #f8f8f8; padding: 6px; 
+      border-radius: 12px; margin-bottom: 40px; 
+    }
+    .purpose-tab { 
+      flex: 1; text-align: center; padding: 14px; border-radius: 8px;
+      font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: 0.3s;
+      color: #777;
+    }
+    .purpose-tab.active { background: #fff; color: #467FFF; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+
+    .form-grid { display: grid; gap: 24px; margin-bottom: 32px; }
+    @media (min-width: 768px) { .form-grid { grid-template-columns: 1fr 1fr; } }
+    
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-label { font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.8; }
+    
+    .form-input, .form-select { 
+      padding: 16px 20px; border-radius: 12px; border: 1px solid rgba(0,0,0,0.1);
+      font-size: 0.9375rem; background: #fdfdfd; transition: 0.3s;
+    }
+    .form-input:focus, .form-select:focus { border-color: #467FFF; outline: none; background: #fff; box-shadow: 0 0 0 4px rgba(254,139,65,0.1); }
+
+    .form-rooms { display: flex; gap: 10px; flex-wrap: wrap; }
+    .room-btn { 
+      padding: 10px 18px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.1); 
+      background: #fff; font-size: 0.875rem; cursor: pointer; transition: 0.3s;
+    }
+    .room-btn.active { border-color: #467FFF; color: #467FFF; background: rgba(254,139,65,0.05); }
+
+    .legal-check { display: flex; gap: 12px; align-items: flex-start; margin-top: 24px; }
+    .legal-check input { margin-top: 4px; border-radius: 4px; cursor: pointer; accent-color: #467FFF; }
+    .legal-check label { font-size: 0.8125rem; line-height: 1.5; opacity: 0.6; cursor: pointer; }
+
+    .btn-submit { 
+      width: 100%; padding: 20px; border-radius: 16px; 
+      background: #467FFF; color: #fff; font-weight: 700; font-size: 1rem;
+      border: none; cursor: pointer; transition: 0.3s; margin-top: 32px;
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+    }
+    .btn-submit:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(254,139,65,0.3); }
+
+
+
+
+
+
+
+
+
+
+
+    
+    /* ============================================================
+       REVEAL & ANIMATIONS
+       ============================================================ */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+  </style>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="#" class="nav__logo">Clim<span>Confort</span></a>
+    
+    <ul class="nav__links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+    </ul>
+
+    <div class="nav__right">
+      <a href="tel:0437480336" class="nav__phone">
+        <i data-lucide="phone" width="16"></i>
+        04 37 48 03 36
+      </a>
+      <a href="#devis" class="nav__cta">
+        Get Started
+        <i data-lucide="arrow-up-right" width="16"></i>
+      </a>
+      <div class="nav__burger" id="burgerToggle">
+        <i data-lucide="menu" width="24"></i>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu Overlay -->
+<div class="mobile-overlay" id="mobileMenu">
+  <div class="mobile-close" id="mobileClose"><i data-lucide="x" width="32"></i></div>
+  <ul class="nav__links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#contact">Contact Us</a></li>
+  </ul>
+  <a href="tel:0437480336" class="nav__phone" style="display: flex; margin-right: 0; margin-bottom: 24px;">
+    <i data-lucide="phone" width="20"></i>
+    04 37 48 03 36
+  </a>
+  <a href="#devis" class="btn btn-primary" style="width: 240px;">Get Started</a>
+</div>
+
+<main>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <div class="container">
+        <div class="hero__content reveal">
+          <h1 class="t-display hero__title">
+            <span class="line">L'expert en <em>climatisation silencieuse</em></span>
+            <span class="line">pour les foyers exigeants</span>
+          </h1>
+          <p class="t-body-xl hero__sub">
+            Divisez vos factures par 3 avec la PAC la moins coûteuse du marché. Éligible aux aides d'État
+          </p>
+          <div class="hero__actions">
+            <a href="#devis" class="btn btn-primary">
+              <i data-lucide="arrow-up-right" width="18"></i>
+              Obtenir mon devis gratuit
+            </a>
+            <a href="tel:0437480336" class="btn btn-outline" style="background: #fff; color: #0a0b10;">
+              <i data-lucide="phone" width="18"></i>
+              Appelez-nous
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- THE BOTTOM GLACY CARDS (VOOL REPLICA) - Moved outside .container for 1800px width -->
+      <div class="hero__grid">
+        <!-- Card 1 -->
+        <div class="glass-card glass reveal" style="transition-delay: 0.1s">
+          <div class="glass-card__content">
+            <h3>Vos artisans RGE à Lyon & Alentours</h3>
+            <p>Pas de plateforme téléphonique, mais une équipe de proximité basée à Lyon (6). Nous pilotons vos aides de A à Z.</p>
+          </div>
+          <div class="card-footer">
+            <a href="https://maps.app.goo.gl/C2V8u7v4G5rGvS7Y9" target="_blank" class="read-more">23 Av. Maréchal Foch, Lyon</a>
+            <div class="arrow-circ" style="position: static;"><i data-lucide="map-pin" width="16"></i></div>
+          </div>
+        </div>
+
+        <!-- Card 2 (Middle) -->
+        <div class="glass-card glass glass-card--middle reveal" style="transition-delay: 0.2s">
+          <div class="card-video">
+            <img src="images/2025-11-06.webp" alt="entreprise climatisation lyon - réalisation ClimConfort" />
+          </div>
+          <div class="card-stats">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%;">
+              <div class="stat-item">
+                <div class="stat-number">+200</div>
+                <div class="stat-label">Avis Google</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number">4,7/5</div>
+                <div class="stat-label">Satisfaction</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number">+1500</div>
+                <div class="stat-label">Installations</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number">10 ans</div>
+                <div class="stat-label">Expertise</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="glass-card glass reveal" style="transition-delay: 0.3s">
+          <div class="glass-card__content">
+            <h3>Matériel garanti & Pose certifiée</h3>
+            <p>Installation silencieuse (21db) sous 15 jours. Garantie décennale + garantie constructeur incluses.</p>
+          </div>
+          <div class="card-footer">
+            <a href="#about" class="read-more">Double garantie</a>
+            <div class="arrow-circ" style="position: static;"><i data-lucide="shield-check" width="16"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION SECTION (VOOL REPLICA) -->
+  <section class="mission-section" id="about">
+    <div class="container" style="max-width: none; padding: 0 20px;">
+      <div class="mission-card reveal">
+        <!-- Left: Image & Badge above -->
+        <div class="mission__media">
+          <div class="badge-capsule">
+            <i data-lucide="sparkles" width="14"></i>
+            Eligibilité Aides
+          </div>
+          <img src="images/v4-mission.png" alt="Entreprise de climatisation spécialisée dans l'installation de Pac air air" class="mission__img" />
+        </div>
+
+        <!-- Right: Content -->
+        <div class="mission__content">
+          <h2 class="t-mission-title">
+            <b>Réduisez le coût de votre installation</b> 
+            <span>grâce aux Primes Énergie et à la TVA réduite à 10% sur votre PAC Air / Air.</span>
+          </h2>
+
+          <a href="#devis" class="btn-text-bar">
+            Vérifiez votre éligibilité
+            <div class="arrow-circ"><i data-lucide="arrow-up-right" width="18"></i></div>
+          </a>
+
+          <div class="mission-info-grid">
+            <div class="info-card">
+              <div class="icon-box"><i data-lucide="file-text" width="20"></i></div>
+              <h4>Zéro paperasse</h4>
+              <p>Nous montons votre dossier CEE et déduisons les aides directement de votre facture.</p>
+            </div>
+            <div class="info-card">
+              <div class="icon-box"><i data-lucide="trending-down" width="20"></i></div>
+              <h4>Facture divisée par 3</h4>
+              <p>Pour 1€ d'électricité consommé, vous produisez l'équivalent de 3€ de chauffage gratuit.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- TICKER & FEATURE SECTION (VOOL REPLICA) -->
+  <section class="ticker-section">
+    <div class="ticker-wrap">
+      <div class="ticker">
+        INNOVATION &amp; DURABILITÉ <span>POUR VOTRE CONFORT</span> • RÉDUISEZ VOTRE EMPREINTE <span>CLIMATIQUE</span> • CLIMCONFORT SOLUTIONS <span>SUR MESURE</span> •
+        INNOVATION &amp; DURABILITÉ <span>POUR VOTRE CONFORT</span> • RÉDUISEZ VOTRE EMPREINTE <span>CLIMATIQUE</span> • CLIMCONFORT SOLUTIONS <span>SUR MESURE</span> •
+      </div>
+    </div>
+
+    <div class="container" style="max-width: 1440px;">
+      <div class="feature-grid">
+        <!-- Card 1: Orange Metric -->
+        <div class="f-card f-card--orange reveal">
+          <div class="f-card__header">
+            <div class="f-card__title">Efficacité<br>Énergie</div>
+            <div class="f-card__icon"><i data-lucide="zap" width="24"></i></div>
+          </div>
+          <div>
+            <div class="f-card__label">COP de référence moy.</div>
+            <div class="f-card__val">96.5<span>%</span></div>
+          </div>
+          <div class="pill-status">
+            <div class="pill-dot"></div>
+            Optimisation Thermique
+          </div>
+        </div>
+
+        <!-- Card 2: Visual Solar/Pump -->
+        <div class="f-card f-card--sky reveal" style="transition-delay: 0.1s">
+          <div class="f-card__header">
+            <div class="f-card__icon" style="background: #fff;"><i data-lucide="sun" width="24"></i></div>
+            <div class="pill-status">
+               <div class="pill-dot"></div>
+               Expertise Lyon
+            </div>
+          </div>
+          <img src="images/v4-hvac-system-v2.png" alt="Heat Pump" class="f-card__img" />
+          <div style="z-index: 2;">
+            <div class="f-card__label" style="opacity: 0.5; margin-bottom: 4px;">Performance Certifiée</div>
+            <div style="font-family: var(--font-display); font-size: 1.5rem; font-weight: 700;">Pompes à Chaleur Air-Eau</div>
+          </div>
+        </div>
+
+        <!-- Card 3: Status/Water -->
+        <div class="f-card f-card--azure reveal" style="transition-delay: 0.2s">
+          <div class="f-card__header">
+            <div class="f-card__icon" style="background: rgba(255,255,255,0.5);"><i data-lucide="droplet" width="24"></i></div>
+            <i data-lucide="more-horizontal" width="24" style="opacity: 0.5;"></i>
+          </div>
+          <div>
+            <div class="f-card__label" style="margin-bottom: 8px;">Économie moyenne</div>
+            <div style="font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; line-height: 1.1;">Réduction de 85% des factures de gaz.</div>
+            <div class="pill-status" style="margin-top: 16px;">
+               <div class="pill-dot"></div>
+               Impact Durable
+            </div>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+            <div style="font-size: 0.75rem; font-weight: 600; opacity: 0.6;">Dernière Maj. <br>Aujourd'hui</div>
+            <div style="font-family: var(--font-display); font-size: 3.5rem; font-weight: 700; opacity: 0.8;">2.4t<span>CO2</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION (VOOL REPLICA) -->
+  <section class="services-section" id="services">
+    <div class="container" style="max-width: none; padding: 0 20px;">
+      <div class="services-card reveal">
+        <!-- Left: Branding Image -->
+        <div class="services__media">
+          <img src="images/v4-technician.png" alt="Expert ClimConfort" class="services__img" />
+        </div>
+
+        <!-- Right: Services Content -->
+        <div class="services__content">
+          <div class="badge-capsule">
+             <i data-lucide="sparkles" width="14"></i>
+             Services
+          </div>
+          
+          <h2 class="t-display" style="font-size: clamp(2.2rem, 4.5vw, 3.4rem); line-height: 1.1; letter-spacing: -0.04em; padding-bottom: 32px; border-bottom: 1.5px solid rgba(0,0,0,0.05); margin-bottom: 40px;">
+             Increase Your Home's Value With ClimConfort
+          </h2>
+
+          <div class="services-list">
+             <!-- Item 1 -->
+             <div class="service-item">
+                <div class="icon-box"><i data-lucide="zap" width="24"></i></div>
+                <div>
+                  <h4>Energy Consultant</h4>
+                  <p>Consultation first to see the energy condition around you and we can help optimize it.</p>
+                </div>
+             </div>
+             <!-- Item 2 -->
+             <div class="service-item">
+                <div class="icon-box"><i data-lucide="settings" width="24"></i></div>
+                <div>
+                  <h4>Expert Installation</h4>
+                  <p>Professional setup of your HVAC units by certified local technicians.</p>
+                </div>
+             </div>
+             <!-- Item 3 -->
+             <div class="service-item">
+                <div class="icon-box"><i data-lucide="clock" width="24"></i></div>
+                <div>
+                  <h4>24/7 Maintenance</h4>
+                  <p>Reliable support and emergency service whenever you need it.</p>
+                </div>
+             </div>
+          </div>
+
+          <a href="#devis" class="btn btn-primary" style="padding: 20px 48px; width: fit-content;">
+             <i data-lucide="arrow-up-right" width="18"></i>
+             Get Started
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS ACCORDION (VOOL REPLICA) -->
+  <section class="accordion-section">
+    <div class="container" style="max-width: none;">
+      <h2 class="t-display" style="text-align: center; margin-bottom: 64px; font-size: 3rem;">Projets &amp; Innovations</h2>
+      
+      <div class="accordion-list">
+        <!-- Item 1 -->
+        <div class="accordion-item reveal active">
+          <div class="accordion-header">
+            <h3>Résidence Éco-Responsable - Lyon 6</h3>
+            <div class="loc">Lyon, France — 2024</div>
+            <i data-lucide="chevron-down" class="chevron"></i>
+          </div>
+          <div class="accordion-content">
+            <div class="acc-inner">
+               <div class="acc-img-wrap">
+                  <img src="images/v4-hero-bg.png" alt="Projet Lyon" class="acc-img" />
+                  <div class="acc-overlay"></div>
+                  
+                  <div class="acc-pills">
+                    <div class="glass-pill">Énergie Solaire</div>
+                    <div class="glass-pill">Basse Consommation</div>
+                    <div class="glass-pill">Smart Control</div>
+                  </div>
+
+                  <div class="acc-footer">
+                    <p>Installation d'envergure combinant pompes à chaleur air-eau de dernière génération et panneaux photovoltaïques en toiture. Ce projet a permis de réduire l'empreinte carbone annuelle de 65% pour cette copropriété de haut standing.</p>
+                    <a href="#devis" class="btn btn-primary" style="padding: 18px 40px; width: fit-content;">View Details</a>
+                  </div>
+               </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="accordion-item reveal">
+          <div class="accordion-header">
+            <h3>Optimisation Solaire Tertiaire - Villeurbanne</h3>
+            <div class="loc">Villeurbanne, France — 2023</div>
+            <i data-lucide="chevron-down" class="chevron"></i>
+          </div>
+          <div class="accordion-content">
+            <div class="acc-inner">
+               <div class="acc-img-wrap">
+                  <img src="images/v4-mission.png" alt="Projet Villeurbanne" class="acc-img" />
+                  <div class="acc-overlay"></div>
+
+                  <div class="acc-pills">
+                    <div class="glass-pill">Tertiaire XP</div>
+                    <div class="glass-pill">Durable</div>
+                    <div class="glass-pill">Premium</div>
+                  </div>
+
+                  <div class="acc-footer">
+                    <p>Audit énergétique complet et mise à niveau des systèmes CVC pour un complexe de bureaux de 3000m². Intégration de capteurs IoT pour une gestion intelligente et prédictive de la température.</p>
+                    <a href="#devis" class="btn btn-primary" style="padding: 18px 40px; width: fit-content;">View Details</a>
+                  </div>
+               </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="accordion-item reveal">
+          <div class="accordion-header">
+            <h3>Maintenance Connectée Smart-Home</h3>
+            <div class="loc">Écully, France — 2024</div>
+            <i data-lucide="chevron-down" class="chevron"></i>
+          </div>
+          <div class="accordion-content">
+            <div class="acc-inner">
+               <div class="acc-img-wrap">
+                  <img src="images/v4-technician.png" alt="Projet Ecully" class="acc-img" />
+                  <div class="acc-overlay"></div>
+
+                  <div class="acc-pills">
+                    <div class="glass-pill">Connecté</div>
+                    <div class="glass-pill">SAV 24/7</div>
+                    <div class="glass-pill">Expertise</div>
+                  </div>
+
+                  <div class="acc-footer">
+                    <p>Déploiement d'un contrat de maintenance premium avec monitoring à distance. Chaque unité est connectée à notre centrale pour prévenir toute panne avant qu'elle ne survienne.</p>
+                    <a href="#devis" class="btn btn-primary" style="padding: 18px 40px; width: fit-content;">View Details</a>
+                  </div>
+               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUTURE OF ENERGY SECTION (VOOL REPLICA) -->
+  <section class="future-section">
+    <div class="container" style="max-width: none; padding: 0 20px;">
+      <div class="future-card reveal">
+        <!-- Left: Content -->
+        <div class="future__content">
+           <h2 class="t-display" style="font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.1; letter-spacing: -0.04em;">
+             Driving the Future of Clean Energy
+           </h2>
+
+           <div class="benefit-list">
+              <!-- Item 1 -->
+              <div class="benefit-box">
+                 <div class="icon-box"><i data-lucide="zap" width="20"></i></div>
+                 <p>Delivering renewable energy to lower costs, improve resilience, and protect the planet.</p>
+              </div>
+              <!-- Item 2 -->
+              <div class="benefit-box">
+                 <div class="icon-box"><i data-lucide="battery" width="20"></i></div>
+                 <p>Delivering battery storage and hybrid systems to help businesses cut costs and emissions.</p>
+              </div>
+              <!-- Item 3 -->
+              <div class="benefit-box">
+                 <div class="icon-box"><i data-lucide="activity" width="20"></i></div>
+                 <p>Using smart monitoring and analytics to enhance reliability and cut downtime across operations.</p>
+              </div>
+           </div>
+
+           <a href="#devis" class="btn btn-primary" style="padding: 20px 48px; width: fit-content;">
+              <i data-lucide="arrow-up-right" width="18"></i>
+              Get Started
+           </a>
+        </div>
+
+        <!-- Right: Video Image -->
+        <div class="future__media">
+           <img src="images/v4-technician.png" alt="Clean Energy Tech" class="future__img" />
+           <div class="play-trigger">
+              <i data-lucide="play" width="32" fill="currentColor"></i>
+           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS SECTION (VOOL REPLICA) -->
+  <section class="stats-section">
+    <div class="container" style="max-width: none;">
+      <div class="stats-grid">
+        <!-- Stat 1 -->
+        <div class="stat-card reveal">
+           <div class="stat-val">15+</div>
+           <div class="stat-label">Years of experience</div>
+        </div>
+        <!-- Stat 2 -->
+        <div class="stat-card reveal" style="transition-delay: 0.1s">
+           <div class="stat-val">2.5K+</div>
+           <div class="stat-label">Solar Installation</div>
+        </div>
+        <!-- Stat 3 -->
+        <div class="stat-card reveal" style="transition-delay: 0.2s">
+           <div class="stat-val">120K</div>
+           <div class="stat-label">Tons of CO2 Reduced</div>
+        </div>
+        <!-- Stat 4 -->
+        <div class="stat-card reveal" style="transition-delay: 0.3s">
+           <div class="stat-val">85%</div>
+           <div class="stat-label">Up to Savings</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOWCASE SECTION (VOOL REPLICA) -->
+  <section class="showcase-section">
+    <div class="showcase-card reveal">
+       <!-- Top Row -->
+       <div class="showcase__header">
+          <h2 class="showcase__title">Where Sustainability Meets Style.</h2>
+          <a href="#devis" class="btn btn-outline" style="background: #fff; color: #000; border: none; padding: 18px 40px;">
+             Request A Quote
+             <i data-lucide="arrow-right" width="16"></i>
+          </a>
+       </div>
+
+       <!-- Bottom Row: 3 Glass Cards -->
+       <div class="showcase__grid">
+          <!-- Card 1 -->
+          <div class="glass-row-card reveal" style="transition-delay: 0.1s">
+             <div class="thumb-play">
+                <img src="images/v4-mission.png" alt="Projet" />
+                <i data-lucide="play" class="play-mini" width="16" fill="currentColor"></i>
+             </div>
+             <div>
+                <h4>Experience Future</h4>
+                <p>Explore our solar-powered smart solutions today.</p>
+             </div>
+          </div>
+          <!-- Card 2 -->
+          <div class="glass-row-card reveal" style="transition-delay: 0.2s">
+             <div class="thumb-play">
+                <img src="images/v4-product.png" alt="Solu" />
+                <i data-lucide="play" class="play-mini" width="16" fill="currentColor"></i>
+             </div>
+             <div>
+                <h4>Innovating Solar</h4>
+                <p>Sustainable future through innovative design tech.</p>
+             </div>
+          </div>
+          <!-- Card 3 -->
+          <div class="glass-row-card reveal" style="transition-delay: 0.3s">
+             <div class="thumb-play">
+                <img src="images/v4-hero-bg.png" alt="Clean" />
+                <i data-lucide="play" class="play-mini" width="16" fill="currentColor"></i>
+             </div>
+             <div>
+                <h4>Clean Energy</h4>
+                <p>A limitless future with smart energy transition.</p>
+             </div>
+          </div>
+       </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL PREVIEW SECTION (VOOL REPLICA) -->
+  <section class="testimonial-section">
+    <div class="container" style="max-width: none; padding: 0 20px;">
+      <div class="testimonial-card reveal">
+        <!-- Left Column -->
+        <div class="testimonial__content">
+           <div class="badge-capsule" style="border-color: #467FFF; color: #467FFF;">
+              <i data-lucide="sparkles" width="14"></i>
+              Testimonial
+           </div>
+           
+           <h2 class="t-display" style="font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.1; letter-spacing: -0.04em; margin-bottom: 32px;">
+             What Our <span style="color: #467FFF;">Client</span> Say About Our Services
+           </h2>
+
+           <p style="font-size: 1.125rem; line-height: 1.6; color: #0c0d12; opacity: 0.6; margin-bottom: 48px; max-width: 480px;">
+             Rejoignez des centaines de propriétaires lyonnais satisfaits par nos solutions énergétiques durables et performantes.
+           </p>
+
+           <div style="display: flex; flex-direction: column; gap: 32px;">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                 <div style="color: #467FFF; display: flex;"><i data-lucide="star" fill="currentColor" width="18"></i></div>
+                 <div style="font-weight: 700; font-size: 1.125rem;">4.9 <span style="font-weight: 500; opacity: 0.5;">(120+ Reviews)</span></div>
+              </div>
+
+              <div class="btn-row-testimonial" style="display: flex; gap: 16px;">
+                 <a href="#" class="btn btn-outline" style="padding: 16px 32px; font-size: 0.875rem;">View All Reviews</a>
+                 <a href="#" class="btn btn-primary" style="padding: 16px 32px; font-size: 0.875rem;">Write a Review</a>
+              </div>
+           </div>
+        </div>
+
+        <!-- Right Column: Vertical Marquee -->
+        <div class="review-scroll-wrap">
+           <div class="review-list">
+              <!-- Item 1 -->
+              <div class="review-item">
+                 <div class="review-item__header">
+                    <div class="review-user">
+                       <img src="images/v4-technician.png" alt="User" />
+                       <h4>Marc Lemoine</h4>
+                    </div>
+                    <div class="review-meta">
+                       <div class="stars"><i data-lucide="star" width="12" fill="currentColor"></i><i data-lucide="star" width="12" fill="currentColor"></i><i data-lucide="star" width="12" fill="currentColor"></i><i data-lucide="star" width="12" fill="currentColor"></i><i data-lucide="star" width="12" fill="currentColor"></i></div>
+                       <div class="google-logo"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></div>
+                    </div>
+                 </div>
+                 <p class="review-text">Installation d'une pompe à chaleur air-eau en moins de 3 jours. Équipe ponctuelle, polie et chantier très propre. Je recommande vivement ClimConfort.</p>
+              </div>
+              <!-- Item 2 -->
+              <div class="review-item">
+                 <div class="review-item__header">
+                    <div class="review-user">
+                       <img src="images/v4-hero-bg.png" alt="User" />
+                       <h4>Sophie Vallet</h4>
+                    </div>
+                    <div class="review-meta">
+                       <div class="stars"><i data-lucide="star" width="12" fill="currentColor"></i><i data-lucide="star" width="12" fill="currentColor"></i><i data-lucide="star" width="12" fill="currentColor"></i><i data-lucide="star" width="12" fill="currentColor"></i><i data-lucide="star" width="12" fill="currentColor"></i></div>
+                       <div class="google-logo"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></div>
+                    </div>
+                 </div>
+                 <p class="review-text">Très satisfaite des économies réalisées dès le premier hiver. Le système est silencieux et très performant. Excellent suivi administratif.</p>
+              </div>
+              <!-- Item 3 -->
+              <div class="review-item">
+                 <div class="review-item__header">
+                    <div class="review-user">
+                       <img src="images/v4-product.png" alt="User" />
+                       <h4>Jean-Pierre Blanc</h4>
+                    </div>
+                    <div class="review-meta">
+                       <div class="stars"><i data-lucide="star" width="12" fill="currentColor"></i><i data-lucide="star" width="12" fill="currentColor"></i><i data-lucide="star" width="12" fill="currentColor"></i><i data-lucide="star" width="12" fill="currentColor"></i><i data-lucide="star" width="12" fill="currentColor"></i></div>
+                       <div class="google-logo"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></div>
+                    </div>
+                 </div>
+                 <p class="review-text">Conseils avisés lors de l'étude énergétique. Ils ne poussent pas à la consommation mais à l'efficacité. Une vraie expertise locale.</p>
+              </div>
+              <!-- Duplicate for seamless scroll -->
+              <div class="review-item">
+                 <div class="review-item__header">
+                    <div class="review-user">
+                       <img src="images/v4-technician.png" alt="User" />
+                       <h4>Marc Lemoine</h4>
+                    </div>
+                    <div class="review-meta">
+                       <div class="stars"><i data-lucide="star" width="12" fill="currentColor"></i><i data-lucide="star" width="12" fill="currentColor"></i><i data-lucide="star" width="12" fill="currentColor"></i><i data-lucide="star" width="12" fill="currentColor"></i><i data-lucide="star" width="12" fill="currentColor"></i></div>
+                       <div class="google-logo"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></div>
+                    </div>
+                 </div>
+                 <p class="review-text">Installation d'une pompe à chaleur air-eau en moins de 3 jours. Équipe ponctuelle, polie et chantier très propre.</p>
+              </div>
+              <div class="review-item">
+                 <div class="review-item__header">
+                    <div class="review-user">
+                       <img src="images/v4-hero-bg.png" alt="User" />
+                       <h4>Sophie Vallet</h4>
+                    </div>
+                    <div class="review-meta">
+                       <div class="stars"><i data-lucide="star" width="12" fill="currentColor"></i><i data-lucide="star" width="12" fill="currentColor"></i><i data-lucide="star" width="12" fill="currentColor"></i><i data-lucide="star" width="12" fill="currentColor"></i><i data-lucide="star" width="12" fill="currentColor"></i></div>
+                       <div class="google-logo"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></div>
+                    </div>
+                 </div>
+                 <p class="review-text">Très satisfaite des économies réalisées dès le premier hiver. Le système est silencieux et très performant.</p>
+              </div>
+              <div class="review-item">
+                 <div class="review-item__header">
+                    <div class="review-user">
+                       <img src="images/v4-product.png" alt="User" />
+                       <h4>Jean-Pierre Blanc</h4>
+                    </div>
+                    <div class="review-meta">
+                       <div class="stars"><i data-lucide="star" width="12" fill="currentColor"></i><i data-lucide="star" width="12" fill="currentColor"></i><i data-lucide="star" width="12" fill="currentColor"></i><i data-lucide="star" width="12" fill="currentColor"></i><i data-lucide="star" width="12" fill="currentColor"></i></div>
+                       <div class="google-logo"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></div>
+                    </div>
+                 </div>
+                 <p class="review-text">Conseils avisés lors de l'étude énergétique. Une vraie expertise locale.</p>
+              </div>
+           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+  <!-- CONTACT FORM SECTION (Lead Center) -->
+  <section id="devis" class="contact-form-section">
+    <div class="form-card reveal">
+       <div class="form-title-wrap">
+          <h2 class="t-display">Prêt à sauter le pas ?</h2>
+          <p>Obtenez une étude personnalisée pour votre projet énergétique.</p>
+       </div>
+
+       <!-- Purpose Selector Tabs (Desktop) -->
+       <div class="purpose-tabs">
+          <div class="purpose-tab active" onclick="this.parentElement.querySelectorAll('.purpose-tab').forEach(t=>t.classList.remove('active')); this.classList.add('active');">Estimation Devis</div>
+          <div class="purpose-tab" onclick="this.parentElement.querySelectorAll('.purpose-tab').forEach(t=>t.classList.remove('active')); this.classList.add('active');">Éligibilité Aides</div>
+          <div class="purpose-tab" onclick="this.parentElement.querySelectorAll('.purpose-tab').forEach(t=>t.classList.remove('active')); this.classList.add('active');">Question Services</div>
+       </div>
+
+       <!-- Purpose Selector Dropdown (Mobile) -->
+       <div class="purpose-select-wrap" style="display: none;">
+          <label class="form-label">J'aimerais...</label>
+          <select class="purpose-select">
+             <option value="estimation">Obtenir une Estimation Devis</option>
+             <option value="eligibilite">Vérifier mon Éligibilité aux Aides</option>
+             <option value="question">Poser une Question sur les Services</option>
+          </select>
+       </div>
+
+       <form onsubmit="event.preventDefault(); alert('Demande envoyée !');">
+          <div class="form-grid">
+             <div class="form-group">
+                <label class="form-label">Prénom & Nom</label>
+                <input type="text" class="form-input" placeholder="Ex: Jean Martin" required />
+             </div>
+             <div class="form-group">
+                <label class="form-label">Téléphone</label>
+                <input type="tel" class="form-input" placeholder="06 01 02 03 04" required />
+             </div>
+             <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-input" placeholder="jean@email.com" required />
+             </div>
+             <div class="form-group">
+                <label class="form-label">Code Postal</label>
+                <input type="text" class="form-input" placeholder="69006" required />
+             </div>
+             <div class="form-group" style="grid-column: 1 / -1;">
+                <label class="form-label">Nombre de pièces à équiper</label>
+                <div class="form-rooms">
+                   <div class="room-btn active" onclick="this.parentElement.querySelectorAll('.room-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');">1</div>
+                   <div class="room-btn" onclick="this.parentElement.querySelectorAll('.room-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');">2</div>
+                   <div class="room-btn" onclick="this.parentElement.querySelectorAll('.room-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');">3</div>
+                   <div class="room-btn" onclick="this.parentElement.querySelectorAll('.room-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');">4</div>
+                   <div class="room-btn" onclick="this.parentElement.querySelectorAll('.room-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');">5+</div>
+                </div>
+             </div>
+          </div>
+
+          <div class="legal-check">
+             <input type="checkbox" id="legal" required />
+             <label for="legal">
+                J'accepte que les informations soient utilisées exclusivement par ClimConfort pour répondre à ma demande dans le respect de la confidentialité.
+             </label>
+          </div>
+
+          <button type="submit" class="btn-submit">
+             Envoyer ma demande
+             <i data-lucide="send" width="18"></i>
+          </button>
+       </form>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION (VOOL REPLICA) -->
+  <section class="faq-section">
+    <div class="container" style="max-width: none;">
+      <div class="faq-header reveal">
+        <h2 class="t-display" style="font-size: 3rem;">Frequently Asked Questions</h2>
+        <p>Retrouvez les réponses aux questions les plus fréquentes sur nos solutions énergétiques, MaPrimeRénov' et nos procédures d'installation.</p>
+      </div>
+
+      <div class="faq-list">
+        <!-- FAQ 1 (OPEN BY DEFAULT) -->
+        <div class="faq-item active reveal">
+          <div class="faq-question">
+            <h4>Pourquoi choisir une pompe à chaleur air-eau plutôt qu'une chaudière gaz ?</h4>
+            <i data-lucide="chevron-down" class="chevron"></i>
+          </div>
+          <div class="faq-answer">
+            <p>La pompe à chaleur (PAC) air-eau utilise les calories gratuites de l'air pour chauffer votre logement. Elle consomme jusqu'à 3 fois moins d'énergie qu'une chaudière gaz traditionnelle, réduit vos émissions de CO2 de 75% et vous rend éligible à des aides de l'État importantes comme MaPrimeRénov'.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item reveal" style="transition-delay: 0.1s">
+          <div class="faq-question">
+            <h4>Quelles sont les aides de l'État disponibles en 2024 ?</h4>
+            <i data-lucide="chevron-down" class="chevron"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Le gouvernement a renforcé les aides pour la transition énergétique. Vous pouvez bénéficier de MaPrimeRénov', de la prime CEE (Certificats d'Économie d'Énergie) et de l'éco-prêt à taux zéro. Selon vos revenus, ces aides peuvent couvrir jusqu'à 90% du montant de vos travaux.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item reveal" style="transition-delay: 0.2s">
+          <div class="faq-question">
+            <h4>Quelle est la durée moyenne d'une installation ClimConfort ?</h4>
+            <i data-lucide="chevron-down" class="chevron"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Une installation standard (PAC ou climatisation multisplit) dure en moyenne entre 2 et 4 jours. Nos techniciens locaux veillent à minimiser les nuisances et à laisser le chantier parfaitement propre après chaque intervention.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item reveal" style="transition-delay: 0.3s">
+          <div class="faq-question">
+            <h4>Faut-il entretenir régulièrement son système de chauffage ?</h4>
+            <i data-lucide="chevron-down" class="chevron"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Oui, un entretien annuel est vivement conseillé (et souvent obligatoire pour la garantie constructeur). ClimConfort propose des contrats de maintenance incluant le nettoyage des filtres, la vérification du circuit frigorifique et l'optimisation des réglages pour garantir une longévité maximale à votre équipement.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER (ClimConfort Final) -->
+  <footer class="footer-section">
+    <div class="footer-grid">
+       <!-- Col 1: Identity -->
+       <div class="footer-col reveal">
+          <img src="https://clim-confort.fr/wp-content/uploads/2021/03/logo-clim-confort-v2.png" alt="Clim Confort" class="footer-logo" style="filter: brightness(0) invert(1);" />
+          <p class="footer-desc">
+            Clim Confort est installateur RGE de climatisation, pompe à chaleur et chaudière gaz sur Lyon et toute la région Rhône-Alpes !
+          </p>
+          <div class="footer-dots">Installation • Entretien • Dépannage</div>
+       </div>
+
+       <!-- Col 2: Contact -->
+       <div class="footer-col reveal" style="transition-delay: 0.1s">
+          <h3>Contact</h3>
+          <div class="contact-item">
+             <i data-lucide="map-pin" width="18"></i>
+             <span>23 av. Maréchal Foch, 69006 LYON</span>
+          </div>
+          <div class="contact-item">
+             <i data-lucide="mail" width="18"></i>
+             <span>contact@clim-confort.fr</span>
+          </div>
+          <div class="contact-item">
+             <i data-lucide="phone" width="18"></i>
+             <span>04 37 48 03 36</span>
+          </div>
+          
+          <a href="#" class="btn-footer-call">
+             Demande de rappel
+             <i data-lucide="chevron-right" width="16"></i>
+          </a>
+
+          <div class="footer-socials">
+             <a href="#" class="social-btn"><i data-lucide="linkedin" width="18"></i></a>
+             <a href="#" class="social-btn"><i data-lucide="instagram" width="18"></i></a>
+             <a href="#" class="social-btn"><i data-lucide="facebook" width="18"></i></a>
+             <a href="#" class="social-btn"><i data-lucide="youtube" width="18"></i></a>
+             <a href="#" class="social-btn"><i data-lucide="twitter" width="18"></i></a>
+          </div>
+       </div>
+
+       <!-- Col 3: Certifications & Zones -->
+       <div class="footer-col reveal" style="transition-delay: 0.2s">
+          <h3>Nos Certifications</h3>
+          <div class="certif-grid">
+             <div class="certif-badge" style="background: #004a99;"><span style="color: #fff; font-weight: 900; font-size: 0.7rem;">QUALIBAT</span></div>
+             <div class="certif-badge" style="background: #e30613;"><span style="color: #fff; font-weight: 800; font-size: 0.7rem;">CAPEB</span></div>
+             <div class="certif-badge" style="background: #009640;"><span style="color: #fff; font-weight: 800; font-size: 0.6rem;">RGE</span></div>
+             <div class="certif-badge" style="background: #fff; border: 1px solid #ddd;"><span style="color: #333; font-weight: 800; font-size: 0.6rem;">SynerCiel</span></div>
+          </div>
+
+          <div class="intervention-zone">
+             <h4><i data-lucide="map-pin" width="18"></i> Zones d’intervention : Lyon et + 50 kms</h4>
+             <p><b>Lyon 6</b>, Lyon, Villeurbanne, Vénissieux, Décines, Ecully, St Priest, Meyzieu, Vaulx en Velin, Dardilly, Bourgoin-Jallieu...</p>
+             <a href="#" class="view-list">Voir la liste <i data-lucide="chevron-right" width="14"></i></a>
+          </div>
+       </div>
+    </div>
+
+    <div style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 80px; padding-top: 40px; text-align: center; font-size: 0.75rem; opacity: 0.5;">
+       <p>&copy; 2026 ClimConfort - Tous droits réservés. Mentions Légales | Politique de Confidentialité</p>
+    </div>
+  </footer>
+</main>
+
+<!-- Floating Call Button (Mobile) -->
+<a href="tel:0437480336" class="fab-call" style="display: none;">
+   <i data-lucide="phone" width="28" fill="currentColor"></i>
+</a>
+
+<script>
+  // Lucide Icons
+  document.addEventListener('DOMContentLoaded', () => {
+    lucide.createIcons();
+    
+    // Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Universal Accordion Logic (Projects, FAQ, etc.)
+    const setupAccordion = (itemSelector, headerSelector) => {
+      const items = document.querySelectorAll(itemSelector);
+      items.forEach(item => {
+        const header = item.querySelector(headerSelector);
+        if (!header) return;
+        
+        header.addEventListener('click', () => {
+          const isActive = item.classList.contains('active');
+          // Close others in the same group
+          items.forEach(i => {
+             if (i !== item) i.classList.remove('active');
+          });
+          // Toggle current
+          item.classList.toggle('active');
+        });
+      });
+    };
+
+    // Initialize both accordions
+    setupAccordion('.accordion-item', '.accordion-header');
+    setupAccordion('.faq-item', '.faq-question');
+
+    // Testimonial Arc Logic
+    const scrollWrap = document.querySelector('.review-scroll-wrap');
+    
+    function updateArc() {
+      if (!scrollWrap) return;
+      
+      const reviews = document.querySelectorAll('.review-item');
+      
+      // Dynamic adjustments for mobile
+      const isMobile = window.innerWidth <= 768;
+      const radius = isMobile ? 400 : 800; // Tighter arc on mobile
+      const centerX = isMobile ? 0 : 180; // Center the arc on mobile
+      
+      reviews.forEach((review) => {
+        const rect = review.getBoundingClientRect();
+        const wrapRect = scrollWrap.getBoundingClientRect();
+        
+        // Calculate relative vertical position within the scroll wrap
+        const wrapCenter = wrapRect.top + wrapRect.height / 2;
+        const reviewCenter = rect.top + rect.height / 2;
+        const offset = reviewCenter - wrapCenter;
+        
+        // Circular motion (Arc) - DISABLED ON MOBILE
+        if (isMobile) {
+          review.style.transform = `translateX(0) rotateY(0) translateZ(0)`;
+        } else {
+          const angle = offset / radius;
+          const x = Math.cos(angle) * radius - radius + centerX;
+          const rotate = (offset / radius) * 20; // Subtle tilt
+          review.style.transform = `translateX(${x}px) rotateY(${rotate}deg) translateZ(0)`;
+        }
+        
+        // Opacity fade based on distance from center
+        const distance = Math.abs(offset);
+        const opacity = Math.max(0, 1 - (distance / (wrapRect.height / 1.5)));
+        review.style.opacity = opacity;
+      });
+      
+      requestAnimationFrame(updateArc);
+    }
+    
+    // Mobile Menu Toggle
+    const burgerToggle = document.getElementById('burgerToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileClose = document.getElementById('mobileClose');
+    const mobileLinks = mobileMenu.querySelectorAll('a');
+
+    if (burgerToggle && mobileMenu) {
+      const toggleMenu = () => mobileMenu.classList.toggle('active');
+      burgerToggle.onclick = toggleMenu;
+      if (mobileClose) mobileClose.onclick = toggleMenu;
+      mobileLinks.forEach(link => link.onclick = toggleMenu);
+    }
+
+    updateArc();
+  });
+</script>
+
+
+</body>
+</html>

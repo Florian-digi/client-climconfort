@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClimConfort Lyon — V5 (High-Fidelity Helion Style)</title>
+  <meta name="description" content="La climatisation silencieuse installée sous 15 jours à Lyon. Profitez de 1500€ d'aides d'État déduites. Expert RGE QualiPAC." />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+
+  <style>
+    :root {
+      /* Colors Helion Solar inspired */
+      --color-primary: #111827; /* Dark text/bg */
+      --color-accent:  #467FFF; /* ClimConfort Blue instead of Green */
+      --color-success: #22C55E; /* Helion success green */
+      --color-bg-light:#F9FAFB; /* Light grey bg */
+      --color-white:   #FFFFFF;
+      --font-family:   'Inter', system-ui, -apple-system, sans-serif;
+      --radius-sm:     8px;
+      --radius-md:     16px;
+      --radius-lg:     24px;
+      --radius-pill:   9999px;
+      --container-max: 1280px;
+      --transition:    all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-family);
+      background: var(--color-white);
+      color: var(--color-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; height: auto; border-radius: var(--radius-md); }
+    a { text-decoration: none; color: inherit; transition: var(--transition); }
+    ul { list-style: none; }
+
+    .container { width: 100%; max-width: var(--container-max); margin: 0 auto; padding: 0 32px; }
+    .section { padding: 120px 0; }
+    .section-grey { background: var(--color-bg-light); }
+    .section-dark { background: #111827; color: var(--color-white); }
+
+    /* COMPONENTS: Helion Badge */
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 16px; border-radius: var(--radius-pill);
+      background: rgba(70, 127, 255, 0.1); color: var(--color-accent);
+      font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+      margin-bottom: 24px;
+    }
+    .badge-icon { display: flex; align-items: center; justify-content: center; }
+
+    /* COMPONENTS: Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      padding: 14px 28px; border-radius: var(--radius-pill);
+      font-weight: 600; font-size: 1rem; cursor: pointer;
+      border: 1px solid transparent; transition: var(--transition);
+    }
+    .btn-accent { background: var(--color-accent); color: white; }
+    .btn-accent:hover { opacity: 0.9; transform: translateY(-2px); }
+    .btn-dark { background: #111827; color: white; }
+    .btn-dark:hover { background: #1f2937; }
+    .btn-icon { width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; }
+
+    /* HEADER */
+    .header { width: 100%; height: 90px; border-bottom: 1px solid #f3f4f6; display: flex; align-items: center; background: white; position: sticky; top: 0; z-index: 1000; }
+    .header__inner { display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+    .logo span { color: var(--color-accent); }
+    .nav__links { display: flex; gap: 32px; font-weight: 500; font-size: 0.95rem; opacity: 0.7; }
+    .nav__links li:hover { opacity: 1; color: var(--color-accent); }
+
+    /* HERO */
+    .hero { position: relative; padding: 100px 0 160px; background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.2)), url('images/v4-hero-family.jpg'); background-size: cover; background-position: center; border-radius: 0 0 60px 60px; color: white; text-align: center; }
+    .hero__inner { display: flex; flex-direction: column; align-items: center; max-width: 900px; }
+    .hero__title { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; margin-bottom: 24px; }
+    .hero__sub { font-size: 1.25rem; font-weight: 400; opacity: 0.9; max-width: 700px; margin-bottom: 40px; }
+
+    /* HERO OVERLAP CARDS */
+    .hero-overlap { position: relative; margin-top: -120px; z-index: 10; padding-bottom: 120px; }
+    .hero-overlap__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .stat-card { background: white; padding: 40px; border-radius: var(--radius-lg); border: 1px solid #f3f4f6; box-shadow: 0 20px 40px rgba(0,0,0,0.04); display: flex; flex-direction: column; gap: 20px; }
+    .stat-card__img { height: 180px; width: 100%; border-radius: var(--radius-md); object-fit: cover; }
+    .stat-card__content { display: flex; flex-direction: column; gap: 8px; }
+    .stat-card__title { font-size: 1rem; font-weight: 600; opacity: 0.6; text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat-card__value { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
+
+    /* TYPOGRAPHY OVERWRITES */
+    .t-section-title { font-size: 3rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; margin-top: 12px; }
+
+    /* SECTION CLEAN ENERGY (Grid with 3 cards) */
+    .expertise__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 60px; }
+    .exp-card { background: var(--color-bg-light); border: 1px solid #f3f4f6; padding: 48px; border-radius: var(--radius-lg); transition: var(--transition); display: flex; flex-direction: column; justify-content: space-between; min-height: 380px; }
+    .exp-card:hover { transform: translateY(-8px); border-color: var(--color-accent); }
+    .exp-card__top { display: flex; flex-direction: column; gap: 32px; }
+    .exp-card__icon { width: 56px; height: 56px; border-radius: 12px; background: white; color: var(--color-accent); display: flex; align-items: center; justify-content: center; border: 1px solid #f3f4f6; }
+    .exp-card__title { font-size: 1.5rem; font-weight: 700; margin-bottom: 12px; }
+    .exp-card__desc { opacity: 0.6; line-height: 1.6; }
+    .exp-card__footer { margin-top: auto; padding-top: 32px; border-top: 1px solid rgba(0,0,0,0.05); display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 0.9rem; }
+    .exp-card__footer span { color: var(--color-primary); }
+
+    /* SECTION DARK SPLIT (Why Thousands Trust Us) */
+    .dark-split__inner { display: grid; grid-template-columns: 1fr 1.2fr; gap: 100px; align-items: center; }
+    .dark-split__cards { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: 20px; }
+    .big-card { grid-row: span 2; background: var(--color-accent); border-radius: var(--radius-lg); padding: 40px; display: flex; flex-direction: column; gap: 32px; }
+    .small-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-lg); padding: 40px; }
+
+    /* GRID 3X2 CARDS (Increase Home Value) */
+    .grid-values { display: grid; grid-template-columns: repeat(3, 2fr); gap: 24px; margin-top: 60px; }
+    .val-card { border: 1px solid #f3f4f6; border-radius: var(--radius-lg); padding: 12px; transition: var(--transition); }
+    .val-card__img { width: 100%; height: 260px; object-fit: cover; border-radius: 20px; margin-bottom: 24px; }
+    .val-card__content { padding: 0 16px 24px; }
+    .val-card__tag { display: inline-flex; align-items: center; gap: 8px; color: var(--color-accent); font-weight: 600; font-size: 0.85rem; margin-bottom: 12px; }
+    .val-card__title { font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; }
+    .val-card__desc { font-size: 0.95rem; opacity: 0.6; line-height: 1.5; }
+
+    @media (max-width: 1024px) {
+      .hero-overlap__grid, .expertise__grid, .dark-split__inner, .grid-values, .dark-split__cards { grid-template-columns: 1fr; }
+      .nav__links { display: none; }
+      .hero-overlap { margin-top: -60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <div class="logo">Clim<span>Confort</span></div>
+      <ul class="nav__links">
+        <li>Home</li>
+        <li>Aides & Économies</li>
+        <li>Notre Équipe</li>
+        <li>Processus</li>
+      </ul>
+      <a href="#devis" class="btn btn-dark">Nous Contacter</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 1: HERO (HELION FIDELE) -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="badge" style="background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2);">
+          <div class="badge-icon"><i data-lucide="arrow-down" width="14"></i></div>
+          Cuvette Lyonnaise (Bruit & Copros)
+        </div>
+        <h1 class="hero__title">
+          Dormez enfin au frais.<br>La climatisation installée sous 15j.
+        </h1>
+        <p class="hero__sub">
+          Divisez vos factures de chauffage par 3 avec la PAC Air/Air la moins coûteuse du marché. Expert RGE QualiPAC local.
+        </p>
+        <a href="#devis" class="btn btn-accent" style="padding: 16px 36px; font-size: 1.1rem; background: #22C55E;">
+          Vérifiez votre éligibilité
+          <div class="btn-icon" style="background: rgba(0,0,0,0.1);"><i data-lucide="chevron-right" width="16"></i></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 1 BIS: OVERLAP CARDS -->
+    <div class="hero-overlap">
+      <div class="container hero-overlap__grid">
+        <div class="stat-card">
+          <img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&q=80&w=600" class="stat-card__img" alt="Installation">
+          <div class="stat-card__content">
+            <span class="stat-card__title">Installation Locale</span>
+            <span class="stat-card__value">15 Jours Max</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <img src="https://images.unsplash.com/photo-1558444479-c840243440ca?auto=format&fit=crop&q=80&w=600" class="stat-card__img" alt="Economies">
+          <div class="stat-card__content">
+            <span class="stat-card__title">Économies Pilotées</span>
+            <span class="stat-card__value">Facture / 3</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <img src="https://images.unsplash.com/photo-1454165833767-1330084bc6f8?auto=format&fit=crop&q=80&w=600" class="stat-card__img" alt="Admin">
+          <div class="stat-card__content">
+            <span class="stat-card__title">Aides Déduites</span>
+            <span class="stat-card__value">Zéro Paperasse</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: CLEAN ENERGY. SMARTER FUTURE. -->
+    <section class="section">
+      <div class="container">
+        <div class="badge">
+          <div class="badge-icon"><i data-lucide="zap" width="14"></i></div>
+          Expertise 40/60
+        </div>
+        <h2 class="t-section-title">Pourquoi votre climatisation dépend de<br>la main qui la pose.</h2>
+        <div class="expertise__grid">
+          <div class="exp-card">
+            <div class="exp-card__top">
+              <div class="exp-card__icon"><i data-lucide="layers" width="24"></i></div>
+              <div class="exp-card__content">
+                <h3 class="exp-card__title">Artisan RGE Local</h3>
+                <p class="exp-card__desc">Nous sommes basés à Lyon. Pas de sous-traitance, pas de vendeurs de foire. Vous traitez en direct avec ceux qui installent.</p>
+              </div>
+            </div>
+            <div class="exp-card__footer">
+              <span>Découvrir notre équipe</span>
+              <i data-lucide="arrow-up-right" width="18"></i>
+            </div>
+          </div>
+          <div class="exp-card">
+            <div class="exp-card__top">
+              <div class="exp-card__icon"><i data-lucide="shield-check" width="24"></i></div>
+              <div class="exp-card__content">
+                <h3 class="exp-card__title">Garantie 10 ans</h3>
+                <p class="exp-card__desc">Garantie décennale pièce et main d'œuvre. Nous assurons le SAV nous-mêmes sous 48h en cas de pépin.</p>
+              </div>
+            </div>
+            <div class="exp-card__footer">
+              <span>Voir les garanties</span>
+              <i data-lucide="arrow-up-right" width="18"></i>
+            </div>
+          </div>
+          <div class="exp-card">
+            <div class="exp-card__top">
+              <div class="exp-card__icon"><i data-lucide="trending-up" width="24"></i></div>
+              <div class="exp-card__content">
+                <h3 class="exp-card__title">Rentabilité immédiate</h3>
+                <p class="exp-card__desc">Les économies réalisées sur votre facture de chauffage remboursent souvent les mensualités de votre crédit à 0%.</p>
+              </div>
+            </div>
+            <div class="exp-card__footer">
+              <span>Simuler mes aides</span>
+              <i data-lucide="arrow-up-right" width="18"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: DARK SPLIT (Why Thousands Trust Us) -->
+    <section class="section section-dark">
+      <div class="container dark-split__inner">
+        <div>
+          <div class="badge" style="background: rgba(255,255,255,0.05); color: white;">
+            <div class="badge-icon"><i data-lucide="arrow-down" width="14"></i></div>
+            Pourquoi choisir ClimConfort ?
+          </div>
+          <h2 class="t-section-title" style="margin-bottom: 24px;">Pourquoi 1500+ foyers lyonnais<br>nous font confiance.</h2>
+          <p style="opacity: 0.6; font-size: 1.1rem; margin-bottom: 40px;">7 ans d'expérience en "cuvette lyonnaise" nous ont appris une chose : la pose fait 60% du confort final. Le silence et l'esthétique ne se négocient pas.</p>
+          <a href="#devis" class="btn btn-accent" style="background: #22C55E;">Estimer mon projet <div class="btn-icon" style="background: rgba(0,0,0,0.1);"><i data-lucide="chevron-right" width="16"></i></div></a>
+        </div>
+        <div class="dark-split__cards">
+          <div class="big-card">
+            <div style="background: rgba(255,255,255,0.2); width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+              <i data-lucide="shield" width="24"></i>
+            </div>
+            <div>
+              <h4 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 12px;">Expertise Locale Reconnue</h4>
+              <p style="font-size: 0.95rem; opacity: 0.9;">Note de 4.9/5 sur Google. Nous connaissons les copropriétés lyonnaises et leurs contraintes spécifiques.</p>
+            </div>
+            <div style="margin-top: auto;">
+              <span style="font-size: 3rem; font-weight: 800;">89.0%</span>
+              <p style="text-transform: uppercase; font-size: 0.75rem; font-weight: 700; opacity: 0.7;">Taux de recommandation client</p>
+            </div>
+          </div>
+          <div class="small-card">
+            <h4 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 12px;">15j</h4>
+            <p style="opacity: 0.7; font-size: 0.9rem;">Délai d'installation moyen constaté à Lyon.</p>
+          </div>
+          <div class="small-card" style="padding: 0; overflow: hidden; display: flex; flex-direction: column;">
+             <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=600" style="height: 100%; object-fit: cover; border-radius: 0;" alt="Bureau">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: GRID VALUES (Increase Home Value) -->
+    <section class="section section-grey">
+      <div class="container" style="text-align: center;">
+         <div class="badge" style="margin-bottom: 12px;">
+            <div class="badge-icon"><i data-lucide="home" width="14"></i></div>
+            Valorisez votre patrimoine
+          </div>
+          <h2 class="t-section-title">Boostez la valeur de votre habitat par 2<br>avec nos solutions PAC.</h2>
+          <div class="grid-values">
+            <div class="val-card">
+              <img src="https://images.unsplash.com/photo-1513519247388-19345420bd33?auto=format&fit=crop&q=80&w=600" class="val-card__img" alt="Silence">
+              <div class="val-card__content">
+                <div class="val-card__tag">
+                  <i data-lucide="volume-x" width="16"></i> Silence Royal
+                </div>
+                <h4 class="val-card__title">21dB de bonheur pur</h4>
+                <p class="val-card__desc">Dormez la fenêtre fermée, sans aucun bruit parasite. L'unité intérieure est inaudible.</p>
+              </div>
+            </div>
+            <div class="val-card">
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=600" class="val-card__img" alt="Design">
+              <div class="val-card__content">
+                <div class="val-card__tag">
+                  <i data-lucide="eye-off" width="16"></i> Pose Invisible
+                </div>
+                <h4 class="val-card__title">Zéro goulotte apparente</h4>
+                <p class="val-card__desc">Nous passons les tuyaux là où personne ne les voit. Madame valide, l'esthétique reste.</p>
+              </div>
+            </div>
+            <div class="val-card">
+              <img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&q=80&w=600" class="val-card__img" alt="Economy">
+              <div class="val-card__content">
+                <div class="val-card__tag">
+                  <i data-lucide="euro" width="16"></i> Économies x3
+                </div>
+                <h4 class="val-card__title">Financé par vos factures</h4>
+                <p class="val-card__desc">L'économie d'énergie paye votre mensualité. C’est un investissement à coût neutre.</p>
+              </div>
+            </div>
+          </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>
