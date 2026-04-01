@@ -1418,50 +1418,5 @@
     // Initialize dots style
     document.getElementById('dot-0').style.width = '1rem';
 </script>
-<script>
-    // Admin Section Carousel Logic
-    let currentSlide = 0;
-    const totalSlides = 3;
-
-    function moveCarousel(direction) {
-        const track = document.getElementById('admin-carousel-track');
-        if (!track) return;
-        
-        currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
-        track.style.transform = `translateX(-${currentSlide * 100}%)`;
-        
-        // Update dots
-        for (let i = 0; i < totalSlides; i++) {
-            const dot = document.getElementById(`dot-${i}`);
-            if (dot) {
-                if (i === currentSlide) {
-                    dot.classList.remove('bg-outline-variant');
-                    dot.classList.add('bg-primary');
-                    dot.style.width = '1rem'; // Active dot is wider
-                } else {
-                    dot.classList.add('bg-outline-variant');
-                    dot.classList.remove('bg-primary');
-                    dot.style.width = '0.5rem';
-                }
-            }
-        }
-    }
-
-    // Auto-swipe every 8 seconds
-    let autoSwipe = setInterval(() => moveCarousel(1), 8000);
-
-    // Pause auto-swipe on interaction
-    function resetAutoSwipe() {
-        clearInterval(autoSwipe);
-        autoSwipe = setInterval(() => moveCarousel(1), 8000);
-    }
-
-    document.querySelectorAll('.testimonials-carousel button').forEach(btn => {
-        btn.addEventListener('click', resetAutoSwipe);
-    });
-
-    // Initialize dots style
-    document.getElementById('dot-0').style.width = '1rem';
-</script>
 </body>
 </html>
