@@ -5,6 +5,15 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>ClimConfort - Climatisation &amp; PAC Air/Air à Lyon</title>
 <link rel="icon" type="image/png" href="img/favicon.png">
+<meta name="description" content="ClimConfort, artisan RGE QualiPAC à Lyon. Installation et pose de climatisation réversible et PAC air/air. Devis gratuit sous 24h. Intervention Lyon (69) et 40km."/>
+<link rel="canonical" href="https://client-climconfort.netlify.app/"/>
+<meta property="og:title" content="ClimConfort - Climatisation &amp; PAC Air/Air à Lyon"/>
+<meta property="og:description" content="Artisan RGE QualiPAC à Lyon. Installation climatisation réversible PAC air/air dès 1 900 €. Devis gratuit sous 24h."/>
+<meta property="og:image" content="img/hero-final.webp"/>
+<meta property="og:url" content="https://client-climconfort.netlify.app/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="fr_FR"/>
+<link rel="preload" as="image" href="img/hero-final.webp"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
@@ -173,6 +182,13 @@
           .form-grid { grid-template-columns: 1fr !important; }
         }
 
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            .marquee-content, .mobile-marquee-content { animation: none; }
+            .mobile-nav-panel { transition: none; }
+            .marquee-content img { transition: none; }
+        }
+
         /* Mobile Menu Styles */
         .mobile-nav-panel {
             position: fixed;
@@ -208,11 +224,6 @@
         .fixed-phone-btn:active { transform: scale(0.9); }
         .fixed-phone-btn span { font-size: 28px; }
 
-        /* Marquee Animation */
-        @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
         @media (max-width: 767px) {
             .mobile-marquee-container {
                 overflow: hidden;
@@ -229,6 +240,74 @@
             }
         }
     </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "name": "ClimConfort",
+      "description": "Artisan RGE QualiPAC spécialisé en installation de climatisation réversible et PAC air/air à Lyon.",
+      "telephone": "+33437480336",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Lyon",
+        "addressRegion": "Auvergne-Rhône-Alpes",
+        "postalCode": "69000",
+        "addressCountry": "FR"
+      },
+      "areaServed": {
+        "@type": "GeoCircle",
+        "geoMidpoint": {"@type": "GeoCoordinates", "latitude": 45.748, "longitude": 4.847},
+        "geoRadius": "40000"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.6",
+        "reviewCount": "211",
+        "bestRating": "5"
+      },
+      "hasCredential": "RGE QualiPAC",
+      "knowsAbout": ["climatisation réversible", "PAC air air", "pompe à chaleur", "génie thermique"]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Ma facture d'électricité va-t-elle exploser avec la climatisation ?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Non. Nos pompes à chaleur air-air utilisent la technologie Inverter : elles consomment 4 à 5 fois moins qu'un radiateur électrique classique. En mode chauffage l'hiver, nos clients divisent souvent leur facture d'énergie par deux."}
+        },
+        {
+          "@type": "Question",
+          "name": "Est-ce encore efficace quand il fait plus de 35°C à Lyon ?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Oui. Nos installations sont dimensionnées pour les îlots de chaleur lyonnais. Nos pompes à chaleur Mitsubishi ou Daikin maintiennent une température stable de 22°C même en plein pic de chaleur."}
+        },
+        {
+          "@type": "Question",
+          "name": "Est-ce qu'on va voir des câbles ou des goulottes sur mes murs intérieurs ?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Non. Notre signature Artisan-Expert repose sur des finitions invisibles. Nous effectuons un passage de tubes encastré ou ultra-discret à chaque fois que c'est techniquement possible."}
+        },
+        {
+          "@type": "Question",
+          "name": "La climatisation risque-t-elle de rendre mes enfants malades ?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Pas avec un matériel bien réglé et entretenu. Nos unités intérieures sont équipées de filtres haute performance qui purifient l'air : pollens, poussières, allergènes."}
+        },
+        {
+          "@type": "Question",
+          "name": "Une installation de climatisation valorise-t-elle mon bien ?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Oui. À Lyon, la climatisation est un standard de confort. Un appartement ou une maison équipée ClimConfort se revend plus vite et plus cher, avec un meilleur DPE."}
+        },
+        {
+          "@type": "Question",
+          "name": "Puis-je me chauffer avec ma climatisation en hiver ?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Absolument. Il s'agit de pompes à chaleur Air/Air réversibles, 3 fois plus économes qu'un radiateur électrique classique, efficaces jusqu'à -15°C extérieur."}
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body class="bg-surface font-body text-on-surface selection:bg-secondary-fixed selection:text-on-secondary-fixed">
 <!-- TopNavBar -->
@@ -297,7 +376,7 @@
 </div>
 <div class="relative">
 <div class="aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-500">
-    <img class="w-full h-full object-cover" src="img/hero-final.webp" alt="Installation ClimConfort" style=""/>
+    <img class="w-full h-full object-cover" src="img/hero-final.webp" alt="Installation ClimConfort" fetchpriority="high" style=""/>
 </div>
 <!-- Silence Royal bubble higher for design balance -->
 <div class="absolute -top-8 -right-8 bg-surface-container-lowest p-6 rounded-2xl shadow-xl flex items-center gap-4 border border-outline-variant/10 -rotate-3 hover:rotate-0 transition-transform">
@@ -982,58 +1061,58 @@
 
       <!-- 1: large landscape -->
       <div style="grid-column:1/3; grid-row:1; border-radius:1.5rem; overflow:hidden;">
-        <img src="img/realisations/2025-02-14 (5).webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        <img src="img/realisations/2025-02-14 (5).webp" alt="Installation climatisation réversible Lyon - entreprise ClimConfort" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
       </div>
       <!-- 2: tall portrait -->
       <div style="grid-column:3; grid-row:1/3; border-radius:1.5rem; overflow:hidden;">
-        <img src="img/realisations/2024-04-11.webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        <img src="img/realisations/2024-04-11.webp" alt="Entreprise climatisation Lyon - pose unité intérieure en salon" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
       </div>
       <!-- 3: square -->
       <div style="grid-column:1; grid-row:2; border-radius:1.5rem; overflow:hidden;">
-        <img src="img/realisations/2021-04-13.webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        <img src="img/realisations/2021-04-13.webp" alt="Réalisation PAC air air mono-split chambre - artisan RGE Lyon" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
       </div>
       <!-- 4: square -->
       <div style="grid-column:2; grid-row:2; border-radius:1.5rem; overflow:hidden;">
-        <img src="img/realisations/2020-10-01.webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        <img src="img/realisations/2020-10-01.webp" alt="Installation PAC air air Lyon - pose certifiée QualiPAC" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
       </div>
 
       <!-- 5: tall portrait -->
       <div style="grid-column:1; grid-row:3/5; border-radius:1.5rem; overflow:hidden;">
-        <img src="img/realisations/2025-11-09 (1).webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        <img src="img/realisations/2025-11-09 (1).webp" alt="Entreprise chauffage Lyon - réalisation PAC monobloc appartement" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
       </div>
       <!-- 6: large landscape -->
       <div style="grid-column:2/4; grid-row:3; border-radius:1.5rem; overflow:hidden;">
-        <img src="img/realisations/2025-02-14 (3).webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        <img src="img/realisations/2025-02-14 (3).webp" alt="Pose climatisation multi-split Lyon - entreprise génie thermique" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
       </div>
       <!-- 7: square -->
       <div style="grid-column:2; grid-row:4; border-radius:1.5rem; overflow:hidden;">
-        <img src="img/realisations/2025-11-09 (2).webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        <img src="img/realisations/2025-11-09 (2).webp" alt="Installation climatisation cassette Lyon - réalisation professionnelle" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
       </div>
       <!-- 8: square -->
       <div style="grid-column:3; grid-row:4; border-radius:1.5rem; overflow:hidden;">
-        <img src="img/realisations/2025-11-09.webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        <img src="img/realisations/2025-11-09.webp" alt="Entreprise chauffage Lyon - installation PAC réversible haute performance" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
       </div>
 
       <!-- 9: large landscape -->
       <div style="grid-column:1/3; grid-row:5; border-radius:1.5rem; overflow:hidden;">
-        <img src="img/realisations/2025-02-14 (4).webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        <img src="img/realisations/2025-02-14 (4).webp" alt="Réalisation bi-split Lyon - pose climatisation résidentielle" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
       </div>
       <!-- 10: square -->
       <div style="grid-column:3; grid-row:5; border-radius:1.5rem; overflow:hidden;">
-        <img src="img/realisations/2020-09-06.webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        <img src="img/realisations/2020-09-06.webp" alt="Entreprise climatisation Lyon - unité extérieure PAC air air installée" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
       </div>
 
       <!-- 11 -->
       <div style="grid-column:1; grid-row:6; border-radius:1.5rem; overflow:hidden;">
-        <img src="img/realisations/2020-05-06.webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        <img src="img/realisations/2020-05-06.webp" alt="Installation PAC air air Lyon - finitions soignées artisan RGE" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
       </div>
       <!-- 12 -->
       <div style="grid-column:2; grid-row:6; border-radius:1.5rem; overflow:hidden;">
-        <img src="img/realisations/2025-02-14 (1).webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        <img src="img/realisations/2025-02-14 (1).webp" alt="Réalisation tri-split Lyon - entreprise chauffage climatisation" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
       </div>
       <!-- 13 -->
       <div style="grid-column:3; grid-row:6; border-radius:1.5rem; overflow:hidden;">
-        <img src="img/realisations/Réalisation Clim Confort 24.webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        <img src="img/realisations/Réalisation Clim Confort 24.webp" alt="Entreprise chauffage climatisation Lyon - réalisation PAC appartement" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
       </div>
 
     </div>
