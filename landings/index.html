@@ -207,6 +207,27 @@
         }
         .fixed-phone-btn:active { transform: scale(0.9); }
         .fixed-phone-btn span { font-size: 28px; }
+
+        /* Marquee Animation */
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        @media (max-width: 767px) {
+            .mobile-marquee-container {
+                overflow: hidden;
+                width: 100%;
+            }
+            .mobile-marquee-content {
+                display: flex;
+                width: max-content;
+                animation: marquee 25s linear infinite;
+                gap: 3rem;
+            }
+            .marquee-item {
+                flex-shrink: 0;
+            }
+        }
     </style>
 </head>
 <body class="bg-surface font-body text-on-surface selection:bg-secondary-fixed selection:text-on-secondary-fixed">
@@ -311,23 +332,40 @@
 </div>
 </header>
 <!-- SECTION 2: Trust Bar -->
-<section class="bg-surface-container-low py-8">
-<div class="max-w-7xl mx-auto px-8 overflow-x-auto whitespace-nowrap flex items-center justify-between gap-12 text-on-surface-variant font-bold text-sm tracking-wide">
-<div class="flex items-center gap-2" style="">
-<span class="text-secondary font-extrabold text-lg" style="">211</span> avis clients (4.9/5 ⭐)
-            </div>
-<div class="w-1 h-1 bg-outline-variant rounded-full shrink-0"></div>
-<div class="flex items-center gap-2" style="">
-<span class="text-secondary font-extrabold text-lg" style="">1500</span> installations réussies
-            </div>
-<div class="w-1 h-1 bg-outline-variant rounded-full shrink-0"></div>
-<div class="flex items-center gap-2" style="">
-<span class="text-secondary font-extrabold text-lg" style="">8 ans</span> d’expérience lyonnaise
-            </div>
-<div class="w-1 h-1 bg-outline-variant rounded-full shrink-0"></div>
-<div class="flex items-center gap-2" style="">
-                Garantie Décennale
-            </div>
+<section class="bg-surface-container-low py-8 overflow-hidden">
+<div class="max-w-7xl mx-auto px-8 mobile-marquee-container">
+<div class="flex items-center justify-between gap-12 text-on-surface-variant font-bold text-sm tracking-wide mobile-marquee-content">
+    <!-- Set 1 -->
+    <div class="flex items-center gap-2 marquee-item">
+        <span class="text-secondary font-extrabold text-lg">211</span> avis clients (4.9/5 ⭐)
+    </div>
+    <div class="w-1 h-1 bg-outline-variant rounded-full shrink-0 md:block hidden"></div>
+    <div class="flex items-center gap-2 marquee-item">
+        <span class="text-secondary font-extrabold text-lg">1500</span> installations réussies
+    </div>
+    <div class="w-1 h-1 bg-outline-variant rounded-full shrink-0 md:block hidden"></div>
+    <div class="flex items-center gap-2 marquee-item">
+        <span class="text-secondary font-extrabold text-lg">8 ans</span> d’expérience lyonnaise
+    </div>
+    <div class="w-1 h-1 bg-outline-variant rounded-full shrink-0 md:block hidden"></div>
+    <div class="flex items-center gap-2 marquee-item">
+        Garantie Décennale
+    </div>
+    
+    <!-- Duplicated Set for Mobile Marquee Loop -->
+    <div class="flex md:hidden items-center gap-2 marquee-item">
+        <span class="text-secondary font-extrabold text-lg">211</span> avis clients (4.9/5 ⭐)
+    </div>
+    <div class="flex md:hidden items-center gap-2 marquee-item">
+        <span class="text-secondary font-extrabold text-lg">1500</span> installations réussies
+    </div>
+    <div class="flex md:hidden items-center gap-2 marquee-item">
+        <span class="text-secondary font-extrabold text-lg">8 ans</span> d’expérience lyonnaise
+    </div>
+    <div class="flex md:hidden items-center gap-2 marquee-item">
+        Garantie Décennale
+    </div>
+</div>
 </div>
 </section>
 <!-- SECTION 3: Expertise 40/60 -->
@@ -401,6 +439,11 @@
 <p class="text-on-surface-variant leading-relaxed" style="">
                         Grâce au rendement haute performance (COP), pour 1€ d'électricité consommé, vous produisez 3€ de chaleur. Un investissement qui se finance par vos économies d'énergie.
                     </p>
+<div class="mt-8 md:hidden">
+    <a href="#devis" class="inline-block w-full text-center text-white px-6 py-4 rounded-xl font-bold text-sm shadow-lg active:scale-95 transition-transform" style="background:#467FF7; font-family:'Poppins',sans-serif;">
+        Devis offert
+    </a>
+</div>
 </div>
 </div>
 </div>
@@ -623,8 +666,15 @@
                         <p class="text-xs font-bold text-primary flex items-center gap-1" style="">
                             <span class="material-symbols-outlined text-xs" data-icon="chevron_right" style="">chevron_right</span> 
                             Locataires, petites surfaces, usage ponctuel
+                        </p>
+                    </div>
+                    <div class="mt-8 md:hidden px-8 pb-8">
+                        <a href="#devis" class="inline-block w-full text-center text-white px-6 py-4 rounded-xl font-bold text-sm shadow-lg active:scale-95 transition-transform" style="background:#467FF7; font-family:'Poppins',sans-serif;">
+                            Devis gratuit
+                        </a>
+                    </div>
+                </div>
             </div>
-        </div>
     </section>
 
     <!-- SECTION: Nos tarifs (Pricing) -->
@@ -1076,6 +1126,16 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
             </div>
         </div>
+    </div>
+    <!-- Mobile CTA Bar before realisations -->
+    <div class="md:hidden px-8 mb-24">
+        <a href="#devis" class="flex items-center justify-center gap-4 w-full bg-primary text-white p-6 rounded-[2rem] shadow-xl active:scale-95 transition-transform">
+            <div class="text-left">
+                <p class="text-[10px] font-black uppercase tracking-widest opacity-70">Étude gratuite</p>
+                <p class="text-lg font-headline font-extrabold leading-tight">Obtenez votre devis sous 24h</p>
+            </div>
+            <span class="material-symbols-outlined text-3xl">arrow_forward</span>
+        </a>
     </div>
 </section>
 <!-- SECTION: Réalisations (Puzzle Grid) -->
