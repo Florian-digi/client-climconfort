@@ -407,9 +407,9 @@
 <div class="w-14 h-14 bg-secondary-container rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
 <span class="material-symbols-outlined text-on-secondary-container text-3xl" data-icon="euro_symbol" style="">euro_symbol</span>
 </div>
-<h3 class="text-2xl font-headline font-extrabold text-primary mb-4" style="">Primes &amp; TVA à 10%</h3>
+<h3 class="text-2xl font-headline font-extrabold text-primary mb-4" style="">Financement sur-mesure</h3>
 <p class="text-on-surface-variant leading-relaxed" style="">
-                        Profitez des Primes Énergie et d'une TVA réduite à 10% seulement pour votre installation d'une pac air / air. Un investissement durable qui s'amortit grâce à vos économies de chauffage.
+                        Profitez de solutions de financement adaptées pour votre installation. Un investissement durable qui s'amortit grâce à vos économies de chauffage.
                     </p>
 </div>
 <!-- Pillar 1 -->
@@ -686,7 +686,7 @@
     <!-- SECTION: Nos tarifs (Pricing) -->
     <section class="py-24 bg-[#f8fbfe] border-y border-outline-variant/10">
         <div class="max-w-7xl mx-auto px-8 text-center mb-16">
-            <h2 class="text-4xl font-headline font-extrabold text-[#467FF7] mb-4">Nos tarifs, tout inclus</h2>
+            <h2 class="text-4xl font-headline font-extrabold text-[#467FF7] mb-4">EXCELLENCE AU JUSTE PRIX</h2>
             <p class="text-lg text-on-surface-variant max-w-2xl mx-auto mb-4 font-medium">Matériel + pose + mise en service. Aucune surprise à la facture.</p>
         </div>
 
@@ -697,9 +697,6 @@
                     <h3 class="text-xl font-bold text-[#467FF7] mb-4">Mono Split</h3>
                     <div class="text-4xl font-black text-[#467FF7] mb-2">1 900 €</div>
                     <p class="text-sm text-on-surface-variant font-medium mb-6">1 pièce climatisée</p>
-                    <div class="mt-auto pt-4 border-t border-outline-variant/10 w-full">
-                        <span class="text-[#11A1AC] font-black text-sm">dès 45€/mois</span>
-                    </div>
                 </div>
 
                 <!-- Card 2 (Populaire) -->
@@ -711,9 +708,6 @@
                     <h3 class="text-xl font-bold text-[#467FF7] mb-4">Bi Split</h3>
                     <div class="text-4xl font-black text-[#467FF7] mb-2">3 500 €</div>
                     <p class="text-sm text-on-surface-variant font-medium mb-6">2 pièces - le plus demandé</p>
-                    <div class="mt-auto pt-4 border-t border-outline-variant/10 w-full">
-                        <span class="text-[#11A1AC] font-black text-sm">dès 80€/mois</span>
-                    </div>
                 </div>
 
                 <!-- Card 3 -->
@@ -721,9 +715,6 @@
                     <h3 class="text-xl font-bold text-[#467FF7] mb-4">Tri Split</h3>
                     <div class="text-4xl font-black text-[#467FF7] mb-2">5 000 €</div>
                     <p class="text-sm text-on-surface-variant font-medium mb-6">3 pièces climatisées</p>
-                    <div class="mt-auto pt-4 border-t border-outline-variant/10 w-full">
-                        <span class="text-[#11A1AC] font-black text-sm">dès 115€/mois</span>
-                    </div>
                 </div>
 
                 <!-- Card 4 -->
@@ -731,18 +722,7 @@
                     <h3 class="text-xl font-bold text-[#467FF7] mb-4">Quadri Split</h3>
                     <div class="text-4xl font-black text-[#467FF7] mb-2">8 000 €</div>
                     <p class="text-sm text-on-surface-variant font-medium mb-6">4 pièces climatisées</p>
-                    <div class="mt-auto pt-4 border-t border-outline-variant/10 w-full">
-                        <span class="text-[#11A1AC] font-black text-sm">dès 180€/mois</span>
-                    </div>
                 </div>
-            </div>
-
-            <!-- Financing Disclaimer Box -->
-            <div class="mt-12 bg-white/60 p-6 rounded-2xl border-l-4 border-[#4f81bd] text-left">
-                <p class="text-xs text-on-surface-variant leading-relaxed">
-                    <span class="inline-block mr-2 text-base">💳</span>
-                    <strong>Financement partenaire :</strong> Exemple pour 2 300€ sur 60 mois — TAEG 4%. Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.
-                </p>
             </div>
 
             <!-- CTA Button -->
@@ -791,7 +771,7 @@
 <div class="max-w-7xl mx-auto px-8 relative z-10">
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 <div>
-<div class="font-bold tracking-widest text-xs uppercase mb-4 text-white opacity-70">SÉRÉNITÉ ADMINISTRATIVE</div>
+<div class="font-bold tracking-widest text-xs uppercase mb-4 text-white opacity-70">EXCELLENCE TECHNIQUE</div>
 <h2 class="text-4xl md:text-5xl font-headline font-extrabold mb-8 leading-tight" style="">
                         LE SAVOIR-FAIRE D'UN RÉSEAU D'EXCELLENCE.
                     </h2>
@@ -1392,6 +1372,51 @@
             document.body.classList.remove('overflow-hidden');
         });
     });
+</script>
+<script>
+    // Admin Section Carousel Logic
+    let currentSlide = 0;
+    const totalSlides = 3;
+
+    function moveCarousel(direction) {
+        const track = document.getElementById('admin-carousel-track');
+        if (!track) return;
+        
+        currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+        track.style.transform = `translateX(-${currentSlide * 100}%)`;
+        
+        // Update dots
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.getElementById(`dot-${i}`);
+            if (dot) {
+                if (i === currentSlide) {
+                    dot.classList.remove('bg-outline-variant');
+                    dot.classList.add('bg-primary');
+                    dot.style.width = '1rem'; // Active dot is wider
+                } else {
+                    dot.classList.add('bg-outline-variant');
+                    dot.classList.remove('bg-primary');
+                    dot.style.width = '0.5rem';
+                }
+            }
+        }
+    }
+
+    // Auto-swipe every 8 seconds
+    let autoSwipe = setInterval(() => moveCarousel(1), 8000);
+
+    // Pause auto-swipe on interaction
+    function resetAutoSwipe() {
+        clearInterval(autoSwipe);
+        autoSwipe = setInterval(() => moveCarousel(1), 8000);
+    }
+
+    document.querySelectorAll('.testimonials-carousel button').forEach(btn => {
+        btn.addEventListener('click', resetAutoSwipe);
+    });
+
+    // Initialize dots style
+    document.getElementById('dot-0').style.width = '1rem';
 </script>
 <script>
     // Admin Section Carousel Logic
