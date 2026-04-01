@@ -5,74 +5,18 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>ClimConfort - Climatisation &amp; PAC Air/Air à Lyon</title>
 <link rel="icon" type="image/png" href="img/favicon.png">
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<meta name="description" content="ClimConfort, artisan RGE QualiPAC à Lyon. Installation et pose de climatisation réversible et PAC air/air. Devis gratuit sous 24h. Intervention Lyon (69) et 40km."/>
+<link rel="canonical" href="https://client-climconfort.netlify.app/"/>
+<meta property="og:title" content="ClimConfort - Climatisation &amp; PAC Air/Air à Lyon"/>
+<meta property="og:description" content="Artisan RGE QualiPAC à Lyon. Installation climatisation réversible PAC air/air dès 1 900 €. Devis gratuit sous 24h."/>
+<meta property="og:image" content="img/hero-final.webp"/>
+<meta property="og:url" content="https://client-climconfort.netlify.app/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="fr_FR"/>
+<link rel="preload" as="image" href="img/hero-final.webp"/>
+<link rel="stylesheet" href="tailwind.min.css"/>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            colors: {
-              "surface-bright": "#f7f9fb",
-              "surface-dim": "#d8dadc",
-              "inverse-on-surface": "#eff1f3",
-              "on-error": "#ffffff",
-              "surface-container-high": "#e6e8ea",
-              "background": "#f7f9fb",
-              "on-secondary-fixed-variant": "#005228",
-              "outline-variant": "#c3c6ce",
-              "surface": "#f7f9fb",
-              "secondary-fixed": "#6bfe9c",
-              "on-primary-fixed": "#011d35",
-              "secondary-container": "#6bfe9c",
-              "on-secondary-container": "#00743a",
-              "on-tertiary-fixed": "#171c1f",
-              "on-error-container": "#93000a",
-              "error": "#ba1a1a",
-              "surface-tint": "#49607c",
-              "secondary": "#006d37",
-              "on-secondary": "#ffffff",
-              "primary-fixed": "#d1e4ff",
-              "on-tertiary-container": "#8b9094",
-              "on-surface": "#191c1e",
-              "surface-container-highest": "#e0e3e5",
-              "on-secondary-fixed": "#00210c",
-              "on-primary-fixed-variant": "#314863",
-              "on-surface-variant": "#43474d",
-              "primary": "#00152a",
-              "surface-container-lowest": "#ffffff",
-              "tertiary-fixed-dim": "#c3c7cb",
-              "error-container": "#ffdad6",
-              "on-tertiary": "#ffffff",
-              "on-background": "#191c1e",
-              "surface-container-low": "#f2f4f6",
-              "surface-variant": "#e0e3e5",
-              "inverse-primary": "#b0c9e8",
-              "on-tertiary-fixed-variant": "#43474b",
-              "secondary-fixed-dim": "#4ae183",
-              "tertiary-container": "#24292c",
-              "outline": "#74777e",
-              "tertiary": "#101517",
-              "inverse-surface": "#2d3133",
-              "on-primary-container": "#7a92b0",
-              "on-secondary-container": "#00743a",
-              "on-primary": "#ffffff",
-              "primary-fixed-dim": "#b0c9e8",
-              "tertiary-fixed": "#dfe3e7",
-              "primary-container": "#102a43",
-              "surface-container": "#eceef0"
-            },
-            fontFamily: {
-              "headline": ["Manrope"],
-              "body": ["Inter"],
-              "label": ["Inter"]
-            },
-            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
-          },
-        },
-      }
-    </script>
 <style>
       .material-symbols-outlined {
         font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
@@ -173,6 +117,13 @@
           .form-grid { grid-template-columns: 1fr !important; }
         }
 
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            .marquee-content, .mobile-marquee-content { animation: none; }
+            .mobile-nav-panel { transition: none; }
+            .marquee-content img { transition: none; }
+        }
+
         /* Mobile Menu Styles */
         .mobile-nav-panel {
             position: fixed;
@@ -208,11 +159,6 @@
         .fixed-phone-btn:active { transform: scale(0.9); }
         .fixed-phone-btn span { font-size: 28px; }
 
-        /* Marquee Animation */
-        @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
         @media (max-width: 767px) {
             .mobile-marquee-container {
                 overflow: hidden;
@@ -229,6 +175,74 @@
             }
         }
     </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "name": "ClimConfort",
+      "description": "Artisan RGE QualiPAC spécialisé en installation de climatisation réversible et PAC air/air à Lyon.",
+      "telephone": "+33437480336",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Lyon",
+        "addressRegion": "Auvergne-Rhône-Alpes",
+        "postalCode": "69000",
+        "addressCountry": "FR"
+      },
+      "areaServed": {
+        "@type": "GeoCircle",
+        "geoMidpoint": {"@type": "GeoCoordinates", "latitude": 45.748, "longitude": 4.847},
+        "geoRadius": "40000"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.6",
+        "reviewCount": "211",
+        "bestRating": "5"
+      },
+      "hasCredential": "RGE QualiPAC",
+      "knowsAbout": ["climatisation réversible", "PAC air air", "pompe à chaleur", "génie thermique"]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Ma facture d'électricité va-t-elle exploser avec la climatisation ?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Non. Nos pompes à chaleur air-air utilisent la technologie Inverter : elles consomment 4 à 5 fois moins qu'un radiateur électrique classique. En mode chauffage l'hiver, nos clients divisent souvent leur facture d'énergie par deux."}
+        },
+        {
+          "@type": "Question",
+          "name": "Est-ce encore efficace quand il fait plus de 35°C à Lyon ?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Oui. Nos installations sont dimensionnées pour les îlots de chaleur lyonnais. Nos pompes à chaleur Mitsubishi ou Daikin maintiennent une température stable de 22°C même en plein pic de chaleur."}
+        },
+        {
+          "@type": "Question",
+          "name": "Est-ce qu'on va voir des câbles ou des goulottes sur mes murs intérieurs ?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Non. Notre signature Artisan-Expert repose sur des finitions invisibles. Nous effectuons un passage de tubes encastré ou ultra-discret à chaque fois que c'est techniquement possible."}
+        },
+        {
+          "@type": "Question",
+          "name": "La climatisation risque-t-elle de rendre mes enfants malades ?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Pas avec un matériel bien réglé et entretenu. Nos unités intérieures sont équipées de filtres haute performance qui purifient l'air : pollens, poussières, allergènes."}
+        },
+        {
+          "@type": "Question",
+          "name": "Une installation de climatisation valorise-t-elle mon bien ?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Oui. À Lyon, la climatisation est un standard de confort. Un appartement ou une maison équipée ClimConfort se revend plus vite et plus cher, avec un meilleur DPE."}
+        },
+        {
+          "@type": "Question",
+          "name": "Puis-je me chauffer avec ma climatisation en hiver ?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Absolument. Il s'agit de pompes à chaleur Air/Air réversibles, 3 fois plus économes qu'un radiateur électrique classique, efficaces jusqu'à -15°C extérieur."}
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body class="bg-surface font-body text-on-surface selection:bg-secondary-fixed selection:text-on-secondary-fixed">
 <!-- TopNavBar -->
@@ -297,7 +311,7 @@
 </div>
 <div class="relative">
 <div class="aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-500">
-    <img class="w-full h-full object-cover" src="img/hero-worker.webp" alt="Installation ClimConfort" style=""/>
+    <img class="w-full h-full object-cover" src="img/hero-final.webp" alt="Installation ClimConfort" fetchpriority="high" style=""/>
 </div>
 <!-- Silence Royal bubble higher for design balance -->
 <div class="absolute -top-8 -right-8 bg-surface-container-lowest p-6 rounded-2xl shadow-xl flex items-center gap-4 border border-outline-variant/10 -rotate-3 hover:rotate-0 transition-transform">
@@ -402,22 +416,16 @@
 <section class="py-24 bg-surface-container-low">
 <div class="max-w-7xl mx-auto px-8">
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                    <!-- Pillar 0 (New: Dual Pricing from Screenshot) -->
-                    <div class="lg:col-span-1 flex flex-col gap-4">
-                        <div class="bg-primary p-6 rounded-2xl shadow-sm border border-white/10 flex flex-col justify-center min-h-[140px]">
-                            <div class="text-white/80 text-[10px] font-bold uppercase tracking-widest mb-1">À PARTIR DE</div>
-                            <div class="flex items-baseline gap-1">
-                                <span class="text-white text-4xl font-extrabold">45 € / mois</span>
-                                <span class="text-white/60 text-xs">(1)</span>
-                            </div>
-                            <div class="text-white/70 text-[11px] mt-2 italic font-medium">Paiement 10x sans frais possible</div>
-                        </div>
-                        <div class="bg-primary/95 p-6 rounded-2xl shadow-sm border border-white/10 flex flex-col justify-center min-h-[140px]">
-                            <div class="text-white/80 text-[10px] font-bold uppercase tracking-widest mb-1">OU COMPTANT</div>
-                            <div class="text-white text-3xl font-extrabold uppercase tracking-tight">2 100 € TTC</div>
-                            <div class="text-white/70 text-[11px] mt-2 font-medium italic">Pose incluse</div>
-                        </div>
-                    </div>
+<!-- Pillar 0 (New: Tarifs) -->
+<div class="bg-surface-container-lowest p-10 rounded-3xl shadow-sm hover:shadow-xl transition-shadow group border border-outline-variant/10">
+<div class="w-14 h-14 bg-secondary-container rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-secondary-container text-3xl" data-icon="euro_symbol" style="">euro_symbol</span>
+</div>
+<h3 class="text-2xl font-headline font-extrabold text-primary mb-4" style="">Tarifs dès 1900€</h3>
+<p class="text-on-surface-variant leading-relaxed" style="">
+    Matériel + Pose + Mise en service. Profitez d'une installation haute performance Daikin ou Mitsubishi au meilleur prix du marché lyonnais.
+</p>
+</div>
 <!-- Pillar 1 -->
 <div class="bg-surface-container-lowest p-10 rounded-3xl shadow-sm hover:shadow-xl transition-shadow group border border-outline-variant/10">
 <div class="w-14 h-14 bg-secondary-container rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
@@ -692,7 +700,7 @@
     <!-- SECTION: Nos tarifs (Pricing) -->
     <section class="py-24 bg-[#f8fbfe] border-y border-outline-variant/10">
         <div class="max-w-7xl mx-auto px-8 text-center mb-16">
-            <h2 class="text-4xl font-headline font-extrabold text-[#467FF7] mb-4">EXCELLENCE AU JUSTE PRIX</h2>
+            <h2 class="text-4xl font-headline font-extrabold text-[#467FF7] mb-4">Nos tarifs, tout inclus</h2>
             <p class="text-lg text-on-surface-variant max-w-2xl mx-auto mb-4 font-medium">Matériel + pose + mise en service. Aucune surprise à la facture.</p>
         </div>
 
@@ -703,6 +711,9 @@
                     <h3 class="text-xl font-bold text-[#467FF7] mb-4">Mono Split</h3>
                     <div class="text-4xl font-black text-[#467FF7] mb-2">1 900 €</div>
                     <p class="text-sm text-on-surface-variant font-medium mb-6">1 pièce climatisée</p>
+                    <div class="mt-auto pt-4 border-t border-outline-variant/10 w-full">
+                        <span class="text-[#11A1AC] font-black text-sm">dès 45€/mois</span>
+                    </div>
                 </div>
 
                 <!-- Card 2 (Populaire) -->
@@ -714,6 +725,9 @@
                     <h3 class="text-xl font-bold text-[#467FF7] mb-4">Bi Split</h3>
                     <div class="text-4xl font-black text-[#467FF7] mb-2">3 500 €</div>
                     <p class="text-sm text-on-surface-variant font-medium mb-6">2 pièces - le plus demandé</p>
+                    <div class="mt-auto pt-4 border-t border-outline-variant/10 w-full">
+                        <span class="text-[#11A1AC] font-black text-sm">dès 80€/mois</span>
+                    </div>
                 </div>
 
                 <!-- Card 3 -->
@@ -721,6 +735,9 @@
                     <h3 class="text-xl font-bold text-[#467FF7] mb-4">Tri Split</h3>
                     <div class="text-4xl font-black text-[#467FF7] mb-2">5 000 €</div>
                     <p class="text-sm text-on-surface-variant font-medium mb-6">3 pièces climatisées</p>
+                    <div class="mt-auto pt-4 border-t border-outline-variant/10 w-full">
+                        <span class="text-[#11A1AC] font-black text-sm">dès 115€/mois</span>
+                    </div>
                 </div>
 
                 <!-- Card 4 -->
@@ -728,7 +745,18 @@
                     <h3 class="text-xl font-bold text-[#467FF7] mb-4">Quadri Split</h3>
                     <div class="text-4xl font-black text-[#467FF7] mb-2">8 000 €</div>
                     <p class="text-sm text-on-surface-variant font-medium mb-6">4 pièces climatisées</p>
+                    <div class="mt-auto pt-4 border-t border-outline-variant/10 w-full">
+                        <span class="text-[#11A1AC] font-black text-sm">dès 180€/mois</span>
+                    </div>
                 </div>
+            </div>
+
+            <!-- Financing Disclaimer Box -->
+            <div class="mt-12 bg-white/60 p-6 rounded-2xl border-l-4 border-[#4f81bd] text-left">
+                <p class="text-xs text-on-surface-variant leading-relaxed">
+                    <span class="inline-block mr-2 text-base">💳</span>
+                    <strong>Financement partenaire :</strong> Exemple pour 2 300€ sur 60 mois — TAEG 4%. Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.
+                </p>
             </div>
 
             <!-- CTA Button -->
@@ -777,7 +805,7 @@
 <div class="max-w-7xl mx-auto px-8 relative z-10">
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 <div>
-<div class="font-bold tracking-widest text-xs uppercase mb-4 text-white opacity-70">EXCELLENCE TECHNIQUE</div>
+<div class="font-bold tracking-widest text-xs uppercase mb-4 text-white opacity-70">SÉRÉNITÉ ADMINISTRATIVE</div>
 <h2 class="text-4xl md:text-5xl font-headline font-extrabold mb-8 leading-tight" style="">
                         LE SAVOIR-FAIRE D'UN RÉSEAU D'EXCELLENCE.
                     </h2>
@@ -997,58 +1025,58 @@
 
       <!-- 1: large landscape -->
       <div style="grid-column:1/3; grid-row:1; border-radius:1.5rem; overflow:hidden;">
-        <img src="img/realisations/2025-02-14 (5).webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        <img src="img/realisations/2025-02-14 (5).webp" alt="Installation climatisation réversible Lyon - entreprise ClimConfort" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
       </div>
       <!-- 2: tall portrait -->
       <div style="grid-column:3; grid-row:1/3; border-radius:1.5rem; overflow:hidden;">
-        <img src="img/realisations/2024-04-11.webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        <img src="img/realisations/2024-04-11.webp" alt="Entreprise climatisation Lyon - pose unité intérieure en salon" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
       </div>
       <!-- 3: square -->
       <div style="grid-column:1; grid-row:2; border-radius:1.5rem; overflow:hidden;">
-        <img src="img/realisations/2021-04-13.webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        <img src="img/realisations/2021-04-13.webp" alt="Réalisation PAC air air mono-split chambre - artisan RGE Lyon" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
       </div>
       <!-- 4: square -->
       <div style="grid-column:2; grid-row:2; border-radius:1.5rem; overflow:hidden;">
-        <img src="img/realisations/2020-10-01.webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        <img src="img/realisations/2020-10-01.webp" alt="Installation PAC air air Lyon - pose certifiée QualiPAC" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
       </div>
 
       <!-- 5: tall portrait -->
       <div style="grid-column:1; grid-row:3/5; border-radius:1.5rem; overflow:hidden;">
-        <img src="img/realisations/2025-11-09 (1).webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        <img src="img/realisations/2025-11-09 (1).webp" alt="Entreprise chauffage Lyon - réalisation PAC monobloc appartement" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
       </div>
       <!-- 6: large landscape -->
       <div style="grid-column:2/4; grid-row:3; border-radius:1.5rem; overflow:hidden;">
-        <img src="img/realisations/2025-02-14 (3).webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        <img src="img/realisations/2025-02-14 (3).webp" alt="Pose climatisation multi-split Lyon - entreprise génie thermique" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
       </div>
       <!-- 7: square -->
       <div style="grid-column:2; grid-row:4; border-radius:1.5rem; overflow:hidden;">
-        <img src="img/realisations/2025-11-09 (2).webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        <img src="img/realisations/2025-11-09 (2).webp" alt="Installation climatisation cassette Lyon - réalisation professionnelle" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
       </div>
       <!-- 8: square -->
       <div style="grid-column:3; grid-row:4; border-radius:1.5rem; overflow:hidden;">
-        <img src="img/realisations/2025-11-09.webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        <img src="img/realisations/2025-11-09.webp" alt="Entreprise chauffage Lyon - installation PAC réversible haute performance" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
       </div>
 
       <!-- 9: large landscape -->
       <div style="grid-column:1/3; grid-row:5; border-radius:1.5rem; overflow:hidden;">
-        <img src="img/realisations/2025-02-14 (4).webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        <img src="img/realisations/2025-02-14 (4).webp" alt="Réalisation bi-split Lyon - pose climatisation résidentielle" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
       </div>
       <!-- 10: square -->
       <div style="grid-column:3; grid-row:5; border-radius:1.5rem; overflow:hidden;">
-        <img src="img/realisations/2020-09-06.webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        <img src="img/realisations/2020-09-06.webp" alt="Entreprise climatisation Lyon - unité extérieure PAC air air installée" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
       </div>
 
       <!-- 11 -->
       <div style="grid-column:1; grid-row:6; border-radius:1.5rem; overflow:hidden;">
-        <img src="img/realisations/2020-05-06.webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        <img src="img/realisations/2020-05-06.webp" alt="Installation PAC air air Lyon - finitions soignées artisan RGE" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
       </div>
       <!-- 12 -->
       <div style="grid-column:2; grid-row:6; border-radius:1.5rem; overflow:hidden;">
-        <img src="img/realisations/2025-02-14 (1).webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        <img src="img/realisations/2025-02-14 (1).webp" alt="Réalisation tri-split Lyon - entreprise chauffage climatisation" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
       </div>
       <!-- 13 -->
       <div style="grid-column:3; grid-row:6; border-radius:1.5rem; overflow:hidden;">
-        <img src="img/realisations/Réalisation Clim Confort 24.webp" alt="Réalisation ClimConfort" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        <img src="img/realisations/Réalisation Clim Confort 24.webp" alt="Entreprise chauffage climatisation Lyon - réalisation PAC appartement" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
       </div>
 
     </div>
@@ -1159,7 +1187,7 @@
       <div>
         <div class="text-[10px] font-black uppercase tracking-widest text-secondary mb-2">Sans engagement</div>
         <h4 class="text-lg font-headline font-extrabold text-primary mb-3">Audit &amp; Éligibilité</h4>
-        <p class="text-sm text-on-surface-variant leading-relaxed">On calcule le montant de vos aides d'État et réalisons une étude thermique personnalisée. Devis clair, transparent et gratuit sous 24h.</p>
+        <p class="text-sm text-on-surface-variant leading-relaxed">On réalise une étude thermique personnalisée pour votre logement. Devis clair, transparent et gratuit sous 24h.</p>
       </div>
       <div class="mt-auto pt-4 border-t border-outline-variant/10 flex items-center gap-2 text-xs font-bold text-secondary">
         <span class="material-symbols-outlined text-sm">schedule</span>
@@ -1197,11 +1225,11 @@
       <div>
         <div class="text-[10px] font-black uppercase tracking-widest text-secondary mb-2">On gère tout</div>
         <h4 class="text-lg font-headline font-extrabold text-primary mb-3">Paperasse &amp; Sérénité</h4>
-        <p class="text-sm text-on-surface-variant leading-relaxed">On s'occupe de vos autorisations (Mairie, Copro) et de vos dossiers de subvention. On active votre contrat 'Zéro Tracas'. Vous n'avez plus qu'à profiter du frais.</p>
+        <p class="text-sm text-on-surface-variant leading-relaxed">On s'occupe de vos autorisations (Mairie, Copro). On active votre contrat 'Zéro Tracas'. Vous n'avez plus qu'à profiter du frais.</p>
       </div>
       <div class="mt-auto pt-4 border-t border-outline-variant/10 flex items-center gap-2 text-xs font-bold text-secondary">
         <span class="material-symbols-outlined text-sm">task_alt</span>
-        Subventions prises en charge
+        Accompagnement complet
       </div>
     </div>
 
@@ -1239,7 +1267,6 @@
     <!-- Purpose Tabs (Desktop) -->
     <div class="purpose-tabs">
       <div class="purpose-tab active" onclick="this.parentElement.querySelectorAll('.purpose-tab').forEach(t=>t.classList.remove('active')); this.classList.add('active');">Estimation Devis</div>
-      <div class="purpose-tab" onclick="this.parentElement.querySelectorAll('.purpose-tab').forEach(t=>t.classList.remove('active')); this.classList.add('active');">Éligibilité Aides</div>
       <div class="purpose-tab" onclick="this.parentElement.querySelectorAll('.purpose-tab').forEach(t=>t.classList.remove('active')); this.classList.add('active');">Question Services</div>
     </div>
 
@@ -1326,10 +1353,11 @@
 </div>
 <div class="max-w-7xl mx-auto px-8 mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
 <p class="text-xs text-primary-fixed-dim opacity-60" style="">
-                © 2024 ClimConfort Lyon - Artisan RGE QualiPAC - Garantie Décennale
+                © 2026 ClimConfort Lyon - Artisan RGE QualiPAC - Garantie Décennale
             </p>
 <div class="flex gap-6 text-xs text-primary-fixed-dim opacity-60">
-<a class="hover:underline" href="#" style="">Mentions Légales</a>
+<a class="hover:underline" href="https://clim-confort.fr/mentions-legales" style="">Mentions Légales</a>
+<a class="hover:underline" href="https://clim-confort.fr/politique-de-confidentialite" style="">Politique de confidentialité</a>
 <a class="hover:underline" href="#" style="">Lyon &amp; 40km</a>
 </div>
 </div>
@@ -1433,5 +1461,4 @@
     // Initialize dots style
     document.getElementById('dot-0').style.width = '1rem';
 </script>
-</body>
-</html>
+</body></html>
