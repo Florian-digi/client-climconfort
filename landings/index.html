@@ -1563,11 +1563,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
 
   /* ── Config Supabase CRM Antigravity ── */
-  const CRM_URL  = 'https://hykwemukdsclylgaofne.supabase.co';
-  const CRM_KEY  = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh5a3dlbXVrZHNjbHlsZ2FvZm5lIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1NzA0NjIsImV4cCI6MjA4OTE0NjQ2Mn0.49yDYZGZWYVGhuuK4A3gvFYkZP1c-gKdNfOi-pU1sRw';
+  const CRM_URL       = 'https://hykwemukdsclylgaofne.supabase.co';
+  const CRM_KEY       = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh5a3dlbXVrZHNjbHlsZ2FvZm5lIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1NzA0NjIsImV4cCI6MjA4OTE0NjQ2Mn0.49yDYZGZWYVGhuuK4A3gvFYkZP1c-gKdNfOi-pU1sRw';
   const CLIENT_USER_ID = '7f11ec3c-1879-47e4-8a35-3fa49d2145b6'; // ClimConfort
+  const N8N_WEBHOOK   = 'https://n8n.srv1293539.hstgr.cloud/webhook/7ebd666d-9257-44e5-8c0f-6b7e9ee5d2ab';
 
   async function saveLead(data) {
+    const leadPayload = {
+      user_id:         CLIENT_USER_ID,
+      name:            data.prenom_nom,
+      phone:           data.telephone,
+      email:           data.email,
+      source:          data.motif,
+      sequence_status: 'EN COURS',
+      lead_id:         'LEAD-' + Math.random().toString(36).substr(2, 6).toUpperCase(),
+      metadata: {
+        code_postal: data.code_postal,
+        nb_pieces:   data.nb_pieces,
+      },
+    };
+
+    // ── CRM Supabase ──
     try {
       const response = await fetch(`${CRM_URL}/rest/v1/contacts`, {
         method: 'POST',
@@ -1577,19 +1593,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           'Authorization': `Bearer ${CRM_KEY}`,
           'Prefer': 'return=minimal',
         },
-        body: JSON.stringify({
-          user_id:         CLIENT_USER_ID,
-          name:            data.prenom_nom,
-          phone:           data.telephone,
-          email:           data.email,
-          source:          data.motif,
-          sequence_status: 'EN COURS',
-          lead_id:         'LEAD-' + Math.random().toString(36).substr(2, 6).toUpperCase(),
-          metadata: {
-            code_postal: data.code_postal,
-            nb_pieces:   data.nb_pieces,
-          },
-        }),
+        body: JSON.stringify(leadPayload),
       });
       if (!response.ok) {
         const err = await response.text();
@@ -1597,6 +1601,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       }
     } catch (err) {
       console.error('CRM unreachable:', err);
+    }
+
+    // ── Alerte mail n8n ──
+    try {
+      await fetch(N8N_WEBHOOK, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          prenom_nom:  data.prenom_nom,
+          telephone:   data.telephone,
+          email:       data.email,
+          motif:       data.motif,
+          code_postal: data.code_postal,
+          nb_pieces:   data.nb_pieces,
+          lead_id:     leadPayload.lead_id,
+          client:      'ClimConfort',
+        }),
+      });
+    } catch (err) {
+      console.error('n8n webhook error:', err);
     }
   }
 
