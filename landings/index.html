@@ -1328,8 +1328,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="form-grid">
         <div class="form-group">
-          <label class="form-label" for="field-nom">Prénom &amp; Nom</label>
-          <input type="text" id="field-nom" name="prenom_nom" class="form-input" placeholder="Ex: Jean Martin" required />
+          <label class="form-label" for="field-prenom">Prénom</label>
+          <input type="text" id="field-prenom" name="prenom" class="form-input" placeholder="Ex: Jean" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="field-nom">Nom</label>
+          <input type="text" id="field-nom" name="nom" class="form-input" placeholder="Ex: Martin" required />
         </div>
         <div class="form-group">
           <label class="form-label" for="field-tel">Téléphone</label>
@@ -1539,7 +1543,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   const FIELD_LABELS = {
     motif:      'Motif de la demande',
-    prenom_nom: 'Prénom & Nom',
+    prenom:     'Prénom',
+    nom:        'Nom',
     telephone:  'Téléphone',
     email:      'Adresse e-mail',
     code_postal:'Code Postal',
@@ -1571,7 +1576,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   async function saveLead(data) {
     const leadPayload = {
       user_id:         CLIENT_USER_ID,
-      name:            data.prenom_nom,
+      name:            data.prenom + ' ' + data.nom,
       phone:           data.telephone,
       email:           data.email,
       source:          data.motif,
@@ -1609,7 +1614,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          prenom_nom:  data.prenom_nom,
+          prenom:      data.prenom,
+          nom:         data.nom,
           telephone:   data.telephone,
           email:       data.email,
           motif:       data.motif,
@@ -1631,7 +1637,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     const data = {
       motif:      document.getElementById('field-motif').value,
-      prenom_nom: document.getElementById('field-nom').value,
+      prenom:     document.getElementById('field-prenom').value,
+      nom:        document.getElementById('field-nom').value,
       telephone:  document.getElementById('field-tel').value,
       email:      document.getElementById('field-email').value,
       code_postal:document.getElementById('field-cp').value,
