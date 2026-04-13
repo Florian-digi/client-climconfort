@@ -119,6 +119,46 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           font-family: 'Poppins', sans-serif;
         }
         .btn-submit:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(70,127,247,0.3); }
+
+        /* ── Message de confirmation ── */
+        .form-success {
+          display: none;
+          text-align: center;
+          padding: 40px 24px;
+          animation: fadeInUp 0.4s ease forwards;
+        }
+        .form-success.visible { display: block; }
+        .form-success-icon {
+          width: 72px; height: 72px; border-radius: 50%;
+          background: linear-gradient(135deg, #006d37, #00a857);
+          display: flex; align-items: center; justify-content: center;
+          margin: 0 auto 24px;
+          box-shadow: 0 8px 24px rgba(0,109,55,0.25);
+        }
+        .form-success-icon span { color: #fff; font-size: 36px; }
+        .form-success h3 { font-size: 1.5rem; font-weight: 700; color: #173289; margin-bottom: 8px; }
+        .form-success p { color: #555; font-size: 0.9375rem; margin-bottom: 32px; }
+        .form-success-recap {
+          background: #f4f7ff; border-radius: 16px; padding: 24px;
+          text-align: left; margin-bottom: 24px;
+        }
+        .form-success-recap h4 {
+          font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+          letter-spacing: 0.08em; color: #467FF7; margin-bottom: 16px;
+        }
+        .recap-line {
+          display: flex; justify-content: space-between; align-items: center;
+          padding: 10px 0; border-bottom: 1px solid #e4eaf7;
+          font-size: 0.875rem;
+        }
+        .recap-line:last-child { border-bottom: none; }
+        .recap-label { color: #888; font-weight: 500; }
+        .recap-value { color: #173289; font-weight: 600; text-align: right; max-width: 60%; }
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(16px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+
         @media (max-width: 767px) {
           .form-card { padding: 40px 20px !important; }
           .form-grid { grid-template-columns: 1fr !important; }
@@ -1276,37 +1316,41 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <!-- Purpose Tabs (Desktop) -->
-    <div class="purpose-tabs">
-      <div class="purpose-tab active" onclick="this.parentElement.querySelectorAll('.purpose-tab').forEach(t=>t.classList.remove('active')); this.classList.add('active');">Estimation Devis</div>
-      <div class="purpose-tab" onclick="this.parentElement.querySelectorAll('.purpose-tab').forEach(t=>t.classList.remove('active')); this.classList.add('active');">Question Services</div>
+    <div class="purpose-tabs" id="purpose-tabs">
+      <div class="purpose-tab active" onclick="selectTab(this, 'Estimation Devis')">Estimation Devis</div>
+      <div class="purpose-tab" onclick="selectTab(this, 'Question Services')">Question Services</div>
     </div>
 
-    <form onsubmit="event.preventDefault(); alert('Demande envoyée !');">
+    <form id="contact-form" onsubmit="handleFormSubmit(event)">
+      <!-- Champs cachés — alimentés par JS pour email & recap -->
+      <input type="hidden" name="motif" id="field-motif" value="Estimation Devis" />
+      <input type="hidden" name="nb_pieces" id="field-nb-pieces" value="1" />
+
       <div class="form-grid">
         <div class="form-group">
-          <label class="form-label">Prénom &amp; Nom</label>
-          <input type="text" class="form-input" placeholder="Ex: Jean Martin" required />
+          <label class="form-label" for="field-nom">Prénom &amp; Nom</label>
+          <input type="text" id="field-nom" name="prenom_nom" class="form-input" placeholder="Ex: Jean Martin" required />
         </div>
         <div class="form-group">
-          <label class="form-label">Téléphone</label>
-          <input type="tel" class="form-input" placeholder="06 01 02 03 04" required />
+          <label class="form-label" for="field-tel">Téléphone</label>
+          <input type="tel" id="field-tel" name="telephone" class="form-input" placeholder="06 01 02 03 04" required />
         </div>
         <div class="form-group">
-          <label class="form-label">Email</label>
-          <input type="email" class="form-input" placeholder="jean@email.com" required />
+          <label class="form-label" for="field-email">Email</label>
+          <input type="email" id="field-email" name="email" class="form-input" placeholder="jean@email.com" required />
         </div>
         <div class="form-group">
-          <label class="form-label">Code Postal</label>
-          <input type="text" class="form-input" placeholder="69006" required />
+          <label class="form-label" for="field-cp">Code Postal</label>
+          <input type="text" id="field-cp" name="code_postal" class="form-input" placeholder="69006" required />
         </div>
         <div class="form-group" style="grid-column: 1 / -1;">
           <label class="form-label">Nombre de pièces à équiper</label>
           <div class="form-rooms">
-            <div class="room-btn active" onclick="this.parentElement.querySelectorAll('.room-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');">1</div>
-            <div class="room-btn" onclick="this.parentElement.querySelectorAll('.room-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');">2</div>
-            <div class="room-btn" onclick="this.parentElement.querySelectorAll('.room-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');">3</div>
-            <div class="room-btn" onclick="this.parentElement.querySelectorAll('.room-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');">4</div>
-            <div class="room-btn" onclick="this.parentElement.querySelectorAll('.room-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');">5+</div>
+            <div class="room-btn active" onclick="selectRoom(this)">1</div>
+            <div class="room-btn" onclick="selectRoom(this)">2</div>
+            <div class="room-btn" onclick="selectRoom(this)">3</div>
+            <div class="room-btn" onclick="selectRoom(this)">4</div>
+            <div class="room-btn" onclick="selectRoom(this)">5+</div>
           </div>
         </div>
       </div>
@@ -1318,11 +1362,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </label>
       </div>
 
-      <button type="submit" class="btn-submit">
+      <button type="submit" class="btn-submit" id="btn-submit">
         Envoyer ma demande
         <span class="material-symbols-outlined" style="font-size:18px">send</span>
       </button>
     </form>
+
+    <!-- Message de confirmation (caché par défaut) -->
+    <div class="form-success" id="form-success" aria-live="polite">
+      <div class="form-success-icon">
+        <span class="material-symbols-outlined">check</span>
+      </div>
+      <h3>Demande bien reçue !</h3>
+      <p>Votre conseiller ClimConfort vous contacte sous 24h.<br>Voici un récapitulatif de votre demande :</p>
+      <div class="form-success-recap">
+        <h4>Récapitulatif</h4>
+        <div id="recap-content"></div>
+      </div>
+    </div>
   </div>
 </section>
 <!-- Footer -->
@@ -1471,5 +1528,102 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     // Initialize dots style
     document.getElementById('dot-0').style.width = '1rem';
+</script>
+
+<script>
+  /* ─────────────────────────────────────────────
+     Formulaire de contact — ClimConfort
+     ─────────────────────────────────────────────
+     Étiquettes lisibles en français pour le récap
+     et le futur email d'alerte. */
+
+  const FIELD_LABELS = {
+    motif:      'Motif de la demande',
+    prenom_nom: 'Prénom & Nom',
+    telephone:  'Téléphone',
+    email:      'Adresse e-mail',
+    code_postal:'Code Postal',
+    nb_pieces:  'Nombre de pièces',
+  };
+
+  /* Sélection du tab "motif" */
+  function selectTab(el, value) {
+    el.closest('.purpose-tabs').querySelectorAll('.purpose-tab')
+      .forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('field-motif').value = value;
+  }
+
+  /* Sélection du nombre de pièces */
+  function selectRoom(el) {
+    el.closest('.form-rooms').querySelectorAll('.room-btn')
+      .forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('field-nb-pieces').value = el.textContent.trim();
+  }
+
+  /* Soumission du formulaire */
+  function handleFormSubmit(e) {
+    e.preventDefault();
+
+    const data = {
+      motif:      document.getElementById('field-motif').value,
+      prenom_nom: document.getElementById('field-nom').value,
+      telephone:  document.getElementById('field-tel').value,
+      email:      document.getElementById('field-email').value,
+      code_postal:document.getElementById('field-cp').value,
+      nb_pieces:  document.getElementById('field-nb-pieces').value,
+    };
+
+    /* ── Affichage du récapitulatif ── */
+    const recapHtml = Object.entries(FIELD_LABELS)
+      .map(([key, label]) => `
+        <div class="recap-line">
+          <span class="recap-label">${label}</span>
+          <span class="recap-value">${data[key] || '—'}</span>
+        </div>`).join('');
+
+    document.getElementById('recap-content').innerHTML = recapHtml;
+    document.getElementById('contact-form').style.display = 'none';
+    document.getElementById('form-success').classList.add('visible');
+    document.getElementById('form-success').scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    /* ── GTM : événements formulaire ── */
+    if (window.dataLayer) {
+      // Fired au clic submit (validation HTML5 passée)
+      window.dataLayer.push({
+        event: 'form_submit',
+        form_motif:      data.motif,
+        form_code_postal: data.code_postal,
+        form_nb_pieces:  data.nb_pieces,
+      });
+      // Fired quand le message de confirmation est visible à l'écran
+      window.dataLayer.push({
+        event: 'form_confirmation_visible',
+        form_motif:      data.motif,
+      });
+    }
+
+    /* ── TODO : envoi email d'alerte (à brancher) ──────────────────────
+       Exemple avec EmailJS (https://www.emailjs.com/) :
+
+       emailjs.send('SERVICE_ID', 'TEMPLATE_ID', {
+         motif:      data.motif,
+         prenom_nom: data.prenom_nom,
+         telephone:  data.telephone,
+         email:      data.email,
+         code_postal:data.code_postal,
+         nb_pieces:  data.nb_pieces,
+       });
+
+       Ou avec Formspree (https://formspree.io/) :
+
+       fetch('https://formspree.io/f/VOTRE_ID', {
+         method: 'POST',
+         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+         body: JSON.stringify(data),
+       });
+    ─────────────────────────────────────────────────────────────────── */
+  }
 </script>
 </body></html>
