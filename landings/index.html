@@ -13,7 +13,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <title>ClimConfort - Climatisation &amp; PAC Air/Air à Lyon</title>
 <link rel="icon" type="image/png" href="img/favicon.png">
 <meta name="description" content="ClimConfort, artisan RGE QualiPAC à Lyon. Installation et pose de climatisation réversible et PAC air/air. Devis gratuit sous 24h. Intervention Lyon (69) et 40km."/>
-<link rel="canonical" href="https://client-climconfort.netlify.app/"/>
+<meta name="robots" content="noindex, nofollow"/>
 <meta property="og:title" content="ClimConfort - Climatisation &amp; PAC Air/Air à Lyon"/>
 <meta property="og:description" content="Artisan RGE QualiPAC à Lyon. Installation climatisation réversible PAC air/air dès 1 900 €. Devis gratuit sous 24h."/>
 <meta property="og:image" content="img/hero-final.webp"/>
@@ -1597,46 +1597,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     document.getElementById('field-nb-pieces').value = el.textContent.trim();
   }
 
-  /* ── Config Supabase CRM Antigravity ── */
-  const CRM_URL       = 'https://hykwemukdsclylgaofne.supabase.co';
-  const CRM_KEY       = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh5a3dlbXVrZHNjbHlsZ2FvZm5lIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1NzA0NjIsImV4cCI6MjA4OTE0NjQ2Mn0.49yDYZGZWYVGhuuK4A3gvFYkZP1c-gKdNfOi-pU1sRw';
-  const CLIENT_USER_ID = '7f11ec3c-1879-47e4-8a35-3fa49d2145b6'; // ClimConfort
+  /* Copie de secours Supabase retirée le 2026-11-26 : l'ancien projet CRM sert désormais à jarvis-system.
+     En cas de remise en ligne, brancher le Supabase « LP clients » (voir .agent/workflows/lp-factory.md). */
   const N8N_WEBHOOK   = 'https://n8n.srv1293539.hstgr.cloud/webhook/7ebd666d-9257-44e5-8c0f-6b7e9ee5d2ab';
 
   async function saveLead(data) {
     const leadPayload = {
-      user_id:         CLIENT_USER_ID,
-      name:            data.prenom + ' ' + data.nom,
-      phone:           data.telephone,
-      email:           data.email,
-      source:          data.motif,
-      sequence_status: 'EN COURS',
-      lead_id:         'LEAD-' + Math.random().toString(36).substr(2, 6).toUpperCase(),
-      metadata: {
-        code_postal: data.code_postal,
-        nb_pieces:   data.nb_pieces,
-      },
+      lead_id: 'LEAD-' + Math.random().toString(36).substr(2, 6).toUpperCase(),
     };
-
-    // ── CRM Supabase ──
-    try {
-      const response = await fetch(`${CRM_URL}/rest/v1/contacts`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': CRM_KEY,
-          'Authorization': `Bearer ${CRM_KEY}`,
-          'Prefer': 'return=minimal',
-        },
-        body: JSON.stringify(leadPayload),
-      });
-      if (!response.ok) {
-        const err = await response.text();
-        console.error('CRM insert error:', err);
-      }
-    } catch (err) {
-      console.error('CRM unreachable:', err);
-    }
 
     // ── Alerte mail n8n ──
     try {
